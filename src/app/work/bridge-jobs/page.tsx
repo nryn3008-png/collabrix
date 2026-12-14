@@ -1,8 +1,9 @@
 'use client';
 
+import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion, AnimatePresence, motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SectionReveal, StaggerContainer, StaggerItem, HeroReveal, HeroItem } from '@/lib/motion';
@@ -69,6 +70,10 @@ function IconArrowRight({ className = '' }: { className?: string }) {
   return (<svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>);
 }
 
+function IconChevronDown({ className = '' }: { className?: string }) {
+  return (<svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>);
+}
+
 /* ─── Utility Components ─── */
 
 function Divider() {
@@ -100,6 +105,253 @@ function Screenshot({ src, alt, caption }: { src: string; alt: string; caption?:
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/* ─── Expandable Feature Cards ─── */
+
+function ExpandableFeatureCards() {
+  const shouldReduceMotion = useReducedMotion();
+  const [expanded, setExpanded] = useState<number | null>(null);
+
+  const toggleExpand = useCallback((index: number) => {
+    setExpanded(expanded === index ? null : index);
+  }, [expanded]);
+
+  const features = [
+    {
+      t: 'Public Job Board',
+      r: '/jobs',
+      desc: 'Full-width hero with gradient, elevated search bar, Jobs/Companies tab bar, advanced filters, staggered card animations.',
+      why: 'The hero gradient establishes brand tone immediately. Search is visually dominant — it\'s the primary action. Horizontal filter scrolling on mobile avoids a cramped multi-row layout.',
+      color: '#568FFF',
+      img: '/case-studies/bridge-jobs/hero-job-board.jpg',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="p-6 space-y-4">
+            <div className="flex gap-2">
+              <input type="text" placeholder="Search jobs..." className="flex-1 px-3 py-2 rounded bg-[var(--color-bg)] border border-[var(--color-border)] text-xs" disabled />
+              <button className="px-3 py-2 rounded bg-blue-500 text-white text-xs font-medium" disabled>Search</button>
+            </div>
+            <div className="flex gap-2">
+              {['Role', 'Stage', 'Location'].map((f) => (
+                <span key={f} className="px-3 py-1 rounded-full bg-[var(--color-bg)] border border-[var(--color-border)] text-xs">{f}</span>
+              ))}
+            </div>
+            <div className="space-y-2">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="p-3 rounded border border-[var(--color-border)] bg-white">
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="text-xs font-semibold">Senior Product Designer</div>
+                    <span className="text-[10px] text-[var(--color-text-tertiary)]">2 days ago</span>
+                  </div>
+                  <div className="text-[10px] text-[var(--color-text-secondary)] line-clamp-1">Remote • Series A</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      t: 'Job Detail',
+      r: '/jobs/:id',
+      desc: 'Two-column layout with rich content + sidebar. Contextual breadcrumbs via URL params. Warm intros card with three auth states.',
+      why: 'The sidebar stays fixed while content scrolls on desktop. Warm intros card sits above the company card — warm paths are the differentiator and get top placement.',
+      color: '#0038FF',
+      img: '/case-studies/bridge-jobs/job-detail.jpg',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="grid grid-cols-3 gap-4 p-4">
+            <div className="col-span-2 space-y-3 text-[10px]">
+              <div className="h-2 bg-[var(--color-bg)] rounded w-24" />
+              <div className="h-4 bg-[var(--color-bg)] rounded" />
+              <div className="h-4 bg-[var(--color-bg)] rounded" />
+              <div className="h-4 bg-[var(--color-bg)] rounded w-3/4" />
+            </div>
+            <div className="space-y-3 text-[10px]">
+              <div className="p-3 rounded border border-[var(--color-border)] space-y-1">
+                <div className="h-2 bg-[var(--color-bg)] rounded w-full" />
+                <div className="h-2 bg-[var(--color-bg)] rounded w-3/4" />
+              </div>
+              <div className="p-3 rounded border border-[var(--color-border)] bg-blue-50 space-y-1">
+                <div className="h-2 bg-blue-200 rounded w-full" />
+                <div className="h-2 bg-blue-200 rounded" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      t: 'Companies Browser',
+      r: '/jobs?tab=companies',
+      desc: 'Company cards with logo, industry, funding stage, open jobs count, and VC network badges. Deduplicated across VCs.',
+      why: 'VC badges are the trust signal — always visible on the card, not behind a click. Card density optimized for scanning: enough to decide, not so much it overwhelms.',
+      color: '#7450DA',
+      img: '/case-studies/bridge-jobs/companies-browser.jpg',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="grid grid-cols-2 gap-3 p-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="p-3 rounded border border-[var(--color-border)]">
+                <div className="w-8 h-8 bg-[var(--color-bg)] rounded mb-2" />
+                <div className="h-2 bg-[var(--color-bg)] rounded w-full mb-1" />
+                <div className="h-1.5 bg-[var(--color-bg)] rounded w-2/3" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    },
+    {
+      t: 'Branded Career Pages',
+      r: '/careers/:domain',
+      desc: 'Fully customizable per-VC: header, hero with custom colors, job filters, company listings, footer. Custom domain support, SEO, JSON-LD.',
+      why: 'Each VC fund\'s career page feels like their own product. The branding form includes a live preview iframe so managers see changes in real-time.',
+      color: '#0D7C47',
+      img: '/case-studies/bridge-jobs/career-page-techstars.jpg',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="space-y-3 p-4">
+            <div className="h-20 bg-gradient-to-r from-green-400 to-green-600 rounded" />
+            <div className="h-2 bg-[var(--color-bg)] rounded w-32" />
+            <div className="space-y-2">
+              {[1, 2].map((i) => (
+                <div key={i} className="h-2 bg-[var(--color-bg)] rounded" />
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      t: 'VC Manager Dashboard',
+      r: '/vc/:domain/dashboard',
+      desc: 'Stat cards with color-coded freshness (green < 6h, amber 6–48h, red > 48h), 12-week trend chart, top hiring companies, activity log.',
+      why: 'Color-coded freshness makes data staleness immediately visible — no need to read timestamps. Gradient chart fill adds depth without competing with stats.',
+      color: '#B08A00',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="p-4 space-y-3">
+            <div className="grid grid-cols-4 gap-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="p-2 rounded border border-[var(--color-border)] text-center">
+                  <div className="h-2 bg-[var(--color-bg)] rounded w-full mb-1" />
+                  <div className="text-[8px] text-[var(--color-text-tertiary)]">Stat {i}</div>
+                </div>
+              ))}
+            </div>
+            <div className="h-16 bg-[var(--color-bg)] rounded border border-[var(--color-border)]" />
+          </div>
+        </div>
+      )
+    },
+    {
+      t: 'Admin Panel',
+      r: '/admin/*',
+      desc: 'Aggregate stats, bulk job management, VC network CRUD, user management, sync controls. Reuses VC Manager components via shared module with basePath prop.',
+      why: 'Component reuse was deliberate — same tables, different data scope. This kept the design language consistent and reduced surface area.',
+      color: '#E13535',
+      mockup: (
+        <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+          <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-red-400" />
+            <span className="w-2 h-2 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 rounded-full bg-green-400" />
+          </div>
+          <div className="p-4 space-y-3">
+            <div className="grid grid-cols-6 gap-2">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="text-center">
+                  <div className="h-3 bg-[var(--color-bg)] rounded w-full mb-1" />
+                  <div className="text-[7px] text-[var(--color-text-tertiary)]">Item</div>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-1">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-2 bg-[var(--color-bg)] rounded w-full" />
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  return (
+    <div className="grid md:grid-cols-2 gap-4 mb-12">
+      {features.map((f, i) => (
+        <div key={f.t} className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+          {f.img && (
+            <Image src={f.img} alt={`${f.t} screenshot`} width={720} height={450} className="w-full h-auto border-b border-[var(--color-border)]" quality={85} />
+          )}
+          <div className="p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: f.color, backgroundColor: f.color + '12' }}>0{i + 1}</span>
+              <p className="text-sm font-semibold text-[var(--color-text-primary)]">{f.t}</p>
+              <code className="text-[10px] text-[var(--color-text-tertiary)] bg-[var(--color-bg)] border border-[var(--color-border)] px-1.5 py-0.5 rounded shrink-0 ml-auto">{f.r}</code>
+            </div>
+            <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
+            <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-3 py-2 mb-4">
+              <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
+            </div>
+
+            <button
+              onClick={() => toggleExpand(i)}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] hover:bg-[var(--color-bg-elevated)] transition-colors text-xs font-medium text-[var(--color-text-primary)]"
+            >
+              {expanded === i ? 'View less' : 'View more'}
+              <div className="w-4 h-4 flex items-center justify-center transition-transform" style={{ transform: expanded === i ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                <IconChevronDown className="text-[var(--color-text-secondary)]" />
+              </div>
+            </button>
+
+            <AnimatePresence>
+              {expanded === i && (
+                <motion.div
+                  initial={shouldReduceMotion ? {} : { opacity: 0, height: 0 }}
+                  animate={shouldReduceMotion ? {} : { opacity: 1, height: 'auto' }}
+                  exit={shouldReduceMotion ? {} : { opacity: 0, height: 0 }}
+                  transition={shouldReduceMotion ? {} : { duration: 0.3 }}
+                  className="mt-4 pt-4 border-t border-[var(--color-border)]"
+                >
+                  <div className="mb-4">
+                    {f.mockup}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -804,35 +1056,7 @@ export default function BridgeJobsCaseStudy() {
                 <p>Every feature below is live in production and actively used. I owned the design end-to-end and partnered with Claude Code for implementation — authoring 9 custom AI skills to maintain design system fidelity, accessibility standards, and UX consistency throughout development.</p>
               </div>
 
-              <Stagger className="grid md:grid-cols-2 gap-4 mb-12">
-                {[
-                  { t: 'Public Job Board', r: '/jobs', desc: 'Full-width hero with gradient, elevated search bar, Jobs/Companies tab bar, advanced filters, staggered card animations.', why: 'The hero gradient establishes brand tone immediately. Search is visually dominant — it\'s the primary action. Horizontal filter scrolling on mobile avoids a cramped multi-row layout.', color: '#568FFF', img: '/case-studies/bridge-jobs/hero-job-board.jpg' },
-                  { t: 'Job Detail', r: '/jobs/:id', desc: 'Two-column layout with rich content + sidebar. Contextual breadcrumbs via URL params. Warm intros card with three auth states.', why: 'The sidebar stays fixed while content scrolls on desktop. Warm intros card sits above the company card — warm paths are the differentiator and get top placement.', color: '#0038FF', img: '/case-studies/bridge-jobs/job-detail.jpg' },
-                  { t: 'Companies Browser', r: '/jobs?tab=companies', desc: 'Company cards with logo, industry, funding stage, open jobs count, and VC network badges. Deduplicated across VCs.', why: 'VC badges are the trust signal — always visible on the card, not behind a click. Card density optimized for scanning: enough to decide, not so much it overwhelms.', color: '#7450DA', img: '/case-studies/bridge-jobs/companies-browser.jpg' },
-                  { t: 'Branded Career Pages', r: '/careers/:domain', desc: 'Fully customizable per-VC: header, hero with custom colors, job filters, company listings, footer. Custom domain support, SEO, JSON-LD.', why: 'Each VC fund\'s career page feels like their own product. The branding form includes a live preview iframe so managers see changes in real-time.', color: '#0D7C47', img: '/case-studies/bridge-jobs/career-page-techstars.jpg' },
-                  { t: 'VC Manager Dashboard', r: '/vc/:domain/dashboard', desc: 'Stat cards with color-coded freshness (green < 6h, amber 6–48h, red > 48h), 12-week trend chart, top hiring companies, activity log.', why: 'Color-coded freshness makes data staleness immediately visible — no need to read timestamps. Gradient chart fill adds depth without competing with stats.', color: '#B08A00' },
-                  { t: 'Admin Panel', r: '/admin/*', desc: 'Aggregate stats, bulk job management, VC network CRUD, user management, sync controls. Reuses VC Manager components via shared module with basePath prop.', why: 'Component reuse was deliberate — same tables, different data scope. This kept the design language consistent and reduced surface area.', color: '#E13535' },
-                ].map((f, i) => (
-                  <Item key={f.t}>
-                    <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
-                      {('img' in f && f.img) && (
-                        <Image src={f.img} alt={`${f.t} screenshot`} width={720} height={450} className="w-full h-auto border-b border-[var(--color-border)]" quality={85} />
-                      )}
-                      <div className="p-6">
-                        <div className="flex items-center gap-3 mb-3">
-                          <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: f.color, backgroundColor: f.color + '12' }}>0{i + 1}</span>
-                          <p className="text-sm font-semibold text-[var(--color-text-primary)]">{f.t}</p>
-                          <code className="text-[10px] text-[var(--color-text-tertiary)] bg-[var(--color-bg)] border border-[var(--color-border)] px-1.5 py-0.5 rounded shrink-0 ml-auto">{f.r}</code>
-                        </div>
-                        <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
-                        <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-3 py-2">
-                          <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </Item>
-                ))}
-              </Stagger>
+              <ExpandableFeatureCards />
 
               {/* Component inventory */}
               <div className="flex items-center gap-3 mb-4">
@@ -901,6 +1125,166 @@ export default function BridgeJobsCaseStudy() {
                     ))}
                   </div>
                 </div>
+              </div>
+            </section>
+          </Reveal>
+
+          <Divider />
+
+          {/* ━━━ DEEP DIVE — VC Manager Views ━━━ */}
+          <Reveal>
+            <section>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xs font-mono font-medium text-[#7450DA] bg-[#7450DA]/8 px-2.5 py-0.5 rounded">Deep Dive</span>
+                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">VC Manager views</p>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Network managers track portfolio health from a single dashboard</h2>
+
+              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+                <p>VC managers live in dashboards. They need at-a-glance visibility into hiring trends across their portfolio, which companies are actively recruiting, and whether synced job data is fresh. The dashboard consolidates 13 ATS data streams into four stat cards, a 12-week trend visualization, and two sortable tables for quick decision-making.</p>
+              </div>
+
+              {/* VC Manager Dashboard Mockup */}
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-white mb-8">
+                <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-red-400" />
+                  <span className="w-2 h-2 rounded-full bg-yellow-400" />
+                  <span className="w-2 h-2 rounded-full bg-green-400" />
+                </div>
+                <div className="grid grid-cols-4 gap-3 p-6 border-b border-[var(--color-border)]">
+                  {[
+                    { label: 'Total open jobs', value: '247', color: '#0038FF' },
+                    { label: 'Portfolio companies', value: '23', color: '#0D7C47' },
+                    { label: 'Companies with jobs', value: '18', color: '#7450DA' },
+                    { label: 'Trending up', value: '+12%', color: '#B08A00' },
+                  ].map((stat) => (
+                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4">
+                      <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
+                      <p className="text-2xl font-semibold" style={{ color: stat.color }}>{stat.value}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 gap-6 p-6">
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--color-text-primary)] mb-3">12-Week Trend</p>
+                    <div className="h-32 bg-[var(--color-bg)] rounded-lg border border-[var(--color-border)] flex items-end justify-around p-3">
+                      {[40, 35, 50, 45, 60, 55, 70, 65, 80, 75, 85, 90].map((h, i) => (
+                        <div key={i} className="w-1 rounded-t" style={{ height: `${(h / 100) * 100}%`, backgroundColor: '#0038FF', opacity: 0.6 + (i / 24) }} />
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--color-text-primary)] mb-3">Top Hiring Companies</p>
+                    <div className="space-y-2">
+                      {[
+                        { name: 'Acme Inc.', jobs: '12', fresh: 'green' },
+                        { name: 'Tech Startup', jobs: '8', fresh: 'amber' },
+                        { name: 'Growth Co.', jobs: '6', fresh: 'green' },
+                      ].map((c) => (
+                        <div key={c.name} className="flex items-center justify-between px-3 py-2 rounded border border-[var(--color-border)] bg-white text-[10px]">
+                          <span className="font-medium text-[var(--color-text-primary)]">{c.name}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[var(--color-text-tertiary)]">{c.jobs} jobs</span>
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: c.fresh === 'green' ? '#0EA02E' : '#B08A00' }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* VC Manager Sub-Views */}
+              <div className="grid md:grid-cols-3 gap-4">
+                {[
+                  { title: 'Jobs View', desc: 'Searchable table of all synced jobs with filters for stage, role, and last-synced date. Bulk actions for archiving or remapping stale listings.' },
+                  { title: 'Portfolio View', desc: 'Company roster with sync status (✓ active, ⏳ pending, ✗ sync failed). One-click resync for out-of-date company profiles.' },
+                  { title: 'Branding & Settings', desc: 'Customize career page colors, logo, footer text. Real-time preview iframe shows changes instantly.' },
+                ].map((view) => (
+                  <div key={view.title} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{view.title}</p>
+                    <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{view.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+
+          <Divider />
+
+          {/* ━━━ DEEP DIVE — Admin Panel Views ━━━ */}
+          <Reveal>
+            <section>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xs font-mono font-medium text-[#E13535] bg-[#E13535]/8 px-2.5 py-0.5 rounded">Deep Dive</span>
+                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Platform administration</p>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">System-wide visibility across all VC networks</h2>
+
+              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+                <p>The admin panel provides Bridge platform operators with system-wide metrics, VC network management, and sync health monitoring. Admins manage 7 VC networks, 6,850+ company profiles, and 6,601 live jobs across 13 ATS providers. The interface prioritizes data density and bulk actions without sacrificing scannability.</p>
+              </div>
+
+              {/* Admin Dashboard Mockup */}
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-white mb-8">
+                <div className="h-12 bg-[var(--color-bg)] border-b border-[var(--color-border)] px-4 py-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-red-400" />
+                  <span className="w-2 h-2 rounded-full bg-yellow-400" />
+                  <span className="w-2 h-2 rounded-full bg-green-400" />
+                </div>
+                <div className="grid grid-cols-4 gap-3 p-6 border-b border-[var(--color-border)]">
+                  {[
+                    { label: 'Total Jobs', value: '6,601', color: '#0038FF' },
+                    { label: 'VC Networks', value: '7', color: '#E13535' },
+                    { label: 'Companies', value: '6,850', color: '#7450DA' },
+                    { label: 'With Jobs', value: '334', color: '#0D7C47' },
+                  ].map((stat) => (
+                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4">
+                      <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
+                      <p className="text-2xl font-semibold" style={{ color: stat.color }}>{stat.value}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-6">
+                  <p className="text-xs font-semibold text-[var(--color-text-primary)] mb-3">VC Networks</p>
+                  <div className="border border-[var(--color-border)] rounded-lg overflow-hidden">
+                    <table className="w-full text-[10px]">
+                      <thead>
+                        <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg)]">
+                          <th className="text-left px-4 py-2 font-medium text-[var(--color-text-tertiary)]">Network</th>
+                          <th className="text-right px-4 py-2 font-medium text-[var(--color-text-tertiary)]">Companies</th>
+                          <th className="text-right px-4 py-2 font-medium text-[var(--color-text-tertiary)]">Jobs</th>
+                          <th className="text-right px-4 py-2 font-medium text-[var(--color-text-tertiary)]">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[
+                          { name: 'a16z', companies: '832', jobs: '3,636', status: 'active' },
+                          { name: 'Techstars', companies: '5,722', jobs: '2,811', status: 'active' },
+                          { name: 'Orange DAO', companies: '137', jobs: '59', status: 'active' },
+                          { name: 'Y Combinator', companies: '248', jobs: '95', status: 'active' },
+                        ].map((net) => (
+                          <tr key={net.name} className="border-b border-[var(--color-border)] last:border-0">
+                            <td className="px-4 py-2 font-medium text-[var(--color-text-primary)]">{net.name}</td>
+                            <td className="text-right px-4 py-2 text-[var(--color-text-secondary)]">{net.companies}</td>
+                            <td className="text-right px-4 py-2 text-[var(--color-text-secondary)]">{net.jobs}</td>
+                            <td className="text-right px-4 py-2">
+                              <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-green-100 text-green-700 text-[9px] font-medium">
+                                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                                {net.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              {/* Admin Actions */}
+              <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
+                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Admin capabilities:</span> Network CRUD operations, bulk sync controls, ATS credential management, user role assignment, job deduplication rules, and real-time sync health monitoring with alerting for stale data across any network.</p>
               </div>
             </section>
           </Reveal>
