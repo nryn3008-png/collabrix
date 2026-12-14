@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: '%s — Aman Soni',
   },
   description:
-    'Product designer with 4+ years of experience turning ideas into real, working software. I handle design, systems, and code. Open to full-time roles and freelance projects.',
+    'Product designer with 5+ years of experience turning ideas into real, working software. I handle design, systems, and code. Open to full-time roles and freelance projects.',
   keywords: [
     'Product Designer',
     'UX Designer',

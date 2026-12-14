@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 const title = 'Experience & Resume';
 const description =
-  'Product designer with 4+ years across Bridge and Quantive: experience, skills and how I work.';
+  'Product designer with 5+ years across Bridge and Quantive: experience, skills and how I work.';
 const image = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Aman Soni — Product Designer & Developer' };
 
 export const metadata: Metadata = {

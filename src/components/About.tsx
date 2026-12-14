@@ -124,7 +124,7 @@ export default function About() {
 
               <div className="space-y-4 text-[var(--color-text-secondary)] leading-relaxed mb-10">
                 <p>
-                  4+ years across startups and product teams taught me that the best work happens
+                  5+ years across startups and product teams taught me that the best work happens
                   when design and development aren&apos;t siloed. I got tired of handing off mockups
                   and watching them get lost in translation.
                 </p>
@@ -207,7 +207,7 @@ export default function About() {
               variants={experienceVariants}
             >
               <motion.p variants={paragraphVariants}>
-                4+ years across startups and product teams taught me that the best work happens
+                5+ years across startups and product teams taught me that the best work happens
                 when design and development aren&apos;t siloed. I got tired of handing off mockups
                 and watching them get lost in translation.
               </motion.p>

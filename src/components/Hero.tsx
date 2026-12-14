@@ -114,7 +114,7 @@ export default function Hero() {
               them too.
             </h1>
             <p className="text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-10 max-w-2xl">
-              Product designer with 4+ years of experience helping founders and teams
+              Product designer with 5+ years of experience helping founders and teams
               turn ideas into real, working software. From early concepts to shipped
               products—I handle design, systems, and code.
             </p>
@@ -184,7 +184,7 @@ export default function Hero() {
             className="text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-10 max-w-2xl"
             variants={itemVariants}
           >
-            Product designer with 4+ years of experience helping founders and teams
+            Product designer with 5+ years of experience helping founders and teams
             turn ideas into real, working software. From early concepts to shipped
             products—I handle design, systems, and code.
           </motion.p>

@@ -293,7 +293,7 @@ function YearsCounter() {
       </div>
       <div>
         <p className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-none">
-          4+ years
+          5+ years
         </p>
         <p className="text-sm text-[var(--color-text-tertiary)] mt-0.5">
           in product design
