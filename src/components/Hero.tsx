@@ -99,6 +99,10 @@ export default function Hero() {
       <section className="min-h-screen flex items-start md:items-center pt-20 md:pt-0">
         <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 py-16 md:py-24">
           <div>
+            <p className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-xs md:text-sm font-medium text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
+              Open to full-time roles and freelance projects
+            </p>
             <p className="text-sm font-medium text-[var(--color-text-tertiary)] mb-4 tracking-wide uppercase">
               Product Designer & Developer
             </p>
@@ -147,6 +151,14 @@ export default function Hero() {
           animate="visible"
           variants={containerVariants}
         >
+          {/* 0. Availability */}
+          <motion.div variants={itemVariants}>
+            <p className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-xs md:text-sm font-medium text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
+              Open to full-time roles and freelance projects
+            </p>
+          </motion.div>
+
           {/* 1. Eyebrow */}
           <motion.p
             className="text-sm font-medium text-[var(--color-text-tertiary)] mb-4 tracking-wide uppercase"

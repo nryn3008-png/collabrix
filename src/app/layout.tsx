@@ -13,9 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Aman Soni — Product Designer & Developer',
+  title: {
+    default: 'Aman Soni — Product Designer & Developer',
+    template: '%s — Aman Soni',
+  },
   description:
-    'Product designer with 4+ years of experience helping founders and teams turn ideas into real, working software. I handle design, systems, and code.',
+    'Product designer with 4+ years of experience turning ideas into real, working software. I handle design, systems, and code. Open to full-time roles and freelance projects.',
   keywords: [
     'Product Designer',
     'UX Designer',

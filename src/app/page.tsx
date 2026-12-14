@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import SelectedWork from '@/components/SelectedWork';
 import About from '@/components/About';
 import WhatIDo from '@/components/WhatIDo';
 import HowIWork from '@/components/HowIWork';
@@ -15,6 +16,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <SelectedWork />
         <About />
         <WhatIDo />
         <HowIWork />

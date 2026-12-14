@@ -3,11 +3,13 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
+// `route` links are real pages; the rest are sections of the home page
 const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#expertise', label: 'What I Do' },
-  { href: '#process', label: 'Process' },
-  { href: '#clients', label: 'Who I Help' },
+  { href: '/work', label: 'Work', route: true },
+  { href: '#about', label: 'About', route: false },
+  { href: '#expertise', label: 'What I Do', route: false },
+  { href: '#process', label: 'Process', route: false },
+  { href: '/knowmore', label: 'Resume', route: true },
 ];
 
 export default function Header() {
@@ -43,12 +45,13 @@ export default function Header() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={isHome ? link.href : `/${link.href}`}
-                className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                href={link.route || isHome ? link.href : `/${link.href}`}
+                aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+                className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] aria-[current=page]:text-[var(--color-text-primary)] transition-colors"
               >
                 {link.label}
               </a>
@@ -99,7 +102,7 @@ export default function Header() {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={isHome ? link.href : `/${link.href}`}
+                  href={link.route || isHome ? link.href : `/${link.href}`}
                   className="text-base text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
