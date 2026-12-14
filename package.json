@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "resume": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --user-data-dir=\"${TMPDIR:-/tmp}/resume-chrome\" --no-pdf-header-footer --print-to-pdf=\"$PWD/public/aman-soni-resume.pdf\" \"file://$PWD/resume/resume.html\""
   },
   "dependencies": {
     "framer-motion": "^12.28.1",

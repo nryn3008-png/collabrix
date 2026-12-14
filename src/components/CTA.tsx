@@ -18,8 +18,8 @@ export default function CTA() {
           <StaggerItem>
             <p className="text-lg text-[var(--color-text-secondary)] mb-10 leading-relaxed">
               If you have an idea, a product that needs design work, or a team that
-              needs help shipping—let&apos;s talk. I&apos;m available for freelance and
-              contract work.
+              needs help shipping—let&apos;s talk. I&apos;m open to full-time product
+              design roles and available for freelance and contract work.
             </p>
           </StaggerItem>
 
@@ -65,6 +65,14 @@ export default function CTA() {
                 className="text-[var(--color-text-primary)] underline underline-offset-2 hover:no-underline"
               >
                 Book a call
+              </a>
+              {' · '}
+              <a
+                href="/aman-soni-resume.pdf"
+                download
+                className="text-[var(--color-text-primary)] underline underline-offset-2 hover:no-underline"
+              >
+                Download resume
               </a>
             </p>
           </StaggerItem>
