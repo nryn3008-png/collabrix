@@ -44,7 +44,7 @@ export default function WhyMe() {
         <StaggerContainer className="grid md:grid-cols-2 gap-x-12 gap-y-10">
           {differentiators.map((item, index) => (
             <StaggerItem key={index}>
-              <div className="relative pl-6 border-l-2 border-[var(--color-border)]">
+              <div className="relative pl-6 border-l-2 border-[var(--color-powder-strong)]">
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-2">
                   {item.title}
                 </h3>

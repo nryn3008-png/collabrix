@@ -2,20 +2,18 @@
 
 /* Design Tokens */
 :root {
-  /* Colors - Neutral palette for calm, confident feel */
-  --color-bg: #fafafa;
+  /* Colors - powder blue theme. Powder is for surfaces only: it is too pale for text */
+  --color-bg: #f5f9fd;
   --color-bg-elevated: #ffffff;
-  --color-text-primary: #0f0f0f;
-  --color-text-secondary: #525252;
-  --color-text-tertiary: #737373;
-  --color-border: #e5e5e5;
-  --color-border-subtle: #f0f0f0;
-  --color-accent: #0f0f0f;
-  --color-accent-hover: #262626;
-
-  /* Emphasis tokens for headline */
-  --color-text-emphasis: #0f0f0f;
-  --color-emphasis-underline: rgba(15, 15, 15, 0.2);
+  --color-text-primary: #0f1c2e;
+  --color-text-secondary: #43536a;
+  --color-text-tertiary: #56667d;
+  --color-border: #d3e0ed;
+  --color-border-subtle: #e7f0f8;
+  --color-accent: #1d5b96;        /* text, icons, buttons */
+  --color-accent-hover: #164875;
+  --color-powder: #d9e9f7;        /* hero, panels, tiles */
+  --color-powder-strong: #a9cfec; /* rules and decoration */
 
   /* Typography Scale */
   --font-size-xs: 0.75rem;      /* 12px */
@@ -108,13 +106,13 @@ body {
 
 /* Selection */
 ::selection {
-  background: var(--color-text-primary);
+  background: var(--color-accent);
   color: var(--color-bg);
 }
 
 /* Focus Styles */
 :focus-visible {
-  outline: 2px solid var(--color-text-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -215,16 +213,4 @@ html {
 .card-hover-content {
   position: relative;
   z-index: 1;
-}
-
-/* ============================================
-   Hero Emphasis - "build" underline
-   ============================================ */
-
-.hero-emphasis {
-  color: var(--color-text-emphasis);
-  text-decoration: underline;
-  text-decoration-color: var(--color-emphasis-underline);
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 0.08em;
 }

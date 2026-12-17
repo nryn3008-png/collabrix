@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SectionReveal, StaggerContainer, StaggerItem, HeroReveal, HeroItem } from '@/lib/motion';
@@ -288,7 +289,7 @@ const hobbies = [
 function YearsCounter() {
   return (
     <div className="flex items-center gap-3 mb-10">
-      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--color-text-primary)]">
+      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--color-accent)]">
         <BriefcaseIcon className="text-[var(--color-bg)]" />
       </div>
       <div>
@@ -324,13 +325,13 @@ function ExperienceCard({ exp, index, isOpen, onToggle, isLast }: ExperienceCard
       <div
         className={`absolute left-0 top-6 w-[15px] h-[15px] rounded-full border-2 transition-colors ${
           exp.isCurrent
-            ? 'border-[var(--color-text-primary)] bg-[var(--color-text-primary)]'
+            ? 'border-[var(--color-text-primary)] bg-[var(--color-accent)]'
             : 'border-[var(--color-text-tertiary)] bg-[var(--color-bg)]'
         }`}
       >
         {/* Active pulse for current role */}
         {exp.isCurrent && (
-          <span className="absolute inset-0 rounded-full animate-ping bg-[var(--color-text-primary)] opacity-20" />
+          <span className="absolute inset-0 rounded-full animate-ping bg-[var(--color-accent)] opacity-20" />
         )}
       </div>
 
@@ -341,7 +342,7 @@ function ExperienceCard({ exp, index, isOpen, onToggle, isLast }: ExperienceCard
         <div className="card-hover-content">
           {/* Current badge */}
           {exp.isCurrent && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-bg)] bg-[var(--color-text-primary)] rounded-full mb-4">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-[var(--color-bg)] bg-[var(--color-accent)] rounded-full mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-bg)] animate-pulse" />
               Current role
             </span>
@@ -818,7 +819,7 @@ export default function KnowMore() {
             {shouldReduceMotion ? (
               <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 md:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--color-text-primary)]">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--color-accent)]">
                     <span className="text-[var(--color-bg)]">
                       <ZapIcon />
                     </span>
@@ -836,7 +837,7 @@ export default function KnowMore() {
                 <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6 md:p-8 card-hover-effect">
                   <div className="card-hover-content">
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--color-text-primary)]">
+                      <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-[var(--color-accent)]">
                         <span className="text-[var(--color-bg)]">
                           <ZapIcon />
                         </span>

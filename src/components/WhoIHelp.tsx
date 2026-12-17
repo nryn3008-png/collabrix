@@ -73,7 +73,7 @@ export default function WhoIHelp() {
               {projectTypes.map((type, index) => (
                 <span
                   key={index}
-                  className="px-4 py-2 text-sm text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full"
+                  className="px-4 py-2 text-sm text-[var(--color-text-secondary)] bg-[var(--color-powder)] rounded-full"
                 >
                   {type}
                 </span>

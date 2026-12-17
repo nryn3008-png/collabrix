@@ -15,18 +15,18 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 80,
-          background: '#0a0a0a',
-          color: '#ffffff',
+          background: '#d9e9f7',
+          color: '#0f1c2e',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#888888', letterSpacing: 2 }}>
+        <div style={{ display: 'flex', fontSize: 28, color: '#1d5b96', letterSpacing: 2 }}>
           PRODUCT DESIGNER &amp; DEVELOPER
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 88, fontWeight: 600, letterSpacing: -3, lineHeight: 1.05 }}>
             I design products and build them too.
           </div>
-          <div style={{ display: 'flex', marginTop: 40, fontSize: 36, color: '#b0b0b0' }}>
+          <div style={{ display: 'flex', marginTop: 40, fontSize: 36, color: '#43536a' }}>
             Aman Soni
           </div>
         </div>

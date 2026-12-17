@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { HeroReveal, HeroItem } from '@/lib/motion';

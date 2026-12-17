@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, Variants } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { ReactNode } from 'react';
 
 /**

@@ -11,7 +11,7 @@ export default function ProjectCard({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="block h-full border border-[var(--color-border)] rounded-2xl overflow-hidden hover:border-[var(--color-text-tertiary)] transition-all duration-200 group"
+      className="block h-full border border-[var(--color-border)] rounded-2xl overflow-hidden bg-[var(--color-bg-elevated)] hover:border-[var(--color-accent)] transition-all duration-200 group"
     >
       {/* Thumbnail area */}
       <div className={`w-full ${compact ? 'h-36 md:h-44' : 'h-48 md:h-64'} bg-[var(--color-bg-elevated)] border-b border-[var(--color-border)] flex items-center justify-center relative overflow-hidden`}>
@@ -20,7 +20,7 @@ export default function ProjectCard({
           <p className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">
             {project.title.split('—')[0].trim()}
           </p>
-          <p className="text-sm text-[var(--color-text-tertiary)] mt-1">
+          <p className="text-sm text-[var(--color-text-secondary)] mt-1">
             {project.url}
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function ProjectCard({
             {project.category}
           </p>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-600">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
               {project.status}
             </span>
@@ -43,7 +43,7 @@ export default function ProjectCard({
           </div>
         </div>
 
-        <h3 className="text-xl md:text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-3 group-hover:text-[var(--color-text-secondary)] transition-colors">
+        <h3 className="text-xl md:text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-3 group-hover:text-[var(--color-accent)] transition-colors">
           {project.title}
         </h3>
 
@@ -55,7 +55,7 @@ export default function ProjectCard({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6 py-5 border-y border-[var(--color-border)]">
           {project.stats.map((stat) => (
             <div key={stat.label}>
-              <p className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+              <p className="text-2xl font-semibold text-[var(--color-accent)] tracking-tight">
                 {stat.value}
               </p>
               <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">
@@ -77,7 +77,7 @@ export default function ProjectCard({
               </span>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-primary)] transition-colors shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-accent)] transition-colors shrink-0">
             Read case study
             <svg
               className="w-4 h-4 transition-transform group-hover:translate-x-0.5"

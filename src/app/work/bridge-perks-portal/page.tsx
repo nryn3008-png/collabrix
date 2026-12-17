@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SectionReveal, StaggerContainer, StaggerItem, HeroReveal, HeroItem } from '@/lib/motion';
@@ -106,7 +106,7 @@ export default function BridgePerksPortalCaseStudy() {
           {/* ━━━ HERO — The Hook ━━━ */}
           {shouldReduceMotion ? (
             <header className="mb-16 md:mb-20">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-600 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span>
               <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
                 How I turned access control into an engagement funnel for 400+ vendor perks
               </h1>
@@ -123,7 +123,7 @@ export default function BridgePerksPortalCaseStudy() {
           ) : (
             <HeroReveal>
               <header className="mb-16 md:mb-20">
-                <HeroItem><span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-600 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span></HeroItem>
+                <HeroItem><span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span></HeroItem>
                 <HeroItem>
                   <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
                     How I turned access control into an engagement funnel for 400+ vendor perks
@@ -150,7 +150,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Context</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Context</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Setting the stage</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Bridge needed to turn a generic vendor portal into a product that reinforced VC exclusivity</h2>
@@ -167,9 +167,9 @@ export default function BridgePerksPortalCaseStudy() {
                 </div>
                 <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   {[
-                    { icon: IconShield, label: 'What Bridge had', items: ['VC social graph', 'Portfolio relationships', 'GetProven vendor API', 'Basic perk listings'], color: '#0EA02E' },
-                    { icon: IconX, label: 'What was missing', items: ['Domain-gated access control', 'Brand alignment with Bridge', 'API failure resilience', 'Admin marketplace tooling'], color: '#E13535' },
-                    { icon: IconBolt, label: 'What I built', items: ['Tiered access gate system', 'Full Bridge design system', 'Cached fallback architecture', '7-section admin dashboard'], color: '#0038FF' },
+                    { icon: IconShield, label: 'What Bridge had', items: ['VC social graph', 'Portfolio relationships', 'GetProven vendor API', 'Basic perk listings'], color: '#0B6E3E' },
+                    { icon: IconX, label: 'What was missing', items: ['Domain-gated access control', 'Brand alignment with Bridge', 'API failure resilience', 'Admin marketplace tooling'], color: '#BA2020' },
+                    { icon: IconBolt, label: 'What I built', items: ['Tiered access gate system', 'Full Bridge design system', 'Cached fallback architecture', '7-section admin dashboard'], color: '#1d5b96' },
                   ].map((col) => {
                     const Icon = col.icon;
                     return (
@@ -216,7 +216,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Problem</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Problem</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">What was broken</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Without meaningful access control, a perks marketplace is just another coupon site</h2>
@@ -224,8 +224,8 @@ export default function BridgePerksPortalCaseStudy() {
               {/* Three perspectives as numbered cards */}
               <div className="grid md:grid-cols-3 gap-4 mb-10">
                 {[
-                  { num: '01', lens: 'User perspective', icon: IconUser, text: 'Founders navigated a third-party interface that didn\u2019t feel like Bridge. There was no sense of exclusivity \u2014 anyone could browse and redeem, which undermined the core value proposition of being VC-backed. When GetProven went down, founders saw blank pages with no explanation.', color: '#568FFF' },
-                  { num: '02', lens: 'Business perspective', icon: IconChart, text: 'The perks program was a key retention lever for Bridge\u2019s VC network. If portfolio company founders didn\u2019t feel the perks were exclusive and valuable, VCs had less reason to stay on Bridge. The generic portal was actively undermining the network\u2019s value.', color: '#0038FF' },
+                  { num: '01', lens: 'User perspective', icon: IconUser, text: 'Founders navigated a third-party interface that didn\u2019t feel like Bridge. There was no sense of exclusivity \u2014 anyone could browse and redeem, which undermined the core value proposition of being VC-backed. When GetProven went down, founders saw blank pages with no explanation.', color: '#2A62C4' },
+                  { num: '02', lens: 'Business perspective', icon: IconChart, text: 'The perks program was a key retention lever for Bridge\u2019s VC network. If portfolio company founders didn\u2019t feel the perks were exclusive and valuable, VCs had less reason to stay on Bridge. The generic portal was actively undermining the network\u2019s value.', color: '#1d5b96' },
                   { num: '03', lens: 'Technical perspective', icon: IconCog, text: 'The upstream GetProven API had reliability issues, and there was no caching layer. Denied users received no context about why they were restricted or how to get access. Admin visibility into the marketplace was nonexistent.', color: '#7450DA' },
                 ].map((p) => {
                   const Icon = p.icon;
@@ -249,24 +249,24 @@ export default function BridgePerksPortalCaseStudy() {
                 <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2 h-2 rounded-full bg-[#E13535]" />
-                      <p className="text-[10px] font-medium text-[#E13535] uppercase tracking-widest">Before &mdash; GetProven iframe</p>
+                      <div className="w-2 h-2 rounded-full bg-[#BA2020]" />
+                      <p className="text-[10px] font-medium text-[#BA2020] uppercase tracking-widest">Before &mdash; GetProven iframe</p>
                     </div>
                     <div className="space-y-2">
                       {['No access control — anyone could browse and redeem', 'Generic third-party UI with no Bridge branding', 'Blank pages during API outages', 'No admin visibility into usage or vendor health', 'Denied users had no path to access'].map((item) => (
-                        <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconX className="text-[#E13535]/60 shrink-0 mt-0.5" />{item}</div>
+                        <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
                     <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">Generic portal. No exclusivity. No brand. No resilience.</p>
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
-                      <div className="w-2 h-2 rounded-full bg-[#0EA02E]" />
-                      <p className="text-[10px] font-medium text-[#0EA02E] uppercase tracking-widest">After &mdash; Bridge Perks Portal</p>
+                      <div className="w-2 h-2 rounded-full bg-[#0B6E3E]" />
+                      <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">After &mdash; Bridge Perks Portal</p>
                     </div>
                     <div className="space-y-2">
                       {['Domain-gated access with 300+ whitelisted VCs', 'Full Bridge brand alignment across every screen', 'Tiered UX — granted, browse, and restricted states', 'Cached fallback with staleness indicators during outages', '7-section admin dashboard for full marketplace operations'].map((item) => (
-                        <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0EA02E] shrink-0 mt-0.5" />{item}</div>
+                        <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
                     <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">VC-gated exclusivity. Bridge brand. Resilient architecture.</p>
@@ -282,7 +282,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Discovery</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Discovery</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Research &amp; synthesis</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">I started with the access control problem because it was the one nobody had solved well</h2>
@@ -313,13 +313,13 @@ export default function BridgePerksPortalCaseStudy() {
 
               {/* Personas */}
               <div className="flex items-center gap-3 mb-6">
-                <IconUser className="text-[#0038FF]" />
+                <IconUser className="text-[var(--color-accent)]" />
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">User personas I designed for</h3>
               </div>
               <Stagger className="grid md:grid-cols-3 gap-4 mb-10">
                 {[
-                  { icon: IconUser, role: 'Startup Founders & Employees', ctx: 'VC-backed company team members', goal: 'Browse and redeem exclusive perks — cloud credits, dev tools, marketing spend, HR platforms.', needs: ['Quick browsing with filters', 'Clear redemption flow', 'Understand access status instantly'], color: '#568FFF' },
-                  { icon: IconBuilding, role: 'VC Firm Team Members', ctx: 'Partners, associates, talent partners', goal: 'Access perks themselves and manage their portfolio companies\u2019 whitelist.', needs: ['Self-serve access', 'Portfolio company management', 'See what perks their network offers'], color: '#0038FF' },
+                  { icon: IconUser, role: 'Startup Founders & Employees', ctx: 'VC-backed company team members', goal: 'Browse and redeem exclusive perks — cloud credits, dev tools, marketing spend, HR platforms.', needs: ['Quick browsing with filters', 'Clear redemption flow', 'Understand access status instantly'], color: '#2A62C4' },
+                  { icon: IconBuilding, role: 'VC Firm Team Members', ctx: 'Partners, associates, talent partners', goal: 'Access perks themselves and manage their portfolio companies\u2019 whitelist.', needs: ['Self-serve access', 'Portfolio company management', 'See what perks their network offers'], color: '#1d5b96' },
                   { icon: IconCog, role: 'Bridge Admins', ctx: 'Platform operations team', goal: 'Manage the full marketplace — providers, vendors, offers, access requests, analytics.', needs: ['Bulk operations', 'Vendor health monitoring', 'Access request review with context'], color: '#7450DA' },
                 ].map((p) => {
                   const Icon = p.icon;
@@ -354,7 +354,7 @@ export default function BridgePerksPortalCaseStudy() {
 
               {/* Design Principles */}
               <div className="flex items-center gap-3 mb-6">
-                <IconShield className="text-[#0038FF]" />
+                <IconShield className="text-[var(--color-accent)]" />
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Design principles I established</h3>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
@@ -387,7 +387,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Process</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Process</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Architecture decisions</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Four design decisions that shaped the product</h2>
@@ -403,7 +403,7 @@ export default function BridgePerksPortalCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">01</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">01</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Trust through delay</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The 8-second access gate — a scanning metaphor that builds trust</h3>
@@ -419,8 +419,8 @@ export default function BridgePerksPortalCaseStudy() {
                   </div>
                   <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                     {[
-                      { icon: IconShield, state: 'Granted', visual: 'Green check', trigger: 'Email matches whitelisted VC/portfolio domain', desc: 'Full access to all perk details and redemption links. VC affiliation shown as trust badge.', color: '#0EA02E' },
-                      { icon: IconEye, state: 'Browse Mode', visual: 'Eye icon', trigger: 'Work email not in whitelist', desc: 'Can browse all perk cards freely. Blocked at redemption with access request flow.', color: '#568FFF' },
+                      { icon: IconShield, state: 'Granted', visual: 'Green check', trigger: 'Email matches whitelisted VC/portfolio domain', desc: 'Full access to all perk details and redemption links. VC affiliation shown as trust badge.', color: '#0B6E3E' },
+                      { icon: IconEye, state: 'Browse Mode', visual: 'Eye icon', trigger: 'Work email not in whitelist', desc: 'Can browse all perk cards freely. Blocked at redemption with access request flow.', color: '#2A62C4' },
                       { icon: IconGlobe, state: 'Explore Mode', visual: 'Compass icon', trigger: 'Personal email (Gmail, Yahoo, etc.)', desc: 'Same browse access. Prompted to re-enter work email for domain verification.', color: '#7450DA' },
                     ].map((s) => (
                       <div key={s.state} className="p-5">
@@ -454,7 +454,7 @@ export default function BridgePerksPortalCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">02</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">02</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Engagement architecture</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Browse mode for denied users — show the catalog, block at redemption</h3>
@@ -467,18 +467,18 @@ export default function BridgePerksPortalCaseStudy() {
                 <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
                   <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                     <div className="p-5">
-                      <p className="text-[10px] font-medium text-[#0EA02E] uppercase tracking-widest mb-3">What denied users CAN do</p>
+                      <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest mb-3">What denied users CAN do</p>
                       <div className="space-y-2">
                         {['Browse all 400+ perk cards freely', 'Use filters and search', 'Switch between Grid and By Vendor views', 'See perk titles, vendors, and categories', 'Discover the full breadth of the marketplace'].map((item) => (
-                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0EA02E] shrink-0 mt-0.5" />{item}</div>
+                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
                         ))}
                       </div>
                     </div>
                     <div className="p-5">
-                      <p className="text-[10px] font-medium text-[#E13535] uppercase tracking-widest mb-3">What denied users CANNOT do</p>
+                      <p className="text-[10px] font-medium text-[#BA2020] uppercase tracking-widest mb-3">What denied users CANNOT do</p>
                       <div className="space-y-2">
                         {['See perk detail content (blurred)', 'Access redemption links', 'View deal values and discount specifics', 'Redeem any offer'].map((item) => (
-                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconX className="text-[#E13535]/60 shrink-0 mt-0.5" />{item}</div>
+                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
                         ))}
                       </div>
                     </div>
@@ -537,7 +537,7 @@ export default function BridgePerksPortalCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">03</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">03</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Friction reduction</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Interactive VC directory — replacing text input with single-tap selection</h3>
@@ -583,7 +583,7 @@ export default function BridgePerksPortalCaseStudy() {
             <section>
               <div className="mb-12">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">04</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">04</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Resilience architecture</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Designing for API failure — cached fallback with staleness indicators</h3>
@@ -595,8 +595,8 @@ export default function BridgePerksPortalCaseStudy() {
                 {/* Visual: Freshness states */}
                 <div className="grid sm:grid-cols-3 gap-4 mb-6">
                   {[
-                    { label: 'Live', time: 'API responding', color: '#0D7C47', desc: 'Fresh data from GetProven. No indicators needed. This is the normal state.' },
-                    { label: 'Cached', time: 'API down, data < 24h', color: '#B08A00', desc: 'Amber "Showing cached data" banner. Users can browse and plan. Data is slightly stale but functional.' },
+                    { label: 'Live', time: 'API responding', color: '#0B6E3E', desc: 'Fresh data from GetProven. No indicators needed. This is the normal state.' },
+                    { label: 'Cached', time: 'API down, data < 24h', color: '#735A00', desc: 'Amber "Showing cached data" banner. Users can browse and plan. Data is slightly stale but functional.' },
                     { label: 'Stale', time: 'API down, data > 24h', color: '#D93025', desc: 'Enhanced warning with timestamp. Users know the data may be outdated. Admin gets sync failure alerts.' },
                   ].map((s) => (
                     <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5">
@@ -641,7 +641,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">System</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">System</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Design foundation</p>
               </div>
               <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The design system I built for brand alignment</h3>
@@ -698,7 +698,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Shipped</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Shipped</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Production features</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Every page designed with intent — from landing to admin dashboard</h2>
@@ -709,10 +709,10 @@ export default function BridgePerksPortalCaseStudy() {
 
               <Stagger className="grid md:grid-cols-2 gap-4 mb-12">
                 {[
-                  { t: 'Landing Page', desc: 'Scroll-triggered animations with staggered fade-in-up, count-up stats, infinite logo marquee. Three-step "How It Works" with animated connector lines. Gradient CTA section.', why: 'The page communicates exclusivity and breadth. Logo marquee signals "real companies use this." Count-up stats make the scale tangible. Gradient CTA creates urgency without aggression.', color: '#568FFF' },
-                  { t: 'Perks Listing', desc: 'Dual view modes: Grid (card layout) and By Vendor (accordion groups with smooth CSS grid height animation). Combined filter dropdown with 4 cascading categories. Three-tier default sort.', why: 'Dual view maps to two browsing behaviors: "I know what I need" (grid + filters) vs. "I want to see what Stripe offers" (vendor view). Three-tier sort surfaces best content without user action.', color: '#0038FF' },
+                  { t: 'Landing Page', desc: 'Scroll-triggered animations with staggered fade-in-up, count-up stats, infinite logo marquee. Three-step "How It Works" with animated connector lines. Gradient CTA section.', why: 'The page communicates exclusivity and breadth. Logo marquee signals "real companies use this." Count-up stats make the scale tangible. Gradient CTA creates urgency without aggression.', color: '#2A62C4' },
+                  { t: 'Perks Listing', desc: 'Dual view modes: Grid (card layout) and By Vendor (accordion groups with smooth CSS grid height animation). Combined filter dropdown with 4 cascading categories. Three-tier default sort.', why: 'Dual view maps to two browsing behaviors: "I know what I need" (grid + filters) vs. "I want to see what Stripe offers" (vendor view). Three-tier sort surfaces best content without user action.', color: '#1d5b96' },
                   { t: 'Perk Detail Page', desc: 'Two-column layout: offer context + redemption sidebar. Value pills showing deal value, discount, and estimated savings. Related perks grid. Glassmorphic hero with backdrop blur.', why: 'Value pills translate abstract "perks" into concrete dollar amounts — the key conversion element. For denied users, blurred content + modal creates FOMO without frustration.', color: '#7450DA' },
-                  { t: 'Admin Dashboard — 7 Sections', desc: 'Analytics with redemption metrics. Offer and vendor tracking tables with search, filters, sync-to-DB. CSV bulk upload with drag-drop, validation, preview, confirmation. Access request review with colleague lookup. Vendor group management. Provider config and audit log.', why: 'Designed for operators. Every table has search and filters because data sets are large. CSV upload has validation AND preview because bad imports break the marketplace. Access review surfaces colleague info for faster decisions.', color: '#0D7C47' },
+                  { t: 'Admin Dashboard — 7 Sections', desc: 'Analytics with redemption metrics. Offer and vendor tracking tables with search, filters, sync-to-DB. CSV bulk upload with drag-drop, validation, preview, confirmation. Access request review with colleague lookup. Vendor group management. Provider config and audit log.', why: 'Designed for operators. Every table has search and filters because data sets are large. CSV upload has validation AND preview because bad imports break the marketplace. Access review surfaces colleague info for faster decisions.', color: '#0B6E3E' },
                 ].map((f, i) => (
                   <Item key={f.t}>
                     <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
@@ -733,21 +733,21 @@ export default function BridgePerksPortalCaseStudy() {
 
               {/* Accessibility + Micro-interactions */}
               <div className="grid md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-[#0EA02E]/20 p-5 bg-[#0EA02E]/[0.02]">
+                <div className="rounded-xl border border-[#0B6E3E]/20 p-5 bg-[#0B6E3E]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
-                    <IconShield className="text-[#0EA02E]" />
-                    <p className="text-[10px] font-medium text-[#0EA02E] uppercase tracking-widest">Accessibility (WCAG 2.2 AA)</p>
+                    <IconShield className="text-[#0B6E3E]" />
+                    <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">Accessibility (WCAG 2.2 AA)</p>
                   </div>
                   <div className="space-y-2">
                     {['Focus traps in all modals (restricted modal, CSV upload, confirmation dialogs)', 'aria-live regions for access gate status updates', 'Full keyboard navigation — every element reachable via Tab', 'All animations respect prefers-reduced-motion', 'Page-specific document titles and aria-current on navigation', 'Minimum 48px touch targets, focus-visible rings on all controls'].map((a) => (
-                      <div key={a} className="flex gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0EA02E] shrink-0 mt-0.5" />{a}</div>
+                      <div key={a} className="flex gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{a}</div>
                     ))}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[#0038FF]/20 p-5 bg-[#0038FF]/[0.02]">
+                <div className="rounded-xl border border-[var(--color-accent)]/20 p-5 bg-[var(--color-accent)]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
-                    <IconSparkle className="text-[#0038FF]" />
-                    <p className="text-[10px] font-medium text-[#0038FF] uppercase tracking-widest">Micro-interactions I specified</p>
+                    <IconSparkle className="text-[var(--color-accent)]" />
+                    <p className="text-[10px] font-medium text-[var(--color-accent)] uppercase tracking-widest">Micro-interactions I specified</p>
                   </div>
                   <div className="space-y-2">
                     {[
@@ -757,7 +757,7 @@ export default function BridgePerksPortalCaseStudy() {
                       { label: 'Logo marquee', value: 'Infinite scroll, pauses on hover' },
                     ].map((a) => (
                       <div key={a.label} className="flex items-start gap-2">
-                        <IconBolt className="text-[#0038FF] shrink-0 mt-0.5" />
+                        <IconBolt className="text-[var(--color-accent)] shrink-0 mt-0.5" />
                         <p className="text-[11px] text-[var(--color-text-secondary)]"><span className="font-medium text-[var(--color-text-primary)]">{a.label}:</span> {a.value}</p>
                       </div>
                     ))}
@@ -773,7 +773,7 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Impact</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Impact</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Outcome &amp; results</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Shipped to production, serving Bridge&apos;s entire VC network</h2>
@@ -782,10 +782,10 @@ export default function BridgePerksPortalCaseStudy() {
               <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   {[
-                    { v: '400+', l: 'Perks Available', sub: 'From 100+ vendors', color: '#0EA02E' },
-                    { v: '300+', l: 'Whitelisted Domains', sub: 'VC + portfolio companies', color: '#0038FF' },
+                    { v: '400+', l: 'Perks Available', sub: 'From 100+ vendors', color: '#0B6E3E' },
+                    { v: '300+', l: 'Whitelisted Domains', sub: 'VC + portfolio companies', color: '#1d5b96' },
                     { v: '7', l: 'Admin Sections', sub: 'Full marketplace operations', color: '#7450DA' },
-                    { v: 'AA', l: 'WCAG Accessible', sub: 'Across all user flows', color: '#B08A00' },
+                    { v: 'AA', l: 'WCAG Accessible', sub: 'Across all user flows', color: '#735A00' },
                   ].map((s) => (
                     <div key={s.l} className="p-5 text-center">
                       <p className="text-3xl font-bold tracking-tight mb-1" style={{ color: s.color }}>{s.v}</p>
@@ -799,10 +799,10 @@ export default function BridgePerksPortalCaseStudy() {
               {/* Key takeaways */}
               <Stagger className="grid md:grid-cols-2 gap-4 mb-10">
                 {[
-                  { icon: IconShield, t: 'Access control is a UX design challenge, not just a technical one', d: 'The difference between "you can\'t use this" and "here\'s how to get access" is entirely design. The tiered system turned a rejection into an onboarding funnel.', color: '#568FFF' },
-                  { icon: IconEye, t: 'Showing restricted content builds desire; hiding it kills it', d: 'Letting denied users browse freely but blocking at redemption was counterintuitive \u2014 but it\'s the right UX. You can\'t want what you can\'t see.', color: '#0038FF' },
+                  { icon: IconShield, t: 'Access control is a UX design challenge, not just a technical one', d: 'The difference between "you can\'t use this" and "here\'s how to get access" is entirely design. The tiered system turned a rejection into an onboarding funnel.', color: '#2A62C4' },
+                  { icon: IconEye, t: 'Showing restricted content builds desire; hiding it kills it', d: 'Letting denied users browse freely but blocking at redemption was counterintuitive \u2014 but it\'s the right UX. You can\'t want what you can\'t see.', color: '#1d5b96' },
                   { icon: IconBolt, t: 'Design for failure, not just success', d: 'The cached data fallback meant users never saw a blank page during API outages. Designing the failure state was as important as designing the happy path.', color: '#7450DA' },
-                  { icon: IconSparkle, t: 'A designer who ships is a designer who learns faster', d: 'Owning the full stack \u2014 from research to production \u2014 meant I could iterate on UX decisions in real-time, with real users, without waiting for handoffs.', color: '#0D7C47' },
+                  { icon: IconSparkle, t: 'A designer who ships is a designer who learns faster', d: 'Owning the full stack \u2014 from research to production \u2014 meant I could iterate on UX decisions in real-time, with real users, without waiting for handoffs.', color: '#0B6E3E' },
                 ].map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -832,13 +832,13 @@ export default function BridgePerksPortalCaseStudy() {
                 <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   <div className="p-5">
                     <div className="flex items-center gap-2 mb-3">
-                      <IconUser className="text-[#0038FF]" />
+                      <IconUser className="text-[var(--color-accent)]" />
                       <p className="text-xs font-semibold text-[var(--color-text-primary)]">Me (Product Designer)</p>
                     </div>
                     <div className="space-y-1.5">
                       {['Product strategy & scope definition', 'Access control UX architecture', 'Design system tokens & specifications', 'UX flows & interaction patterns', 'Visual hierarchy & layout decisions', 'API resilience design strategy'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
-                          <IconCheck className="text-[#0038FF] shrink-0 mt-0.5" />
+                          <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
                           <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
@@ -869,14 +869,14 @@ export default function BridgePerksPortalCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#0038FF] bg-[#0038FF]/8 px-2.5 py-0.5 rounded">Reflection</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Reflection</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Lessons learned</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug">What I&apos;d do differently next time</h2>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 {[
-                  { num: '01', title: 'Invest in the admin experience earlier', desc: 'The 7-section dashboard grew organically as operational needs surfaced, and some of the information architecture could be tighter. I\'d build analytics into the admin panel from day one \u2014 tracking which perks get redeemed most would help Bridge prioritize vendor relationships.', icon: IconChart, color: '#0038FF' },
+                  { num: '01', title: 'Invest in the admin experience earlier', desc: 'The 7-section dashboard grew organically as operational needs surfaced, and some of the information architecture could be tighter. I\'d build analytics into the admin panel from day one \u2014 tracking which perks get redeemed most would help Bridge prioritize vendor relationships.', icon: IconChart, color: '#1d5b96' },
                   { num: '02', title: 'Prototype the access gate animation sooner', desc: 'The 8-second scanning animation was the most debated design decision. Getting stakeholder buy-in earlier through a quick prototype would have saved iteration time. The final result validated the approach, but the path there was longer than necessary.', icon: IconEye, color: '#7450DA' },
                 ].map((r) => {
                   const Icon = r.icon;

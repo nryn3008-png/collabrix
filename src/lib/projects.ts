@@ -22,7 +22,7 @@ export const projects = [
     ],
     status: 'Live',
     url: 'jobs.brdg.app',
-    gradient: 'from-[#0038FF]/5 to-[#7450DA]/5',
+    gradient: 'from-[var(--color-powder)] to-[var(--color-powder-strong)]',
   },
   {
     slug: 'bridge-perks-portal',
@@ -47,7 +47,7 @@ export const projects = [
     ],
     status: 'Live',
     url: 'perks.brdg.app',
-    gradient: 'from-[#7450DA]/5 to-[#0038FF]/5',
+    gradient: 'from-[var(--color-powder-strong)] to-[var(--color-powder)]',
   },
 ];
 

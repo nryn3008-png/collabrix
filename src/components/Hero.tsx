@@ -1,247 +1,121 @@
 'use client';
 
-import { motion, useReducedMotion, Variants } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
+import { HeroReveal, HeroItem } from '@/lib/motion';
+import HeroShowcase, { type ShowcaseMode } from '@/components/HeroShowcase';
 
-/**
- * Temporal Storytelling Implementation
- *
- * Sequence:
- * 1. Eyebrow (0ms)
- * 2. Headline (120ms)
- * 3. Subheadline (240ms)
- * 4. CTAs (360ms)
- * 5. Process indicator (600ms+, staggered per step)
- *
- * Motion principles:
- * - Small vertical movement (6px max)
- * - Opacity fade only
- * - Runs once on load, never replays
- * - Respects reduced motion
- */
+// How long the wireframe shows before it turns into the finished screen
+const AUTOPLAY_DELAY = 2400;
 
-const processSteps = ['Understand', 'Design', 'Systemize', 'Build', 'Ship'];
-
-// Base timing
-const BASE_DELAY = 0.1;
-const STAGGER = 0.12;
-
-// Hero content variants
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: STAGGER,
-      delayChildren: BASE_DELAY,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-// Process indicator variants (appears after main content)
-const processContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      delayChildren: 0.7, // After CTAs
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const processStepVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-const arrowVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 0.35,
-    transition: {
-      duration: 0.3,
-      ease: 'easeOut',
-    },
-  },
-};
+const HANDLES = ['-top-1 -left-1', '-top-1 -right-1', '-bottom-1 -left-1', '-bottom-1 -right-1'];
 
 export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
+  const [mode, setMode] = useState<ShowcaseMode>('design');
+  const autoplay = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const touched = useRef(false);
+  const showcase = useRef<HTMLDivElement>(null);
+  // On phones the screen sits below the fold, so wait until it can be seen
+  const showcaseSeen = useInView(showcase, { once: true, amount: 0.6 });
 
-  // Static render for reduced motion
-  if (shouldReduceMotion) {
-    return (
-      <section className="min-h-screen flex items-start md:items-center pt-20 md:pt-0">
-        <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 py-16 md:py-24">
-          <div>
-            <p className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-xs md:text-sm font-medium text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
-              Open to full-time roles and freelance projects
-            </p>
-            <p className="text-sm font-medium text-[var(--color-text-tertiary)] mb-4 tracking-wide uppercase">
-              Product Designer & Developer
-            </p>
-            <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-semibold text-[var(--color-text-primary)] leading-[1.1] tracking-tight mb-6">
-              I{' '}
-              <span className="text-[var(--color-text-secondary)]">design</span>{' '}
-              products and{' '}
-              <span className="hero-emphasis">build</span>{' '}
-              them too.
-            </h1>
-            <p className="text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-10 max-w-2xl">
-              Product designer with 5+ years of experience helping founders and teams
-              turn ideas into real, working software. From early concepts to shipped
-              products—I handle design, systems, and code.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 mb-14">
-              <a href="#contact" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200">
-                Let&apos;s build together
-                <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <a href="/work" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200">
-                View my work
-              </a>
-            </div>
-            <div className="flex items-center gap-2 text-xs md:text-sm text-[var(--color-text-tertiary)] font-medium">
-              {processSteps.map((step, i) => (
-                <span key={step} className="flex items-center gap-2">
-                  <span>{step}</span>
-                  {i < processSteps.length - 1 && <span className="opacity-35">→</span>}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
+  useEffect(() => {
+    if (!showcaseSeen || touched.current) return;
+    // Nothing changes by itself for reduced-motion visitors; the controls still work
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    autoplay.current = setTimeout(() => setMode('build'), AUTOPLAY_DELAY);
+    return () => clearTimeout(autoplay.current);
+  }, [showcaseSeen]);
+
+  const choose = (next: ShowcaseMode) => {
+    touched.current = true;
+    clearTimeout(autoplay.current);
+    setMode(next);
+  };
 
   return (
-    <section className="min-h-screen flex items-start md:items-center pt-20 md:pt-0">
-      <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 py-16 md:py-24">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-        >
-          {/* 0. Availability */}
-          <motion.div variants={itemVariants}>
-            <p className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-xs md:text-sm font-medium text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
-              Open to full-time roles and freelance projects
-            </p>
-          </motion.div>
+    <section className="bg-[var(--color-powder)] lg:min-h-screen flex items-center pt-24 pb-16 lg:pt-28">
+      <div className="w-full max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+        <HeroReveal className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] gap-14 lg:gap-12 items-center">
+          <div>
+            <HeroItem>
+              <p className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 text-xs md:text-sm font-medium text-[var(--color-text-secondary)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500" aria-hidden="true" />
+                Open to full-time roles and freelance projects
+              </p>
+            </HeroItem>
 
-          {/* 1. Eyebrow */}
-          <motion.p
-            className="text-sm font-medium text-[var(--color-text-tertiary)] mb-4 tracking-wide uppercase"
-            variants={itemVariants}
-          >
-            Product Designer & Developer
-          </motion.p>
+            {/* Hovering or tapping the two words is a shortcut for the Design / Build buttons */}
+            <HeroItem>
+              <h1 className="text-5xl sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem] font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.035em] mb-7">
+                I{' '}
+                <span
+                  className="relative inline-block px-[0.08em] cursor-pointer text-[var(--color-accent)]"
+                  onMouseEnter={() => choose('design')}
+                  onClick={() => choose('design')}
+                >
+                  design
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-[0.06em] -bottom-[0.04em] border-2 border-[var(--color-accent)] transition-opacity duration-300 ${
+                      mode === 'design' ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    {HANDLES.map((position) => (
+                      <span
+                        key={position}
+                        className={`absolute ${position} w-2 h-2 bg-white border-2 border-[var(--color-accent)]`}
+                      />
+                    ))}
+                  </span>
+                </span>{' '}
+                products and{' '}
+                <span
+                  className={`inline-block px-[0.1em] -mx-[0.1em] rounded-lg cursor-pointer font-mono font-medium tracking-[-0.03em] transition-colors duration-300 ${
+                    mode === 'build'
+                      ? 'bg-[var(--color-text-primary)] text-[var(--color-bg)]'
+                      : 'text-[var(--color-text-primary)]'
+                  }`}
+                  onMouseEnter={() => choose('build')}
+                  onClick={() => choose('build')}
+                >
+                  build
+                </span>{' '}
+                them too.
+              </h1>
+            </HeroItem>
 
-          {/* 2. Headline */}
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-[3.5rem] font-semibold text-[var(--color-text-primary)] leading-[1.1] tracking-tight mb-6"
-            variants={itemVariants}
-          >
-            I{' '}
-            <span className="text-[var(--color-text-secondary)]">design</span>{' '}
-            products and{' '}
-            <span className="hero-emphasis">build</span>{' '}
-            them too.
-          </motion.h1>
+            <HeroItem>
+              <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-9 max-w-xl">
+                Product designer with 5+ years of experience helping founders and teams
+                turn ideas into real, working software, from early concepts to shipped
+                products.
+              </p>
+            </HeroItem>
 
-          {/* 3. Subheadline */}
-          <motion.p
-            className="text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed mb-10 max-w-2xl"
-            variants={itemVariants}
-          >
-            Product designer with 5+ years of experience helping founders and teams
-            turn ideas into real, working software. From early concepts to shipped
-            products—I handle design, systems, and code.
-          </motion.p>
+            <HeroItem>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="/work"
+                  className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-white bg-[var(--color-accent)] rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors duration-200"
+                >
+                  View my work
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-colors duration-200"
+                >
+                  Let&apos;s build together
+                </a>
+              </div>
+            </HeroItem>
+          </div>
 
-          {/* 4. CTAs */}
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 mb-14"
-            variants={itemVariants}
-          >
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200"
-            >
-              Let&apos;s build together
-              <svg
-                className="ml-2 w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M17 8l4 4m0 0l-4 4m4-4H3"
-                />
-              </svg>
-            </a>
-            <a
-              href="/work"
-              className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200"
-            >
-              View my work
-            </a>
-          </motion.div>
-
-          {/* 5. Process Indicator - Appears last */}
-          <motion.div
-            className="flex items-center gap-2 text-xs md:text-sm text-[var(--color-text-tertiary)] font-medium"
-            initial="hidden"
-            animate="visible"
-            variants={processContainerVariants}
-          >
-            {processSteps.map((step, index) => (
-              <motion.span
-                key={step}
-                className="flex items-center gap-2"
-                variants={processStepVariants}
-              >
-                <span>{step}</span>
-                {index < processSteps.length - 1 && (
-                  <motion.span variants={arrowVariants}>→</motion.span>
-                )}
-              </motion.span>
-            ))}
-          </motion.div>
-        </motion.div>
+          <HeroItem className="min-w-0">
+            <div ref={showcase}>
+              <HeroShowcase mode={mode} onModeChange={choose} />
+            </div>
+          </HeroItem>
+        </HeroReveal>
       </div>
     </section>
   );

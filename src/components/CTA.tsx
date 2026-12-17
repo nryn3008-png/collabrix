@@ -4,7 +4,7 @@ import { SectionReveal, StaggerContainer, StaggerItem } from '@/lib/motion';
 
 export default function CTA() {
   return (
-    <SectionReveal id="contact" className="py-20 md:py-32">
+    <SectionReveal id="contact" className="py-20 md:py-32 bg-[var(--color-powder)]">
       <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
         <StaggerContainer className="max-w-2xl mx-auto text-center">
           {/* Headline */}
@@ -56,13 +56,13 @@ export default function CTA() {
 
           {/* Alternative Contact */}
           <StaggerItem>
-            <p className="mt-8 text-base text-[var(--color-text-tertiary)]">
+            <p className="mt-8 text-base text-[var(--color-text-secondary)]">
               Prefer to schedule a call?{' '}
               <a
                 href="https://cal.com/aman-soni-jjx19i/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-text-primary)] underline underline-offset-2 hover:no-underline"
+                className="text-[var(--color-accent)] underline underline-offset-2 hover:no-underline"
               >
                 Book a call
               </a>
@@ -70,7 +70,7 @@ export default function CTA() {
               <a
                 href="/aman-soni-resume.pdf"
                 download
-                className="text-[var(--color-text-primary)] underline underline-offset-2 hover:no-underline"
+                className="text-[var(--color-accent)] underline underline-offset-2 hover:no-underline"
               >
                 Download resume
               </a>

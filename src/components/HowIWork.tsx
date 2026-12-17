@@ -177,8 +177,7 @@ export default function HowIWork() {
                   {/* Icon - primary step marker */}
                   <div className="flex items-center justify-center h-7">
                     <span
-                      className="text-[var(--color-text-secondary)]"
-                      style={{ opacity: 0.65 }}
+                      className="text-[var(--color-accent)]"
                     >
                       <Icon />
                     </span>

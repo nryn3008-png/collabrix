@@ -40,17 +40,9 @@ export default function IconContainer({
         ${sizeClasses[size]}
         flex items-center justify-center
         rounded-xl
-        bg-[#1a1a1a]
-        shadow-[0_4px_20px_rgba(0,0,0,0.25),0_0_0_1px_rgba(255,255,255,0.05)_inset]
+        bg-[var(--color-accent)]
         ${className}
       `}
-      style={{
-        boxShadow: `
-          0 4px 20px rgba(0, 0, 0, 0.25),
-          0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-          0 1px 0 rgba(255, 255, 255, 0.05) inset
-        `,
-      }}
     >
       {children}
     </div>
