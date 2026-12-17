@@ -8,7 +8,7 @@ import HeroShowcase, { type ShowcaseMode } from '@/components/HeroShowcase';
 // How long the wireframe shows before it turns into the finished screen
 const AUTOPLAY_DELAY = 2400;
 
-const HANDLES = ['-top-1 -left-1', '-top-1 -right-1', '-bottom-1 -left-1', '-bottom-1 -right-1'];
+const HANDLES = ['-top-1.5 -left-1.5', '-top-1.5 -right-1.5', '-bottom-1.5 -left-1.5', '-bottom-1.5 -right-1.5'];
 
 export default function Hero() {
   const [mode, setMode] = useState<ShowcaseMode>('design');
@@ -49,21 +49,21 @@ export default function Hero() {
               <h1 className="text-5xl sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem] font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.035em] mb-7">
                 I{' '}
                 <span
-                  className="relative inline-block px-[0.08em] cursor-pointer text-[var(--color-accent)]"
+                  className="relative inline-block px-[0.08em] cursor-pointer"
                   onMouseEnter={() => choose('design')}
                   onClick={() => choose('design')}
                 >
                   design
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 top-[0.06em] -bottom-[0.04em] border-2 border-[var(--color-accent)] transition-opacity duration-300 ${
+                    className={`absolute inset-x-0 top-[0.06em] -bottom-[0.04em] border-[3px] border-[var(--color-mustard)] transition-opacity duration-300 ${
                       mode === 'design' ? 'opacity-100' : 'opacity-0'
                     }`}
                   >
                     {HANDLES.map((position) => (
                       <span
                         key={position}
-                        className={`absolute ${position} w-2 h-2 bg-white border-2 border-[var(--color-accent)]`}
+                        className={`absolute ${position} w-2.5 h-2.5 bg-white border-2 border-[var(--color-mustard)]`}
                       />
                     ))}
                   </span>
@@ -71,9 +71,7 @@ export default function Hero() {
                 products and{' '}
                 <span
                   className={`inline-block px-[0.1em] -mx-[0.1em] rounded-lg cursor-pointer font-mono font-medium tracking-[-0.03em] transition-colors duration-300 ${
-                    mode === 'build'
-                      ? 'bg-[var(--color-text-primary)] text-[var(--color-bg)]'
-                      : 'text-[var(--color-text-primary)]'
+                    mode === 'build' ? 'bg-[var(--color-mustard)]' : ''
                   }`}
                   onMouseEnter={() => choose('build')}
                   onClick={() => choose('build')}
@@ -96,7 +94,7 @@ export default function Hero() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   href="/work"
-                  className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-white bg-[var(--color-accent)] rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors duration-200"
+                  className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-[var(--color-text-primary)] bg-[var(--color-mustard)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
                 >
                   View my work
                 </a>

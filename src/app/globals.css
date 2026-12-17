@@ -2,18 +2,21 @@
 
 /* Design Tokens */
 :root {
-  /* Colors - powder blue theme. Powder is for surfaces only: it is too pale for text */
-  --color-bg: #f5f9fd;
+  /* Colors - mustard is the only accent, on very light powder blue with
+     navy ink. Powder and mustard are fills only: both are too pale for text */
+  --color-bg: #f7fafd;
   --color-bg-elevated: #ffffff;
   --color-text-primary: #0f1c2e;
   --color-text-secondary: #43536a;
   --color-text-tertiary: #56667d;
-  --color-border: #d3e0ed;
-  --color-border-subtle: #e7f0f8;
-  --color-accent: #1d5b96;        /* text, icons, buttons */
-  --color-accent-hover: #164875;
-  --color-powder: #d9e9f7;        /* hero, panels, tiles */
-  --color-powder-strong: #a9cfec; /* rules and decoration */
+  --color-border: #dae4ed;
+  --color-border-subtle: #edf3f8;
+  --color-accent: #0f1c2e;        /* navy ink for links and icons */
+  --color-powder: #eaf3fa;        /* hero, panels, tiles */
+  --color-powder-strong: #cfe2f1; /* rules and decoration */
+  --color-mustard: #e9b134;       /* main buttons and highlights, with text-primary on top */
+  --color-mustard-hover: #d99f1e;
+  --color-mustard-soft: #f8e6b8;
 
   /* Typography Scale */
   --font-size-xs: 0.75rem;      /* 12px */
@@ -106,8 +109,8 @@ body {
 
 /* Selection */
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-mustard);
+  color: var(--color-text-primary);
 }
 
 /* Focus Styles */

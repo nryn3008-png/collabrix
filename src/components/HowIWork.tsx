@@ -1,202 +1,196 @@
 'use client';
 
-import { SectionReveal, StaggerContainer, StaggerItem } from '@/lib/motion';
+import Image from 'next/image';
+import { useState, type ReactNode } from 'react';
+import { motion } from 'framer-motion';
+import { SectionReveal } from '@/lib/motion';
+import { Wireframe } from '@/components/HeroShowcase';
 
-/**
- * Process Icons - Simple line icons
- * Style: Single stroke, no fill, 18px, 60% opacity
- * Purpose: Visual scanning aid, not decoration
- */
+const SCREEN = '/case-studies/bridge-jobs/hero-job-board.jpg';
 
-// Search / Magnifying glass
-function IconDiscover() {
+function Screen({ alt }: { alt: string }) {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
+    <Image src={SCREEN} alt={alt} fill sizes="(min-width: 1024px) 600px, 90vw" className="object-cover" />
   );
 }
 
-// Target / Crosshair
-function IconDefine() {
+const NEEDS = [
+  { who: 'Talent', need: 'See which VCs back a company' },
+  { who: 'Hiring manager', need: 'Post jobs without duplicates' },
+  { who: 'VC team', need: 'Choose which companies show' },
+];
+
+function DiscoverVisual() {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <circle cx="12" cy="12" r="6" />
-      <circle cx="12" cy="12" r="2" />
-    </svg>
+    <div className="h-full flex flex-col justify-center gap-1.5 sm:gap-4 px-4 sm:px-10 bg-[var(--color-powder)]">
+      {NEEDS.map(({ who, need }, i) => (
+        <div
+          key={who}
+          className={`w-[88%] sm:w-[82%] px-3.5 py-2 sm:px-5 sm:py-3.5 rounded-xl bg-white border border-[var(--color-powder-strong)] ${
+            ['', 'self-center', 'self-end'][i]
+          }`}
+        >
+          <p className="text-xs text-[var(--color-text-tertiary)]">{who}</p>
+          <p className="text-[13px] sm:text-base font-medium leading-snug text-[var(--color-text-primary)]">{need}</p>
+        </div>
+      ))}
+    </div>
   );
 }
 
-// Grid / Layout
-function IconDesign() {
+const SURFACES = [
+  { name: 'Public board', state: 'Visible' },
+  { name: 'Techstars', state: 'Hidden' },
+  { name: 'Orange DAO', state: 'Featured' },
+];
+
+function DefineVisual() {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="7" height="7" />
-      <rect x="14" y="3" width="7" height="7" />
-      <rect x="14" y="14" width="7" height="7" />
-      <rect x="3" y="14" width="7" height="7" />
-    </svg>
+    <div className="h-full flex flex-col items-center justify-center px-5 sm:px-10 bg-[var(--color-powder)]">
+      <div className="px-5 py-3 rounded-xl bg-[var(--color-mustard)] text-center text-sm sm:text-base font-medium text-[var(--color-text-primary)]">
+        One job record
+      </div>
+      <svg className="w-2/3 h-10 sm:h-16 text-[var(--color-text-tertiary)]" viewBox="0 0 300 60" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M150 0v60M150 28H2v32M150 28h148v32" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className="w-full grid grid-cols-3 gap-2 sm:gap-4">
+        {SURFACES.map(({ name, state }) => (
+          <div key={name} className="px-2 py-3 sm:py-4 rounded-xl bg-white border border-[var(--color-powder-strong)] text-center">
+            <p className="text-xs sm:text-sm font-medium text-[var(--color-text-primary)]">{name}</p>
+            <p className="mt-0.5 text-xs text-[var(--color-text-tertiary)]">{state}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
-// Code brackets
-function IconDevelop() {
+function DevelopVisual() {
   return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
+    <>
+      <Wireframe />
+      <div className="absolute inset-0" style={{ clipPath: 'polygon(0 0, 62% 0, 42% 100%, 0 100%)' }}>
+        <Screen alt="Bridge Jobs, half wireframe and half finished interface" />
+      </div>
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M62 0L42 100" stroke="var(--color-mustard)" strokeWidth="4" vectorEffect="non-scaling-stroke" />
+      </svg>
+    </>
   );
 }
 
-// Rocket / Upload
-function IconDeploy() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
-      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
-      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
-      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
-    </svg>
-  );
-}
-
-const steps = [
+const steps: { title: string; description: string; caption: string; visual: ReactNode }[] = [
   {
     title: 'Discover',
     description:
-      'I start by understanding your problem, your users, and your constraints. No assumptions. Just questions until the picture is clear.',
-    icon: IconDiscover,
+      'I start with the problem, the people and the limits. On Bridge Jobs, three groups wanted different things from the same job post.',
+    caption: 'What each group needed',
+    visual: <DiscoverVisual />,
   },
   {
     title: 'Define',
     description:
-      'Together, we scope what matters. I help prioritize features, define success metrics, and set a direction that balances ambition with what\'s buildable.',
-    icon: IconDefine,
+      'Then I decide what matters and how it fits together. Here, one job record could appear differently in each network.',
+    caption: 'How one job reaches each page',
+    visual: <DefineVisual />,
   },
   {
     title: 'Design',
     description:
-      'I design in systems from day one—using Figma variables, tokens, and reusable components. You get a UI that scales, not just screens that look good.',
-    icon: IconDesign,
+      'I set the layout and hierarchy using tokens and reusable components, so the screens work as a system from the start.',
+    caption: 'Layout on a 12-column grid',
+    visual: <Wireframe />,
   },
   {
     title: 'Develop',
     description:
-      'Using AI-assisted tools, I build real, functional code. Not throwaway prototypes—actual React components you can ship or hand off to engineers.',
-    icon: IconDevelop,
+      'I build it as real front-end code with AI-assisted tools, checking each piece against the design as it goes in.',
+    caption: 'Design becoming code',
+    visual: <DevelopVisual />,
   },
   {
     title: 'Deploy',
     description:
-      'I push to production. Vercel, Netlify, wherever your stack lives. You see your product working in the real world, not just in a deck.',
-    icon: IconDeploy,
+      'I put it in front of real users, then keep improving it. The job board is live today.',
+    caption: 'jobs.brdg.app',
+    visual: <Screen alt="The finished Bridge Jobs job board" />,
   },
 ];
 
-export default function HowIWork() {
+function Frame({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
-    <SectionReveal id="process" className="py-20 md:py-32 bg-[var(--color-bg-elevated)]">
-      <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-16">
-          <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
-            A process built for speed and clarity
-          </h2>
-          <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl">
-            I keep things straightforward. Here&apos;s how projects typically move
-            from idea to shipped product.
-          </p>
-        </div>
+    <div className="overflow-hidden rounded-xl border border-[var(--color-powder-strong)] bg-white shadow-[0_24px_60px_-24px_rgba(15,28,46,0.28)]">
+      <div className="px-4 py-3 text-sm text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
+        {caption}
+      </div>
+      <div className="relative aspect-[1440/900] overflow-hidden">{children}</div>
+    </div>
+  );
+}
 
-        {/* Process Steps */}
-        <StaggerContainer className="space-y-0">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-            return (
-              <StaggerItem key={index}>
+/**
+ * One product carried through all five steps. On desktop the picture stays in
+ * place and changes as each step reaches the middle of the screen; on smaller
+ * screens every step carries its own picture.
+ */
+export default function HowIWork() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <SectionReveal id="process" className="py-20 md:py-28">
+      <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
+          From open question to live product
+        </h2>
+        <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl mb-12">
+          This is how I work, shown with one real project: Bridge Jobs.
+        </p>
+
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+          <ol className="space-y-14 lg:space-y-0">
+            {steps.map((step, i) => (
+              <motion.li
+                key={step.title}
+                onViewportEnter={() => setActive(i)}
+                viewport={{ margin: '-50% 0px -50% 0px' }}
+                className="lg:min-h-[46vh] lg:flex lg:flex-col lg:justify-center"
+              >
                 <div
-                  className={`relative grid grid-cols-[32px_1fr] gap-8 py-8 items-start ${
-                    index !== steps.length - 1
-                      ? 'border-b border-[var(--color-border)]'
-                      : ''
+                  className={`lg:pl-6 lg:border-l-4 transition-colors duration-300 ${
+                    active === i ? 'lg:border-[var(--color-mustard)]' : 'lg:border-[var(--color-border)]'
                   }`}
                 >
-                  {/* Icon - primary step marker */}
-                  <div className="flex items-center justify-center h-7">
-                    <span
-                      className="text-[var(--color-accent)]"
-                    >
-                      <Icon />
-                    </span>
-                  </div>
-
-                  {/* Step Content */}
-                  <div>
-                    <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-2 leading-7">
-                      {step.title}
-                    </h3>
-                    <p className="text-[var(--color-text-secondary)] leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
+                  <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-2">
+                    <span className="mr-2.5 text-[var(--color-text-tertiary)] font-medium">{i + 1}</span>
+                    {step.title}
+                  </h3>
+                  <p className="text-[var(--color-text-secondary)] leading-relaxed">{step.description}</p>
                 </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+                <div className="mt-6 lg:hidden">
+                  <Frame caption={step.caption}>{step.visual}</Frame>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+
+          <div className="hidden lg:block">
+            <div className="sticky top-[calc(50vh-13rem)]">
+              <Frame caption={steps[active].caption}>
+                {steps.map((step, i) => (
+                  <div
+                    key={step.title}
+                    aria-hidden={active !== i}
+                    className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
+                      active === i ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    {step.visual}
+                  </div>
+                ))}
+              </Frame>
+            </div>
+          </div>
+        </div>
       </div>
     </SectionReveal>
   );

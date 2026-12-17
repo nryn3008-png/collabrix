@@ -1,242 +1,61 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, Variants } from 'framer-motion';
-import { useReducedMotion } from '@/lib/useReducedMotion';
+import { SectionReveal } from '@/lib/motion';
 
-/**
- * About Section - Temporal Storytelling (Chapter 2)
- *
- * Three intentional beats:
- * 1. CONTEXT - Headline + Avatar (who I am, reframed)
- * 2. EXPERIENCE - Body paragraphs (why I work this way)
- * 3. PRINCIPLE - Closing philosophy (definitive statement)
- *
- * Animations:
- * - Triggered on viewport entry
- * - Runs once, no replay
- * - Slower, more grounded than hero
- */
-
-// Variants - slightly slower than hero for grounded feel
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 8,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-const experienceVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.3, // After headline settles
-    },
-  },
-};
-
-const paragraphVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-const principleVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 6,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      delay: 0.8, // Appears last, after body text
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
-
-// Viewport settings - trigger once
-const viewportConfig = {
-  once: true,
-  amount: 0.3,
-  margin: '-50px',
-};
+const facts = [
+  { label: 'Now', value: 'Product Designer at Bridge' },
+  { label: 'Before', value: 'Product Designer at Quantive' },
+  { label: 'Studied', value: 'Industrial Design, Avantika University' },
+  { label: 'Based in', value: 'India, working remotely' },
+];
 
 export default function About() {
-  const shouldReduceMotion = useReducedMotion();
-
-  // Static render for reduced motion
-  if (shouldReduceMotion) {
-    return (
-      <section id="about" className="py-20 md:py-32 bg-[var(--color-bg-elevated)]">
-        <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
-          <p className="text-sm font-medium text-[var(--color-text-tertiary)] mb-8 tracking-wide uppercase">
-            About
-          </p>
-
-          <div className="grid md:grid-cols-[180px_1fr] lg:grid-cols-[200px_1fr] gap-10 md:gap-14">
-            <div className="flex-shrink-0">
-              <Image
-                src="/avatar.jpg"
-                alt="Aman Soni"
-                width={200}
-                height={200}
-                className="rounded-2xl object-cover border border-[var(--color-border)] w-28 h-28 md:w-full md:h-auto md:aspect-square"
-                priority
-              />
-            </div>
-
-            <div className="">
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug">
-                I bridge the gap between design and engineering—so products ship faster and better.
-              </h2>
-
-              <div className="space-y-4 text-[var(--color-text-secondary)] leading-relaxed mb-10">
-                <p>
-                  5+ years across startups and product teams taught me that the best work happens
-                  when design and development aren&apos;t siloed. I got tired of handing off mockups
-                  and watching them get lost in translation.
-                </p>
-                <p>
-                  So I learned to build. Now I design with real systems—Figma variables, tokens,
-                  scalable components—and write production code using AI-assisted tools. Fewer
-                  handoffs. Faster iteration. Products that actually ship.
-                </p>
-              </div>
-
-              <p className="text-base md:text-lg font-medium text-[var(--color-text-primary)]">
-                One person. Full context. From idea to production.
-              </p>
-
-              <a
-                href="/knowmore"
-                className="inline-flex items-center justify-center px-6 py-3 mt-8 text-sm font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200"
-              >
-                Know more
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section id="about" className="py-20 md:py-32 bg-[var(--color-bg-elevated)]">
+    <SectionReveal id="about" className="py-20 md:py-28 bg-[var(--color-bg-elevated)]">
       <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
-        {/* Section Label */}
-        <motion.p
-          className="text-sm font-medium text-[var(--color-text-tertiary)] mb-8 tracking-wide uppercase"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={viewportConfig}
-          transition={{ duration: 0.4 }}
-        >
-          About
-        </motion.p>
-
-        <div className="grid md:grid-cols-[180px_1fr] lg:grid-cols-[200px_1fr] gap-10 md:gap-14">
-          {/* Avatar - appears with context */}
-          <motion.div
-            className="flex-shrink-0"
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            variants={itemVariants}
-          >
+        <div className="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-12 lg:gap-20 items-center">
+          {/* Offset mustard block behind the photo */}
+          <div className="relative w-full max-w-72 md:max-w-none mr-4 mb-4">
+            <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-2xl bg-[var(--color-mustard)]" aria-hidden="true" />
             <Image
               src="/avatar.jpg"
               alt="Aman Soni"
-              width={200}
-              height={200}
-              className="rounded-2xl object-cover border border-[var(--color-border)] w-28 h-28 md:w-full md:h-auto md:aspect-square"
-              priority
+              width={800}
+              height={800}
+              sizes="(min-width: 768px) 420px, 288px"
+              className="relative w-full aspect-square object-cover rounded-2xl"
             />
-          </motion.div>
+          </div>
 
-          {/* Content Column */}
-          <motion.div
-            className=""
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            variants={containerVariants}
-          >
-            {/* Beat 1: CONTEXT - Headline */}
-            <motion.h2
-              className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug"
-              variants={itemVariants}
-            >
-              I bridge the gap between design and engineering—so products ship faster and better.
-            </motion.h2>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-6">
+              I got tired of watching good designs get lost in handoff, so I learned to build.
+            </h2>
+            <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-8">
+              Over 5+ years with startups and product teams, I&apos;ve seen the best work happen when
+              design and development sit close together. Now I do both: fewer surprises, faster
+              changes, and decisions tied to what people actually need.
+            </p>
 
-            {/* Beat 2: EXPERIENCE - Body paragraphs */}
-            <motion.div
-              className="space-y-4 text-[var(--color-text-secondary)] leading-relaxed mb-10"
-              variants={experienceVariants}
-            >
-              <motion.p variants={paragraphVariants}>
-                5+ years across startups and product teams taught me that the best work happens
-                when design and development aren&apos;t siloed. I got tired of handing off mockups
-                and watching them get lost in translation.
-              </motion.p>
-              <motion.p variants={paragraphVariants}>
-                So I learned to build. Now I design with real systems—Figma variables, tokens,
-                scalable components—and write production code using AI-assisted tools. Fewer
-                handoffs. Faster iteration. Products that actually ship.
-              </motion.p>
-            </motion.div>
+            <dl className="border-t border-[var(--color-border)] mb-8">
+              {facts.map(({ label, value }) => (
+                <div key={label} className="grid grid-cols-[6rem_1fr] gap-4 py-3 border-b border-[var(--color-border)]">
+                  <dt className="text-[var(--color-text-tertiary)]">{label}</dt>
+                  <dd className="font-medium text-[var(--color-text-primary)]">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            {/* Beat 3: PRINCIPLE - Closing philosophy */}
-            <motion.p
-              className="text-base md:text-lg font-medium text-[var(--color-text-primary)]"
-              variants={principleVariants}
-            >
-              One person. Full context. From idea to production.
-            </motion.p>
-
-            <motion.a
+            <a
               href="/knowmore"
-              className="inline-flex items-center justify-center px-6 py-3 mt-8 text-sm font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200"
-              variants={principleVariants}
+              className="inline-flex items-center justify-center px-6 py-3 font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-colors duration-200"
             >
-              Know more
-            </motion.a>
-          </motion.div>
+              See my experience
+            </a>
+          </div>
         </div>
       </div>
-    </section>
+    </SectionReveal>
   );
 }

@@ -15,7 +15,7 @@ export default function SelectedWork() {
               Selected work
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl">
-              Two products I designed and built end to end. Both are live.
+              A design system and two products I designed and built end to end. All three are live.
             </p>
           </div>
           <Link
@@ -36,7 +36,7 @@ export default function SelectedWork() {
           </Link>
         </div>
 
-        <StaggerContainer className="grid lg:grid-cols-2 gap-8">
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {projects.map((project) => (
             <StaggerItem key={project.slug} className="h-full">
               <ProjectCard project={project} compact />

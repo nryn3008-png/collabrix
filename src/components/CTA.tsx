@@ -28,7 +28,7 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="mailto:amansoni.design@gmail.com"
-                className="inline-flex items-center justify-center px-8 py-4 text-base font-medium bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200"
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
               >
                 Get in touch
                 <svg
@@ -62,7 +62,7 @@ export default function CTA() {
                 href="https://cal.com/aman-soni-jjx19i/30min"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-accent)] underline underline-offset-2 hover:no-underline"
+                className="text-[var(--color-accent)] underline decoration-2 decoration-[var(--color-mustard)] underline-offset-4 hover:decoration-[var(--color-accent)]"
               >
                 Book a call
               </a>
@@ -70,7 +70,7 @@ export default function CTA() {
               <a
                 href="/aman-soni-resume.pdf"
                 download
-                className="text-[var(--color-accent)] underline underline-offset-2 hover:no-underline"
+                className="text-[var(--color-accent)] underline decoration-2 decoration-[var(--color-mustard)] underline-offset-4 hover:decoration-[var(--color-accent)]"
               >
                 Download resume
               </a>

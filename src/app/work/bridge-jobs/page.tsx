@@ -125,7 +125,7 @@ function ExpandableFeatureCards() {
       r: '/jobs',
       desc: 'Full-width hero with gradient, elevated search bar, Jobs/Companies tab bar, advanced filters, staggered card animations.',
       why: 'The hero gradient establishes brand tone immediately. Search is visually dominant — it\'s the primary action. Horizontal filter scrolling on mobile avoids a cramped multi-row layout.',
-      color: '#2A62C4',
+      color: '#0f1c2e',
       img: '/case-studies/bridge-jobs/hero-job-board.jpg',
       mockup: (
         <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
@@ -164,7 +164,7 @@ function ExpandableFeatureCards() {
       r: '/jobs/:id',
       desc: 'Two-column layout with rich content + sidebar. Contextual breadcrumbs via URL params. Warm intros card with three auth states.',
       why: 'The sidebar stays fixed while content scrolls on desktop. Warm intros card sits above the company card — warm paths are the differentiator and get top placement.',
-      color: '#1d5b96',
+      color: '#0f1c2e',
       img: '/case-studies/bridge-jobs/job-detail.jpg',
       mockup: (
         <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
@@ -199,7 +199,7 @@ function ExpandableFeatureCards() {
       r: '/jobs?tab=companies',
       desc: 'Company cards with logo, industry, funding stage, open jobs count, and VC network badges. Deduplicated across VCs.',
       why: 'VC badges are the trust signal — always visible on the card, not behind a click. Card density optimized for scanning: enough to decide, not so much it overwhelms.',
-      color: '#7450DA',
+      color: '#0f1c2e',
       img: '/case-studies/bridge-jobs/companies-browser.jpg',
       mockup: (
         <div className="rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
@@ -434,7 +434,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Context</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Context</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Setting the stage</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Bridge needed a way to turn its VC social graph into a hiring advantage</h2>
@@ -453,7 +453,7 @@ export default function BridgeJobsCaseStudy() {
                   {[
                     { icon: IconShield, label: 'What Bridge had', items: ['VC social graph', 'Warm intro engine', 'Investor profiles', 'Portfolio relationships'], color: '#0B6E3E' },
                     { icon: IconX, label: 'What was missing', items: ['Job discovery for talent', 'Hiring pipeline for VCs', 'ATS aggregation layer', 'Career page infrastructure'], color: '#BA2020' },
-                    { icon: IconBolt, label: 'What I built', items: ['Unified talent board', 'Multi-ATS sync engine', 'Branded VC career pages', 'Role-based dashboards'], color: '#1d5b96' },
+                    { icon: IconBolt, label: 'What I built', items: ['Unified talent board', 'Multi-ATS sync engine', 'Branded VC career pages', 'Role-based dashboards'], color: '#0f1c2e' },
                   ].map((col) => {
                     const Icon = col.icon;
                     return (
@@ -500,7 +500,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Problem</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Problem</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">What was broken</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Talent in VC networks had no way to discover jobs — the network advantage was invisible</h2>
@@ -508,9 +508,9 @@ export default function BridgeJobsCaseStudy() {
               {/* Three perspectives as numbered cards */}
               <div className="grid md:grid-cols-3 gap-4 mb-10">
                 {[
-                  { num: '01', lens: 'User perspective', icon: IconUser, text: 'Talent in networks like Techstars, Orange DAO, and Angel Invest Ventures had to manually check each portfolio company\u2019s career page across Greenhouse, Lever, Workable, Ashby, and a dozen more ATS providers. The \u201Cnetwork advantage\u201D didn\u2019t translate into an actual hiring experience.', color: '#2A62C4' },
-                  { num: '02', lens: 'Business perspective', icon: IconChart, text: 'Bridge\u2019s value proposition was warm introductions \u2014 but without jobs surfaced in the network, there was nothing to introduce talent TO. Competitors like Getro ($210\u2013500/mo) and Consider (enterprise pricing) had staked out this space, but with generic UI and no community layer.', color: '#1d5b96' },
-                  { num: '03', lens: 'Technical perspective', icon: IconCog, text: 'Each VC network\u2019s portfolio companies used different ATS providers with different APIs, different data formats, and different rate limits. There was no unified way to aggregate jobs across 13+ providers without building a custom sync layer for each one.', color: '#7450DA' },
+                  { num: '01', lens: 'User perspective', icon: IconUser, text: 'Talent in networks like Techstars, Orange DAO, and Angel Invest Ventures had to manually check each portfolio company\u2019s career page across Greenhouse, Lever, Workable, Ashby, and a dozen more ATS providers. The \u201Cnetwork advantage\u201D didn\u2019t translate into an actual hiring experience.', color: '#0f1c2e' },
+                  { num: '02', lens: 'Business perspective', icon: IconChart, text: 'Bridge\u2019s value proposition was warm introductions \u2014 but without jobs surfaced in the network, there was nothing to introduce talent TO. Competitors like Getro ($210\u2013500/mo) and Consider (enterprise pricing) had staked out this space, but with generic UI and no community layer.', color: '#0f1c2e' },
+                  { num: '03', lens: 'Technical perspective', icon: IconCog, text: 'Each VC network\u2019s portfolio companies used different ATS providers with different APIs, different data formats, and different rate limits. There was no unified way to aggregate jobs across 13+ providers without building a custom sync layer for each one.', color: '#0f1c2e' },
                 ].map((p) => {
                   const Icon = p.icon;
                   return (
@@ -596,7 +596,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Discovery</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Discovery</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Research &amp; synthesis</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">I mapped three user worlds before drawing a single screen</h2>
@@ -632,9 +632,9 @@ export default function BridgeJobsCaseStudy() {
               </div>
               <Stagger className="grid md:grid-cols-3 gap-4 mb-10">
                 {[
-                  { icon: IconUser, role: 'Talent', ctx: 'Job seekers in the Bridge network', goal: 'Discover curated roles with warm intro paths instead of competing on noisy public boards.', needs: ['See which VCs back each company', 'Find mutual connections for warm intros', 'One-click apply with pre-filled profile'], color: '#2A62C4' },
-                  { icon: IconBuilding, role: 'Hiring Manager', ctx: 'CEOs, CTOs, VP People at portfolio companies', goal: 'Fill roles fast with vetted, network-endorsed candidates.', needs: ['Post jobs from existing ATS without duplication', 'See which candidates have warm paths', 'Track pipeline per VC network'], color: '#1d5b96' },
-                  { icon: IconChart, role: 'VC / Fund Manager', ctx: 'Partners and talent partners at VC firms', goal: 'Help portfolio companies hire and track talent flow across the network.', needs: ['Dashboard with hiring velocity metrics', 'Branded career page for the fund', 'Control which companies are visible'], color: '#7450DA' },
+                  { icon: IconUser, role: 'Talent', ctx: 'Job seekers in the Bridge network', goal: 'Discover curated roles with warm intro paths instead of competing on noisy public boards.', needs: ['See which VCs back each company', 'Find mutual connections for warm intros', 'One-click apply with pre-filled profile'], color: '#0f1c2e' },
+                  { icon: IconBuilding, role: 'Hiring Manager', ctx: 'CEOs, CTOs, VP People at portfolio companies', goal: 'Fill roles fast with vetted, network-endorsed candidates.', needs: ['Post jobs from existing ATS without duplication', 'See which candidates have warm paths', 'Track pipeline per VC network'], color: '#0f1c2e' },
+                  { icon: IconChart, role: 'VC / Fund Manager', ctx: 'Partners and talent partners at VC firms', goal: 'Help portfolio companies hire and track talent flow across the network.', needs: ['Dashboard with hiring velocity metrics', 'Branded career page for the fund', 'Control which companies are visible'], color: '#0f1c2e' },
                 ].map((p, i) => {
                   const Icon = p.icon;
                   return (
@@ -683,7 +683,7 @@ export default function BridgeJobsCaseStudy() {
                   return (
                     <div key={p.t} className="rounded-xl border border-[var(--color-border)] p-5">
                       <div className="flex items-center gap-3 mb-3">
-                        <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2 py-0.5 rounded">0{i + 1}</span>
+                        <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2 py-0.5 rounded">0{i + 1}</span>
                         <div className="w-8 h-8 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center">
                           <Icon className="text-[var(--color-text-primary)]" />
                         </div>
@@ -703,7 +703,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Process</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Process</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Architecture decisions</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Four product decisions that shaped the architecture</h2>
@@ -719,7 +719,7 @@ export default function BridgeJobsCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">01</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">01</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Data architecture</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">One job record, three completely different experiences</h3>
@@ -779,7 +779,7 @@ export default function BridgeJobsCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">02</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">02</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Multi-role UX</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Same data, four different relationships — role as a lens, not a gate</h3>
@@ -868,7 +868,7 @@ export default function BridgeJobsCaseStudy() {
             <section>
               <div className="mb-20">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">03</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">03</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Platform strategy</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Making Bridge disappear — career pages as invisible infrastructure</h3>
@@ -933,7 +933,7 @@ export default function BridgeJobsCaseStudy() {
             <section>
               <div className="mb-12">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">04</span>
+                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">04</span>
                   <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Trust through transparency</p>
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Exposing the machine — sync freshness as a visible trust metric</h3>
@@ -991,7 +991,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">System</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">System</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Design foundation</p>
               </div>
               <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The design system I built before the first line of code</h3>
@@ -1048,7 +1048,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Shipped</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Shipped</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Production features</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">15+ pages across 4 user roles — live at jobs.brdg.app</h2>
@@ -1136,7 +1136,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#7450DA] bg-[#7450DA]/8 px-2.5 py-0.5 rounded">Deep Dive</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Deep Dive</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">VC Manager views</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Network managers track portfolio health from a single dashboard</h2>
@@ -1296,7 +1296,7 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Impact</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Impact</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Outcome &amp; results</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">A production SaaS serving Bridge&apos;s entire VC network</h2>
@@ -1306,8 +1306,8 @@ export default function BridgeJobsCaseStudy() {
                 <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   {[
                     { v: '1', l: 'Production SaaS', sub: 'Live at jobs.brdg.app', color: '#0B6E3E' },
-                    { v: '57', l: 'UI Components', sub: '8,196 lines of code', color: '#1d5b96' },
-                    { v: '13', l: 'ATS Integrations', sub: '6,046 lines of sync logic', color: '#7450DA' },
+                    { v: '57', l: 'UI Components', sub: '8,196 lines of code', color: '#0f1c2e' },
+                    { v: '13', l: 'ATS Integrations', sub: '6,046 lines of sync logic', color: '#0f1c2e' },
                     { v: '3', l: 'Cron Jobs', sub: 'Running daily in production', color: '#735A00' },
                   ].map((s) => (
                     <div key={s.l} className="p-5 text-center">
@@ -1322,9 +1322,9 @@ export default function BridgeJobsCaseStudy() {
               {/* Key takeaways */}
               <Stagger className="grid md:grid-cols-2 gap-4 mb-10">
                 {[
-                  { icon: IconCube, t: 'Product designers can ship production software', d: 'With the right tools, design thinking translates directly into working systems. This isn\'t a prototype — it\'s a production SaaS with enterprise auth, cron jobs, and real users.', color: '#2A62C4' },
-                  { icon: IconSparkle, t: 'Agentic AI is a multiplier, not a replacement', d: 'I handled every product decision, information architecture choice, and visual hierarchy call. The AI handled TypeScript, Prisma queries, and API integrations. The division was clear.', color: '#1d5b96' },
-                  { icon: IconLayers, t: 'Design systems matter more with AI', d: 'A well-defined design system became the instruction set that kept AI-generated code on-brand. Without tokens, specs, and principles, the output would have been inconsistent.', color: '#7450DA' },
+                  { icon: IconCube, t: 'Product designers can ship production software', d: 'With the right tools, design thinking translates directly into working systems. This isn\'t a prototype — it\'s a production SaaS with enterprise auth, cron jobs, and real users.', color: '#0f1c2e' },
+                  { icon: IconSparkle, t: 'Agentic AI is a multiplier, not a replacement', d: 'I handled every product decision, information architecture choice, and visual hierarchy call. The AI handled TypeScript, Prisma queries, and API integrations. The division was clear.', color: '#0f1c2e' },
+                  { icon: IconLayers, t: 'Design systems matter more with AI', d: 'A well-defined design system became the instruction set that kept AI-generated code on-brand. Without tokens, specs, and principles, the output would have been inconsistent.', color: '#0f1c2e' },
                   { icon: IconBolt, t: 'The designer-developer gap is closing', d: 'Not because designers are becoming engineers, but because AI lets designers express intent at a level of specificity that produces engineering-quality output.', color: '#0B6E3E' },
                 ].map((item, i) => {
                   const Icon = item.icon;
@@ -1369,13 +1369,13 @@ export default function BridgeJobsCaseStudy() {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center gap-2 mb-3">
-                      <IconSparkle className="text-[#7450DA]" />
+                      <IconSparkle className="text-[var(--color-accent)]" />
                       <p className="text-xs font-semibold text-[var(--color-text-primary)]">Claude Code (AI Partner)</p>
                     </div>
                     <div className="space-y-1.5">
                       {['TypeScript implementation', 'Prisma ORM & database queries', '13 ATS API client integrations', 'Next.js routing & server components', 'Cron job & sync engine logic', 'Test coverage & error handling'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
-                          <IconCheck className="text-[#7450DA] shrink-0 mt-0.5" />
+                          <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
                           <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
@@ -1392,15 +1392,15 @@ export default function BridgeJobsCaseStudy() {
           <Reveal>
             <section>
               <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-accent)]/8 px-2.5 py-0.5 rounded">Reflection</span>
+                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Reflection</span>
                 <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Lessons learned</p>
               </div>
               <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug">What I&apos;d do differently next time</h2>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 {[
-                  { num: '01', title: 'Invest in visual artifacts earlier', desc: 'Even with AI, having Figma mockups to reference speeds up review cycles significantly. My design intent was clear in my head, but verifying it against production output was slower than verifying against a visual spec.', icon: IconEye, color: '#1d5b96' },
-                  { num: '02', title: 'Build a component playground sooner', desc: 'I caught most inconsistencies at the page level, but catching them at the component level is cheaper. Past 50+ components, I wished I had automated visual regression testing to catch design drift before I had to spot it manually.', icon: IconLayers, color: '#7450DA' },
+                  { num: '01', title: 'Invest in visual artifacts earlier', desc: 'Even with AI, having Figma mockups to reference speeds up review cycles significantly. My design intent was clear in my head, but verifying it against production output was slower than verifying against a visual spec.', icon: IconEye, color: '#0f1c2e' },
+                  { num: '02', title: 'Build a component playground sooner', desc: 'I caught most inconsistencies at the page level, but catching them at the component level is cheaper. Past 50+ components, I wished I had automated visual regression testing to catch design drift before I had to spot it manually.', icon: IconLayers, color: '#0f1c2e' },
                 ].map((r) => {
                   const Icon = r.icon;
                   return (
@@ -1433,7 +1433,7 @@ export default function BridgeJobsCaseStudy() {
             <section className="text-center">
               <p className="text-lg md:text-xl text-[var(--color-text-secondary)] mb-6">Want to see Bridge Jobs live?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200">
+                <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200">
                   Visit jobs.brdg.app <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
                 </a>
                 <Link href="/work" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200">Back to all work</Link>

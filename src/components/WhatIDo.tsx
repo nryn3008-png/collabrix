@@ -1,176 +1,207 @@
 'use client';
 
-import { IconContainer, IconProductDesign, IconDesignSystems, IconAIDevelopment, IconProduction } from './icons';
+import Image from 'next/image';
+import type { ReactNode } from 'react';
+import { SectionReveal, StaggerContainer, StaggerItem } from '@/lib/motion';
 
 /**
- * What I Do Section - Two-Phase Scroll Model
- *
- * PHASE 1 — INTRODUCTION
- * - Section header scrolls normally
- * - Header is NOT sticky
- * - Header disappears under global nav naturally
- *
- * PHASE 2 — INTERACTION
- * - Cards are the ONLY sticky elements
- * - Cards stack progressively
- * - Cards pause briefly, then release
- * - Section exits cleanly
- *
- * NO competing sticky layers. NO transforms. NO JS scroll logic.
+ * Each tile shows a piece of real work rather than an icon: a Bridge Jobs flow,
+ * the Bridge design system, this site's own tokens, and three live pages.
  */
 
-// ============================================
-// CONSTANTS
-// ============================================
-const NAV_HEIGHT = 72;
-const STACK_OFFSET = 24;
-const PAUSE_BUFFER = 80;
-const CARD_COUNT = 4;
-
-// Stack boundary scroll range
-// Cards already occupy height in normal flow — do NOT include card heights
-// Only account for: stacking offsets + brief pause
-const SCROLL_RANGE = (CARD_COUNT - 1) * STACK_OFFSET + PAUSE_BUFFER;
-
-// ============================================
-// DATA
-// ============================================
-const expertise = [
-  {
-    title: 'Product & UX Design',
-    description:
-      'I design interfaces that make sense. Not just visually, but structurally. I focus on user flows, information architecture, and interactions that feel intuitive—because good design reduces confusion and increases trust.',
-    icon: <IconProductDesign size={24} />,
-  },
-  {
-    title: 'Design Systems',
-    description:
-      'I build scalable design systems using Figma variables and tokens. When your product grows, your UI shouldn\'t break. Systems let teams move fast without reinventing components every sprint.',
-    icon: <IconDesignSystems size={24} />,
-  },
-  {
-    title: 'AI-Assisted Development',
-    description:
-      'I use tools like Claude Code and Figma Make to write production-ready code. This isn\'t about replacing engineering—it\'s about reducing handoff friction and shipping faster iterations.',
-    icon: <IconAIDevelopment size={24} />,
-  },
-  {
-    title: 'Prototype to Production',
-    description:
-      'I don\'t stop at mockups. I build working prototypes, deploy to Vercel, and iterate based on real usage. The gap between \"designed\" and \"shipped\" is where most projects stall. I close that gap.',
-    icon: <IconProduction size={24} />,
-  },
-];
-
-// ============================================
-// COMPONENT
-// ============================================
-export default function WhatIDo() {
+function Tile({
+  title,
+  description,
+  className = '',
+  visualClassName = '',
+  children,
+}: {
+  title: string;
+  description: string;
+  className?: string;
+  visualClassName?: string;
+  children: ReactNode;
+}) {
   return (
-    <section id="expertise" style={{ overflow: 'visible' }}>
+    <StaggerItem className={className}>
+      <article className="flex flex-col h-full rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+        <div className={`relative h-64 overflow-hidden ${visualClassName}`}>{children}</div>
+        <div className="p-6 md:p-7">
+          <h3 className="text-xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-2">
+            {title}
+          </h3>
+          <p className="text-[var(--color-text-secondary)] leading-relaxed">{description}</p>
+        </div>
+      </article>
+    </StaggerItem>
+  );
+}
 
-      {/* ========================================
-          PHASE 1 — INTRODUCTION
-          Normal scroll. NOT sticky.
-          Header scrolls away naturally.
-          ======================================== */}
-      <div
-        style={{
-          paddingTop: 80,
-          paddingBottom: 48,
-          paddingLeft: 24,
-          paddingRight: 24,
-          maxWidth: 'var(--max-width-content)',
-          marginLeft: 'auto',
-          marginRight: 'auto',
-        }}
-      >
-        <h2
-          style={{
-            fontSize: 'clamp(1.875rem, 4vw, 2.25rem)',
-            fontWeight: 600,
-            color: 'var(--color-text-primary)',
-            letterSpacing: '-0.02em',
-            marginBottom: 16,
-          }}
-        >
-          What I bring to the table
-        </h2>
-        <p
-          style={{
-            fontSize: '1.125rem',
-            color: 'var(--color-text-secondary)',
-            maxWidth: 720,
-            lineHeight: 1.6,
-          }}
-        >
-          I combine design thinking with technical execution. Here&apos;s how that breaks down.
-        </p>
-      </div>
+function FlowNode({ children, highlight = false }: { children: ReactNode; highlight?: boolean }) {
+  return (
+    <span
+      className={`px-3 py-2.5 rounded-lg border text-center text-xs sm:text-sm font-medium leading-tight text-[var(--color-text-primary)] ${
+        highlight
+          ? 'bg-[var(--color-mustard)] border-[var(--color-mustard)]'
+          : 'bg-white border-[var(--color-powder-strong)]'
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
 
-      {/* ========================================
-          PHASE 2 — INTERACTION
-          Cards are the ONLY sticky elements.
-          Stack boundary defines scroll range.
-          ======================================== */}
-      <div
-        style={{
-          overflow: 'visible',
-          paddingLeft: 24,
-          paddingRight: 24,
-          paddingBottom: SCROLL_RANGE,
-          maxWidth: 'var(--max-width-content)',
-          marginLeft: 'auto',
-          marginRight: 'auto',
-        }}
-      >
-        {/* Cards span full container width */}
-        <div style={{ width: '100%', overflow: 'visible' }}>
-          {expertise.map((item, i) => (
-            <article
-              key={i}
-              className="card-hover-effect"
-              style={{
-                position: 'sticky',
-                top: NAV_HEIGHT + i * STACK_OFFSET,
-                zIndex: 10 + i,
-                marginBottom: 24,
-                padding: '32px 40px',
-                backgroundColor: 'var(--color-bg-elevated)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 16,
-                boxShadow: '0 4px 24px rgba(0, 0, 0, 0.08)',
-              }}
-            >
-              <div className="card-hover-content">
-                {/* Icon above title */}
-                <IconContainer size="lg" className="mb-5">
-                  {item.icon}
-                </IconContainer>
-                <h3
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: 600,
-                    color: 'var(--color-text-primary)',
-                    marginBottom: 8,
-                  }}
-                >
-                  {item.title}
-                </h3>
-                <p
-                  style={{
-                    color: 'var(--color-text-secondary)',
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {item.description}
-                </p>
-              </div>
-            </article>
-          ))}
+function FlowArrow() {
+  return (
+    <svg className="w-4 sm:w-7 h-3 shrink-0 text-[var(--color-text-tertiary)]" viewBox="0 0 28 12" fill="none" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path d="M0 6h26M21 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function FlowVisual() {
+  return (
+    <div className="h-full flex items-center justify-center px-4 sm:px-6">
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <FlowNode>Search roles</FlowNode>
+        <FlowArrow />
+        <FlowNode>Open a job</FlowNode>
+        <FlowArrow />
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col items-stretch gap-1.5">
+            <span className="text-xs text-[var(--color-text-secondary)] text-center">Shared contact</span>
+            <FlowNode highlight>Ask for an intro</FlowNode>
+          </div>
+          <div className="flex flex-col items-stretch gap-1.5">
+            <FlowNode>Apply directly</FlowNode>
+            <span className="text-xs text-[var(--color-text-secondary)] text-center">No contact</span>
+          </div>
         </div>
       </div>
+    </div>
+  );
+}
 
-    </section>
+// Bridge's real palette, so these stay hardcoded
+const SWATCHES = ['#0038FF', '#0D1531', '#568FFF', '#0EA02E', '#E19500', '#E13535', '#D9DBE1', '#F9F9FA'];
+
+function SystemVisual() {
+  return (
+    <div className="h-full flex flex-col justify-center gap-5 px-7" aria-hidden="true">
+      <div className="flex items-end justify-between">
+        <span className="text-7xl font-semibold tracking-tight leading-none text-[#0D1531]">Aa</span>
+        <div className="flex flex-col items-end gap-2">
+          <span className="px-4 py-2 rounded-full bg-[#0038FF] text-white text-sm font-medium">Log in</span>
+          <span className="px-4 py-2 rounded-full border border-[#D9DBE1] bg-white text-[#0D1531] text-sm font-medium">
+            Work type
+          </span>
+        </div>
+      </div>
+      <div className="grid grid-cols-8 gap-1.5">
+        {SWATCHES.map((color) => (
+          <span
+            key={color}
+            className="aspect-square rounded-md border border-black/10"
+            style={{ backgroundColor: color }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CodeVisual() {
+  return (
+    <div className="h-full flex flex-col justify-center gap-6 px-7" aria-hidden="true">
+      <pre className="font-mono text-[13px] leading-6 text-[#c9d6e4]">
+        <span className="text-[#8fa3ba]">{'/* This site */'}</span>
+        {'\n'}--color-mustard: <span className="text-[var(--color-mustard)]">#e9b134</span>;
+        {'\n'}--color-ink: <span className="text-white">#0f1c2e</span>;
+        {'\n'}--radius: <span className="text-white">8px</span>;
+      </pre>
+      <div className="flex items-center gap-3">
+        <span className="px-5 py-3 rounded-lg bg-[var(--color-mustard)] text-[var(--color-text-primary)] text-sm font-medium">
+          View my work
+        </span>
+        <span className="font-mono text-xs text-[#c9d6e4]">rendered</span>
+      </div>
+    </div>
+  );
+}
+
+const LIVE_PAGES = [
+  { file: 'career-page-orangedao', alt: 'Orange DAO careers page', position: 'left-[6%] top-[26%]' },
+  { file: 'career-page-techstars', alt: 'Techstars careers page', position: 'left-[25%] top-[17%]' },
+  { file: 'hero-job-board', alt: 'Bridge job board', position: 'left-[44%] top-[8%]' },
+];
+
+function LiveVisual() {
+  return (
+    <>
+      {LIVE_PAGES.map(({ file, alt, position }) => (
+        <div
+          key={file}
+          className={`absolute ${position} w-[62%] min-w-72 aspect-[1440/900] rounded-lg overflow-hidden border border-white shadow-[0_12px_32px_-8px_rgba(15,28,46,0.4)]`}
+        >
+          <Image
+            src={`/case-studies/bridge-jobs/${file}.jpg`}
+            alt={alt}
+            fill
+            sizes="(min-width: 768px) 420px, 62vw"
+            className="object-cover object-top"
+          />
+        </div>
+      ))}
+    </>
+  );
+}
+
+export default function WhatIDo() {
+  return (
+    <SectionReveal id="expertise" className="py-20 md:py-28 bg-[var(--color-bg-elevated)]">
+      <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
+          What I bring to the table
+        </h2>
+        <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl mb-12">
+          Design and code from the same person, so nothing gets lost in a handoff.
+        </p>
+
+        <StaggerContainer className="grid md:grid-cols-5 gap-6">
+          <Tile
+            className="md:col-span-3"
+            visualClassName="bg-[var(--color-powder)]"
+            title="Product and UX design"
+            description="I work out the flow before the screens: what people are trying to do, where they get stuck, and what they need to see next."
+          >
+            <FlowVisual />
+          </Tile>
+          <Tile
+            className="md:col-span-2"
+            visualClassName="bg-[var(--color-mustard-soft)]"
+            title="Design systems"
+            description="Colors, type and components as Figma variables and code tokens, so a growing product stays consistent."
+          >
+            <SystemVisual />
+          </Tile>
+          <Tile
+            className="md:col-span-2"
+            visualClassName="bg-[var(--color-text-primary)]"
+            title="AI-assisted development"
+            description="I use tools like Claude Code to turn designs into working front-end code, and check the result against the design."
+          >
+            <CodeVisual />
+          </Tile>
+          <Tile
+            className="md:col-span-3"
+            visualClassName="bg-[var(--color-powder-strong)]"
+            title="Prototype to production"
+            description="I don't stop at mockups. One Bridge Jobs system runs a separate branded careers page for each VC network, all live."
+          >
+            <LiveVisual />
+          </Tile>
+        </StaggerContainer>
+      </div>
+    </SectionReveal>
   );
 }

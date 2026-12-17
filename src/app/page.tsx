@@ -5,7 +5,6 @@ import About from '@/components/About';
 import WhatIDo from '@/components/WhatIDo';
 import HowIWork from '@/components/HowIWork';
 import WhoIHelp from '@/components/WhoIHelp';
-import WhyMe from '@/components/WhyMe';
 import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
@@ -17,11 +16,10 @@ export default function Home() {
       <main>
         <Hero />
         <SelectedWork />
-        <About />
         <WhatIDo />
         <HowIWork />
+        <About />
         <WhoIHelp />
-        <WhyMe />
         <CTA />
         <FAQ />
       </main>

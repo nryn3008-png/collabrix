@@ -34,7 +34,7 @@ export default function HeroShowcase({
 
   return (
     <figure>
-      <div className="overflow-hidden rounded-xl border border-[var(--color-powder-strong)] bg-[var(--color-bg-elevated)] shadow-[0_24px_60px_-24px_rgba(22,72,117,0.35)]">
+      <div className="overflow-hidden rounded-xl border border-[var(--color-powder-strong)] bg-[var(--color-bg-elevated)] shadow-[0_24px_60px_-24px_rgba(15,28,46,0.28)]">
         <div className="flex items-center justify-between gap-4 px-3 py-2.5 border-b border-[var(--color-border)]">
           <div
             role="group"
@@ -49,7 +49,7 @@ export default function HeroShowcase({
                 onClick={() => onModeChange(id)}
                 className={`px-3.5 py-1.5 text-sm font-medium rounded-md cursor-pointer transition-colors duration-200 ${
                   mode === id
-                    ? 'bg-[var(--color-accent)] text-white'
+                    ? 'bg-[var(--color-mustard)] text-[var(--color-text-primary)]'
                     : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                 }`}
               >
@@ -88,7 +88,7 @@ export default function HeroShowcase({
           {/* Edge of the wipe */}
           <motion.div
             aria-hidden="true"
-            className="absolute inset-y-0 w-0.5 bg-[var(--color-accent)]"
+            className="absolute inset-y-0 w-1 bg-[var(--color-mustard)]"
             initial={false}
             animate={{ left: isBuild ? '100%' : '-1%' }}
             transition={transition}
@@ -109,13 +109,13 @@ export default function HeroShowcase({
             <svg width="20" height="20" viewBox="0 0 20 20" className="drop-shadow-sm">
               <path
                 d="M2 2l6 16 2.6-6.4L17 9 2 2z"
-                fill="var(--color-accent)"
+                fill="var(--color-text-primary)"
                 stroke="#fff"
                 strokeWidth="1.5"
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="absolute left-4 top-4 px-2 py-0.5 text-xs font-medium text-white bg-[var(--color-accent)] rounded-md rounded-tl-none">
+            <span className="absolute left-4 top-4 px-2 py-0.5 text-xs font-medium text-[var(--color-text-primary)] bg-[var(--color-mustard)] rounded-md rounded-tl-none">
               Aman
             </span>
           </motion.div>
@@ -126,7 +126,7 @@ export default function HeroShowcase({
         <span>Bridge Jobs, designed and built by me</span>
         <Link
           href="/work/bridge-jobs"
-          className="font-medium text-[var(--color-accent)] underline-offset-4 hover:underline"
+          className="font-medium text-[var(--color-accent)] underline decoration-2 decoration-[var(--color-mustard)] underline-offset-4 hover:decoration-[var(--color-accent)]"
         >
           Read the case study
         </Link>
@@ -137,7 +137,7 @@ export default function HeroShowcase({
 
 const LINE = '#9db1c6';
 const FILL = '#e3ecf5';
-const BRAND = 'var(--color-accent)';
+const BRAND = 'var(--color-mustard)';
 
 // x position and width of each filter pill in the real screen
 const FILTERS = [
@@ -151,7 +151,7 @@ const FILTERS = [
   [981, 143],
 ];
 
-function Wireframe() {
+export function Wireframe() {
   return (
     <svg
       viewBox="0 0 1440 900"
@@ -163,7 +163,7 @@ function Wireframe() {
 
       {/* 12-column grid, 104px margins */}
       {Array.from({ length: 12 }, (_, i) => (
-        <rect key={i} x={104 + i * 104.67} y="0" width="80.67" height="900" fill={BRAND} opacity="0.07" />
+        <rect key={i} x={104 + i * 104.67} y="0" width="80.67" height="900" fill={BRAND} opacity="0.14" />
       ))}
 
       <g fill="none" stroke={LINE} strokeWidth="2">
@@ -246,7 +246,7 @@ function Wireframe() {
         ].map(([x, y]) => (
           <g key={x}>
             <rect x={x - 31} y={y - 24} width="62" height="34" rx="6" fill={BRAND} />
-            <text x={x} y={y + 1} fill="#fff">
+            <text x={x} y={y + 1} fill="var(--color-text-primary)">
               104
             </text>
           </g>

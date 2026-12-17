@@ -1,6 +1,46 @@
+// `summary` is the short version for the home page; `description` is for /work
 export const projects = [
   {
+    slug: 'bridge-design-system',
+    name: 'Bridge Design System',
+    summary:
+      'A design system Bridge\u2019s apps install and AI agents can ask: a component package, a public handbook and a server that checks an agent\u2019s code.',
+    image: {
+      src: '/case-studies/bridge-design-system/home.jpg',
+      alt: 'The Bridge handbook home page, titled Bridge design system',
+    },
+    title: 'Bridge Design System — Built for People and AI Agents',
+    category: 'Design Systems · Product Design · Front-End Development',
+    timeline: 'Oct 2026 — Present',
+    description:
+      'We were building Bridge\u2019s apps with AI, with no screens or handoffs, and every app looked different. I built a design system the apps install and AI agents can ask, so engineers no longer have to decide which button to use.',
+    stats: [
+      { value: '59', label: 'Components' },
+      { value: '45', label: 'In Use in Bridge OS' },
+      { value: '13', label: 'Tools for AI Agents' },
+      { value: '12', label: 'Apps Reviewed' },
+    ],
+    tags: [
+      'Design Systems',
+      'Design Tokens',
+      'Accessibility (WCAG 2.2 AA)',
+      'React',
+      'MCP Server',
+      'AI-Assisted Development',
+    ],
+    status: 'Live',
+    url: 'handbook.brdg.app',
+    gradient: 'from-[var(--color-powder-strong)] to-[var(--color-powder)]',
+  },
+  {
     slug: 'bridge-jobs',
+    name: 'Bridge Jobs',
+    summary:
+      'A job board for venture capital networks. It brings openings from every portfolio company into one place and shows who can introduce you.',
+    image: {
+      src: '/case-studies/bridge-jobs/hero-job-board.jpg',
+      alt: 'Bridge Jobs home page with search, filters and job listings',
+    },
     title: 'Bridge Jobs — VC-Powered Talent Platform',
     category: 'Product Design · Full-Stack Development · Agentic AI',
     timeline: 'Feb 2026 — Present',
@@ -26,6 +66,13 @@ export const projects = [
   },
   {
     slug: 'bridge-perks-portal',
+    name: 'Bridge Perks Portal',
+    summary:
+      'A members-only marketplace where startup founders find discounts on the tools they already use, with access decided by their work email.',
+    image: {
+      src: '/case-studies/bridge-perks-portal/landing.jpg',
+      alt: 'Bridge Perks Portal landing page reading Save thousands on the tools you already use',
+    },
     title: 'Bridge Perks Portal — Exclusive Vendor Perks for VC-Backed Startups',
     category: 'Product Design · Design System · Full-Stack Development · SaaS',
     timeline: 'Dec 2025 — Feb 2026',
@@ -47,7 +94,7 @@ export const projects = [
     ],
     status: 'Live',
     url: 'perks.brdg.app',
-    gradient: 'from-[var(--color-powder-strong)] to-[var(--color-powder)]',
+    gradient: 'from-[var(--color-mustard-soft)] to-[var(--color-mustard)]',
   },
 ];
 

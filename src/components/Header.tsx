@@ -6,9 +6,9 @@ import { usePathname } from 'next/navigation';
 // `route` links are real pages; the rest are sections of the home page
 const navLinks = [
   { href: '/work', label: 'Work', route: true },
-  { href: '#about', label: 'About', route: false },
   { href: '#expertise', label: 'What I Do', route: false },
   { href: '#process', label: 'Process', route: false },
+  { href: '#about', label: 'About', route: false },
   { href: '/knowmore', label: 'Resume', route: true },
 ];
 
@@ -58,7 +58,7 @@ export default function Header() {
             ))}
             <a
               href={isHome ? '#contact' : '/#contact'}
-              className="text-sm font-medium px-4 py-2 bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200"
+              className="text-sm font-medium px-4 py-2 bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
             >
               Get in touch
             </a>
@@ -111,7 +111,7 @@ export default function Header() {
               ))}
               <a
                 href={isHome ? '#contact' : '/#contact'}
-                className="inline-flex justify-center text-base font-medium px-4 py-3 bg-[var(--color-accent)] text-[var(--color-bg)] rounded-lg border border-transparent hover:bg-[var(--color-bg)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all duration-200 mt-2"
+                className="inline-flex justify-center text-base font-medium px-4 py-3 bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200 mt-2"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Get in touch

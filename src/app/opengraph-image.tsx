@@ -15,11 +15,11 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 80,
-          background: '#d9e9f7',
+          background: '#eaf3fa',
           color: '#0f1c2e',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 28, color: '#1d5b96', letterSpacing: 2 }}>
+        <div style={{ display: 'flex', alignSelf: 'flex-start', padding: '12px 20px', borderRadius: 12, fontSize: 28, color: '#0f1c2e', background: '#e9b134', letterSpacing: 2 }}>
           PRODUCT DESIGNER &amp; DEVELOPER
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>

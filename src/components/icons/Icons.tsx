@@ -9,8 +9,8 @@
  *
  * Color Palette:
  * - Primary: #ffffff (white)
- * - Accent: #a9cfec (soft gray) for secondary elements
- * - Highlight: #d9e9f7 (light gray) for subtle accents
+ * - Accent: #e9b134 (soft gray) for secondary elements
+ * - Highlight: #f8e6b8 (light gray) for subtle accents
  */
 
 interface IconProps {
@@ -33,7 +33,7 @@ export function IconProductDesign({ size = 24, className = '' }: IconProps) {
       className={className}
     >
       {/* Back layer */}
-      <rect x="6" y="4" width="14" height="12" rx="2" fill="#a9cfec" />
+      <rect x="6" y="4" width="14" height="12" rx="2" fill="#e9b134" />
       {/* Front layer - main screen */}
       <rect x="4" y="8" width="14" height="12" rx="2" fill="#ffffff" />
       {/* Content lines */}
@@ -56,8 +56,8 @@ export function IconDesignSystems({ size = 24, className = '' }: IconProps) {
     >
       {/* Grid of connected blocks */}
       <rect x="4" y="4" width="6" height="6" rx="1.5" fill="#ffffff" />
-      <rect x="14" y="4" width="6" height="6" rx="1.5" fill="#a9cfec" />
-      <rect x="4" y="14" width="6" height="6" rx="1.5" fill="#a9cfec" />
+      <rect x="14" y="4" width="6" height="6" rx="1.5" fill="#e9b134" />
+      <rect x="4" y="14" width="6" height="6" rx="1.5" fill="#e9b134" />
       <rect x="14" y="14" width="6" height="6" rx="1.5" fill="#ffffff" />
       {/* Connecting element */}
       <circle cx="12" cy="12" r="2" fill="#ffffff" />
@@ -78,15 +78,15 @@ export function IconAIDevelopment({ size = 24, className = '' }: IconProps) {
       {/* Central brain/chip */}
       <rect x="8" y="8" width="8" height="8" rx="2" fill="#ffffff" />
       {/* Neural connections */}
-      <circle cx="6" cy="6" r="2" fill="#a9cfec" />
-      <circle cx="18" cy="6" r="2" fill="#a9cfec" />
-      <circle cx="6" cy="18" r="2" fill="#a9cfec" />
-      <circle cx="18" cy="18" r="2" fill="#a9cfec" />
+      <circle cx="6" cy="6" r="2" fill="#e9b134" />
+      <circle cx="18" cy="6" r="2" fill="#e9b134" />
+      <circle cx="6" cy="18" r="2" fill="#e9b134" />
+      <circle cx="18" cy="18" r="2" fill="#e9b134" />
       {/* Connection lines as rectangles */}
-      <rect x="7" y="7" width="2" height="2" rx="0.5" fill="#a9cfec" />
-      <rect x="15" y="7" width="2" height="2" rx="0.5" fill="#a9cfec" />
-      <rect x="7" y="15" width="2" height="2" rx="0.5" fill="#a9cfec" />
-      <rect x="15" y="15" width="2" height="2" rx="0.5" fill="#a9cfec" />
+      <rect x="7" y="7" width="2" height="2" rx="0.5" fill="#e9b134" />
+      <rect x="15" y="7" width="2" height="2" rx="0.5" fill="#e9b134" />
+      <rect x="7" y="15" width="2" height="2" rx="0.5" fill="#e9b134" />
+      <rect x="15" y="15" width="2" height="2" rx="0.5" fill="#e9b134" />
     </svg>
   );
 }
@@ -109,10 +109,10 @@ export function IconProduction({ size = 24, className = '' }: IconProps) {
       {/* Window */}
       <circle cx="12" cy="11" r="2" fill="var(--color-accent)" />
       {/* Fins */}
-      <path d="M8 14L5 17V19L8 17V14Z" fill="#a9cfec" />
-      <path d="M16 14L19 17V19L16 17V14Z" fill="#a9cfec" />
+      <path d="M8 14L5 17V19L8 17V14Z" fill="#e9b134" />
+      <path d="M16 14L19 17V19L16 17V14Z" fill="#e9b134" />
       {/* Flame */}
-      <ellipse cx="12" cy="20" rx="2" ry="1" fill="#a9cfec" />
+      <ellipse cx="12" cy="20" rx="2" ry="1" fill="#e9b134" />
     </svg>
   );
 }
@@ -167,8 +167,8 @@ export function IconFlexibility({ size = 24, className = '' }: IconProps) {
       {/* Anchor points */}
       <circle cx="4" cy="12" r="2" fill="#ffffff" />
       <circle cx="20" cy="12" r="2" fill="#ffffff" />
-      <circle cx="9" cy="6" r="1.5" fill="#a9cfec" />
-      <circle cx="15" cy="18" r="1.5" fill="#a9cfec" />
+      <circle cx="9" cy="6" r="1.5" fill="#e9b134" />
+      <circle cx="15" cy="18" r="1.5" fill="#e9b134" />
     </svg>
   );
 }
@@ -188,7 +188,7 @@ export function IconConsistency({ size = 24, className = '' }: IconProps) {
       <rect x="4" y="10.5" width="16" height="3" rx="1.5" fill="#ffffff" />
       <rect x="4" y="16" width="16" height="3" rx="1.5" fill="#ffffff" />
       {/* Alignment indicator */}
-      <rect x="3" y="4" width="1" height="16" rx="0.5" fill="#a9cfec" />
+      <rect x="3" y="4" width="1" height="16" rx="0.5" fill="#e9b134" />
     </svg>
   );
 }
@@ -246,8 +246,8 @@ export function IconCompoundValue({ size = 24, className = '' }: IconProps) {
       className={className}
     >
       {/* Stacked layers growing upward */}
-      <rect x="7" y="17" width="10" height="3" rx="1" fill="#a9cfec" />
-      <rect x="5" y="12" width="14" height="3" rx="1" fill="#a9cfec" />
+      <rect x="7" y="17" width="10" height="3" rx="1" fill="#e9b134" />
+      <rect x="5" y="12" width="14" height="3" rx="1" fill="#e9b134" />
       <rect x="3" y="7" width="18" height="3" rx="1" fill="#ffffff" />
       {/* Growth arrow */}
       <path
@@ -301,9 +301,9 @@ export function IconConvenience({ size = 24, className = '' }: IconProps) {
         fill="#ffffff"
       />
       {/* Speed lines */}
-      <rect x="3" y="8" width="3" height="1.5" rx="0.75" fill="#a9cfec" />
-      <rect x="2" y="11" width="4" height="1.5" rx="0.75" fill="#a9cfec" />
-      <rect x="3" y="14" width="3" height="1.5" rx="0.75" fill="#a9cfec" />
+      <rect x="3" y="8" width="3" height="1.5" rx="0.75" fill="#e9b134" />
+      <rect x="2" y="11" width="4" height="1.5" rx="0.75" fill="#e9b134" />
+      <rect x="3" y="14" width="3" height="1.5" rx="0.75" fill="#e9b134" />
     </svg>
   );
 }

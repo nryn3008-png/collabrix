@@ -19,7 +19,7 @@ Portfolio site for a product designer & developer. Built with **Next.js 16**, **
 
 ### Key Structure
 
-- `src/app/page.tsx` — Assembles all sections in order: Header → Hero → About → WhatIDo → HowIWork → WhoIHelp → WhyMe → FAQ → CTA → Footer
+- `src/app/page.tsx` — Assembles all sections in order: Header → Hero → SelectedWork → WhatIDo → HowIWork → About → WhoIHelp → CTA → FAQ → Footer
 - `src/app/layout.tsx` — Root layout with Geist font loading and SEO metadata
 - `src/app/globals.css` — Design tokens as CSS variables (colors, typography scale, spacing, radii, transitions, max-widths)
 - `src/lib/motion.tsx` — Reusable Framer Motion animation components (`SectionReveal`, `StaggerContainer`, `StaggerItem`, `HeroReveal`, `FadeIn`)
@@ -30,6 +30,7 @@ Portfolio site for a product designer & developer. Built with **Next.js 16**, **
 - `src/app/work/page.tsx` — Portfolio grid with project cards using `HeroReveal` (load-based animations)
 - `src/app/work/bridge-jobs/page.tsx` — Case study page for Bridge Jobs project
 - `src/app/work/bridge-perks-portal/page.tsx` — Case study page for Bridge Perks Portal project
+- `src/app/work/bridge-design-system/page.tsx` — Case study page for the Bridge design system. Follows `prompts/case-study-template.md`, uses full-bleed bands and real handbook screenshots; the model for future case studies. Its facts and sources are in `prompts/bridge-design-system.md`
 - `src/app/knowmore/page.tsx` — Resume/experience page
 - `prompts/` — Raw project details used to generate case study content
 - `skills/portfolio-case-study/SKILL.md` — Skill defining case study structure and voice
@@ -41,7 +42,7 @@ Portfolio site for a product designer & developer. Built with **Next.js 16**, **
 ## Design System (CSS Variables)
 
 All design tokens live in `globals.css` as CSS custom properties under `:root`. Key tokens:
-- Colors: `--bg`, `--bg-elevated`, `--text-primary`, `--text-secondary`, `--text-tertiary`, `--border`, `--accent`, `--powder`
+- Colors: `--bg`, `--bg-elevated`, `--text-primary`, `--text-secondary`, `--text-tertiary`, `--border`, `--accent`, `--powder`, `--mustard`
 - Typography: `--text-xs` through `--text-6xl`, line-heights `--leading-tight/snug/normal/relaxed`
 - Spacing: `--space-1` through `--space-8`
 - Layout: `--max-w-content: 1120px`, `--max-w-text: 640px`
@@ -62,24 +63,25 @@ All animations use Framer Motion with these patterns:
 - All interactive components use `'use client'` directive
 - Consistent section padding: `px-6 lg:px-8` with `max-w-content mx-auto`
 - Responsive breakpoint: primarily `md:` for mobile-to-desktop transitions
-- Fixed header height: 72px (`NAV_HEIGHT` constant in WhatIDo)
+- Fixed header height: 64px, 80px from `md`
 - Smooth scroll offset of 80px accounts for the fixed header
-- Icons are filled SVG glyphs (not outlined), using white and powder blue (`#fff`, `#a9cfec`) on an accent-blue tile
+- Icons are filled SVG glyphs (not outlined), using white and mustard (`#fff`, `#e9b134`) on a navy tile
 - No colored top-line accents on cards — keep card borders uniform
 
 ## Icon System
 
-`src/components/icons/Icons.tsx` contains all custom SVG icons. Each accepts `size` and `className` props. `IconContainer` wraps icons with an accent-blue background and optional sizes (`sm`/`md`/`lg`). New icons should follow the same filled-glyph style.
+`src/components/icons/Icons.tsx` contains all custom SVG icons. Each accepts `size` and `className` props. `IconContainer` wraps icons with a navy background and optional sizes (`sm`/`md`/`lg`). New icons should follow the same filled-glyph style.
 
 Case study pages define local SVG icon components (stroke-style, `currentColor`) that only accept `className` — **never pass `style` prop to icons**. To color an icon dynamically, set `color` on a parent wrapper so `currentColor` cascades to the SVG stroke. Never use emoji-style icons.
 
 ## Notable Patterns
 
-- **WhatIDo sticky cards**: Uses CSS `sticky` positioning with calculated offsets (`STACK_OFFSET=24px`) for a card-stacking scroll effect
+- **WhatIDo tiles**: each tile shows real work (a Bridge Jobs flow, the Bridge palette, this site's tokens, live pages) instead of an icon
+- **HowIWork process**: one product carried through five steps. Desktop has a sticky picture that follows the step in the middle of the screen; below `lg` each step shows its own picture
 - **FAQ accordion**: Single-item-open pattern with `AnimatePresence` for expand/collapse
 - **Card hover effect**: `.card-hover-effect` class in globals.css applies gradient overlay + grain texture on hover
 - **Hero showcase**: `Hero` holds a `design`/`build` mode (headline words on hover/tap, buttons in the frame, one autoplay when the frame is first seen). `HeroShowcase` wipes from an SVG wireframe to the real screenshot; the wireframe is drawn on the screenshot's 1440x900 grid, so replacing the image means redrawing it
-- **Color theme**: powder blue. `--color-powder` / `--color-powder-strong` are for surfaces and rules, never text; `--color-accent` is for text, icons and buttons. In case studies, Bridge's `#0038FF` stays only in product mockups and the palette swatches
+- **Color theme**: mustard is the only accent, on very light powder blue with navy ink. `--color-powder*` and `--color-mustard*` are fills, never text; put `--color-text-primary` on mustard. `--color-accent` is navy ink for links and icons. Don't add a second accent hue. In case studies, Bridge's `#0038FF` stays only in product mockups and the palette swatches
 
 ## Case Study Conventions
 
