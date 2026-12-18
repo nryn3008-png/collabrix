@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Bridge Jobs — VC-Powered Talent Platform';
+const title = 'Bridge Jobs — A Jobs Page for Venture Funds';
 const description =
-  'How I designed and shipped a job aggregation platform for venture capital networks: 13 ATS integrations, 120+ portfolio companies, 4 user roles.';
+  'How I designed and built a job board venture funds give their portfolio companies: every company’s jobs collected automatically, a branded page per fund, and warm introductions on every job.';
 const image = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Aman Soni — Product Designer & Developer' };
 
 export const metadata: Metadata = {

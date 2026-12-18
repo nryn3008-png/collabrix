@@ -28,7 +28,7 @@ Portfolio site for a product designer & developer. Built with **Next.js 16**, **
 ### Multi-Page Structure
 
 - `src/app/work/page.tsx` — Portfolio grid with project cards using `HeroReveal` (load-based animations)
-- `src/app/work/bridge-jobs/page.tsx` — Case study page for Bridge Jobs project
+- `src/app/work/bridge-jobs/page.tsx` — Case study page for Bridge Jobs, rewritten to the template. Its facts and sources are in `prompts/bridge-jobs.md`
 - `src/app/work/bridge-perks-portal/page.tsx` — Case study page for Bridge Perks Portal project
 - `src/app/work/bridge-design-system/page.tsx` — Case study page for the Bridge design system. Follows `prompts/case-study-template.md`, uses full-bleed bands and real handbook screenshots; the model for future case studies. Its facts and sources are in `prompts/bridge-design-system.md`
 - `src/app/knowmore/page.tsx` — Resume/experience page
