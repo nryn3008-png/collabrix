@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-const title = 'Bridge Perks Portal — Vendor Perks for VC-Backed Startups';
+const title = 'Bridge Perks Portal — Members-Only Perks for Venture Funds';
 const description =
-  'How I designed and built a domain-gated perks marketplace with 400+ offers across 100+ vendors, tiered access control and admin analytics.';
+  'How I designed and built a members-only perks portal for venture funds, where people without access can still look around, and some became paying customers.';
 const image = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Aman Soni — Product Designer & Developer' };
 
 export const metadata: Metadata = {
