@@ -266,8 +266,8 @@ const reflections = [
     text: 'The slow pages weren’t fixed by a spinner. They were fixed by deciding what people should see first, and what can arrive a moment later.',
   },
   {
-    title: 'I’d measure from the first day',
-    text: 'I can say what changed and when. I can’t yet say how people’s use of Bridge changed, and that’s what I’d set up first next time.',
+    title: 'Next time, I’d track use from day one',
+    text: 'I measured speed as I built. What I’d add from the first day is tracking of how people use each page, so decisions like removing the meetings tab rest on more than judgment.',
   },
 ];
 
@@ -382,7 +382,7 @@ export default function BridgeOSCaseStudy() {
         <Band
           label="Users and the problem"
           title="The original did a lot, and it was hard to see any of it"
-          intro="I know these problems from working on the original and from what the team heard from customers. I don’t have usage numbers for them."
+          intro="I know these problems from working on the original and from what the team heard from customers."
         >
           <div className="grid md:grid-cols-3 gap-6">
             {problems.map((p) => (
@@ -610,11 +610,38 @@ export default function BridgeOSCaseStudy() {
           intro="Three pages sit in the top bar: Activity, Network and Outcomes. Search, the app launcher and your account are always beside them. Click any screen to see it at full size."
         >
           <div className="space-y-14">
+            <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-16 gap-y-8 items-center">
+              <Shot
+                file="account.jpg"
+                w={1440}
+                h={860}
+                alt="The account pop-up in Bridge OS, open from the top right: Signed in as, the plan, links to profile and settings, and every connected account with the primary one marked"
+                caption="The account pop-up, one click from any page. Behind it, the Network page."
+              />
+              <div>
+                <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
+                  Which account am I in?
+                </h3>
+                <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-5">
+                  Many people connect several email accounts to Bridge. In the original, finding out which one you
+                  were signed in with, and which was the primary, took two or three clicks.
+                </p>
+                <Dots
+                  items={[
+                    'One click on your picture shows who you’re signed in as and your plan',
+                    'Every connected account is listed, grouped into work and personal',
+                    'The primary account is marked, and each one shows when it last synced',
+                  ]}
+                />
+              </div>
+            </div>
             <div className="grid lg:grid-cols-2 gap-x-10 gap-y-14">
               <Shot
-                file="network.jpg"
-                alt="The Network page: how many people a person shares their network with, and counts of their contacts, organisations and shared network"
-                caption="Network: how far your network reaches, and who you share it with."
+                file="settings.jpg"
+                w={1440}
+                h={860}
+                alt="The Bridge OS account settings page, with tabs for Settings, API and MCP, the plan, and a list of connected accounts with sync status"
+                caption="Settings: plan, connected accounts and their sync status on one page, with a warning when one needs reconnecting."
               />
               <Shot
                 file="apps-jobs.jpg"
@@ -677,12 +704,48 @@ export default function BridgeOSCaseStudy() {
         {/* ━━━ AI apps ━━━ */}
         <Band
           tone="white"
-          label="Beyond the screen"
-          title="Using Bridge without opening Bridge"
-          intro="Many Bridge customers now work inside an AI app. So I built a way for that app to ask Bridge OS directly, called an MCP server. Nobody has to open the product to get an answer."
+          label="Designed for people and for agents"
+          title="A person can use Bridge OS. So can their AI agent"
+          intro="More and more, the first visitor to a product is an AI agent acting for someone. So I designed two experiences: the screens for people, and a version an agent can read and use without guessing."
         >
           <div className="grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-16 gap-y-12 items-start">
+            <div>
+              <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
+                A machine view of the same site
+              </h3>
+              <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed mb-6">
+                The home page has a Human and Machine switch. Machine shows the product as plain text written for an
+                agent: what Bridge OS is, where to start, and which files to fetch.
+              </p>
+              <Dots
+                items={[
+                  <><Strong>It starts with the agent’s question.</Strong> “Talking to someone’s network from an AI app? Use this. Writing a script? Use that”</>,
+                  <><Strong>One source for both.</Strong> The agent’s text and the help page for people are generated from the same list, so they can’t disagree</>,
+                  <><Strong>Only facts that are checked.</Strong> Where Bridge OS doesn’t own the detail, it links to the source instead of repeating it</>,
+                  <><Strong>Standard places to look.</Strong> The files agents already check for, such as llms.txt, are there</>,
+                ]}
+              />
+            </div>
+            <Shot
+              file="machine.jpg"
+              w={1440}
+              h={860}
+              alt="The Bridge OS machine view: a dark plain-text page with a Human and Machine switch, a list of files to fetch, and an integration profile for agents"
+              caption="Machine view. The same product, written for an agent: what to fetch, and where to start."
+            />
+          </div>
+
+          <div className="mt-20 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-16 gap-y-12 items-start">
             <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
+                  Using Bridge without opening Bridge
+                </h3>
+                <p className="text-lg text-[var(--color-text-secondary)] leading-relaxed">
+                  Many Bridge customers now work inside an AI app. I built a connection, called an MCP server, so
+                  that app can ask Bridge OS directly.
+                </p>
+              </div>
               <div className="rounded-2xl bg-[var(--color-mustard-soft)] p-7">
                 <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-3">What people can ask</p>
                 <ul className="space-y-2 text-[var(--color-text-primary)] leading-relaxed">
@@ -708,8 +771,8 @@ export default function BridgeOSCaseStudy() {
             />
           </div>
           <p className="mt-10 text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
-            I built it over five days in October 2026. The design work was mostly deciding what it must not do: I
-            kept it read-only so that connecting an AI app is a low-risk choice for a customer.
+            I built both in the last week of October 2026. The design work was mostly deciding what an agent must not
+            be able to do: I kept it read-only so that connecting an AI app is a low-risk choice for a customer.
           </p>
         </Band>
 
@@ -739,15 +802,32 @@ export default function BridgeOSCaseStudy() {
                 />
               </div>
             </div>
-            <div className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7 self-start">
-              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-5">Still open</h3>
-              <Dots
-                items={[
-                  'I don’t have numbers for how many people use it, or how their use changed. I haven’t measured the speed difference either',
-                  'The original is still reachable from the banner, and hasn’t been retired',
-                  'Signed-in people still see an introduction on the apps page that was written for newcomers',
-                ]}
-              />
+            <div className="space-y-6 self-start">
+              <div className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7">
+                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-2">What made it faster</h3>
+                <p className="text-[var(--color-text-secondary)] leading-relaxed mb-5">
+                  The original had become very slow. Speed here came from decisions about when data loads and how
+                  long it’s kept, which I worked out and measured as I built.
+                </p>
+                <Dots
+                  items={[
+                    <><Strong>Kept on your device.</Strong> Introductions, activity, outcomes and network sharing are saved after the first load, so the next visit shows them straight away and refreshes quietly behind</>,
+                    <><Strong>Only what changed.</Strong> After that, Bridge OS fetches new and changed introductions, not the whole list again</>,
+                    <><Strong>Loaded before you ask.</Strong> Your introductions start loading when you sign in, and one introduction’s details load when you point at its row</>,
+                    <><Strong>Far fewer requests.</Strong> The Outcomes page went from about 560 requests to a few, and a column that took six to seven seconds now fills in as it arrives</>,
+                    <><Strong>No jumping.</Strong> Lists appear in one go, with placeholders the same size as what replaces them</>,
+                  ]}
+                />
+              </div>
+              <div className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7">
+                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-5">What’s next</h3>
+                <Dots
+                  items={[
+                    'Retiring the original, which is still reachable from the banner',
+                    'A shorter apps page for people who are already signed in',
+                  ]}
+                />
+              </div>
             </div>
           </div>
         </Band>
