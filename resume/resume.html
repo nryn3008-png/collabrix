@@ -6,7 +6,7 @@
 <meta name="author" content="Aman Soni">
 <!-- Source for public/aman-soni-resume.pdf. Rebuild with: npm run resume -->
 <style>
-  @page { size: A4; margin: 11mm 14mm; }
+  @page { size: A4; margin: 9mm 14mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 8.9pt; line-height: 1.38; color: #1a1a1a; }
   a { color: inherit; text-decoration: none; }
@@ -14,9 +14,9 @@
   h1 { font-size: 21pt; font-weight: 600; letter-spacing: -0.4pt; line-height: 1.1; }
   .role { font-size: 10.5pt; color: #555; margin-top: 3pt; }
   .contact { text-align: right; font-size: 8.6pt; color: #444; line-height: 1.5; }
-  h2 { font-size: 8pt; font-weight: 600; letter-spacing: 1pt; text-transform: uppercase; color: #666; margin: 9.5pt 0 5pt; }
+  h2 { font-size: 8pt; font-weight: 600; letter-spacing: 1pt; text-transform: uppercase; color: #666; margin: 8.5pt 0 4.5pt; }
   .summary { font-size: 9.2pt; }
-  .job { margin-bottom: 6pt; break-inside: avoid; }
+  .job { margin-bottom: 5pt; break-inside: avoid; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
   .title { font-weight: 600; font-size: 10pt; }
   .meta { color: #666; font-size: 8.6pt; white-space: nowrap; }
@@ -49,10 +49,10 @@
 <div class="job">
   <div class="row"><span class="title">Product Designer · Bridge (brdg.app)</span><span class="meta">Dec 2023 — Present · India, Remote</span></div>
   <ul>
-    <li>Worked on the design and development of Bridge OS, the new version of the core product that brings all of Bridge’s apps into one ecosystem, including a new signup flow that works for every app.</li>
-    <li>Designed and shipped 100+ features, including a full app revamp and a redesign of the core intro flow, working closely with the CEO and engineering team.</li>
-    <li>Built two standalone products from scratch: Bridge Jobs, a VC-powered talent board with 13 ATS integrations, and Bridge Perks Portal, a domain-gated marketplace with 400+ vendor perks.</li>
-    <li>Built Bridge’s design system in code (50+ components in an installable package), its handbook (<a href="https://handbook.brdg.app">handbook.brdg.app</a>), and an MCP server that lets AI agents build with it and check their own code.</li>
+    <li>Designed and built Bridge OS (<a href="https://os.brdg.app">os.brdg.app</a>), the rebuild of Bridge’s core product: one home for every Bridge app with a single sign-in, new logic, faster pages and a signup flow that works for every app. Built with AI coding tools.</li>
+    <li>Reorganised its home page around what people come to do (make warm introductions, support a portfolio), not which apps had shipped.</li>
+    <li>Built Bridge’s design system in code: 59 components in an installable package (45 in use in Bridge OS), a public handbook (<a href="https://handbook.brdg.app">handbook.brdg.app</a>) and an MCP server that lets AI agents build with it and check their own code.</li>
+    <li>Designed and built two more products end to end, Bridge Jobs and Bridge Perks Portal (below), and shipped 100+ features in the earlier product, including a redesign of the core intro flow, with the CEO and engineers.</li>
   </ul>
 </div>
 
@@ -60,6 +60,13 @@
   <div class="row"><span class="title">Visiting Faculty, UX Design · Sri Aurobindo Institute of Technology</span><span class="meta">Sep 2026 — Present · Indore, India</span></div>
   <ul>
     <li>Teach second-year students the fundamentals of UX design and research methods.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="row"><span class="title">Jury Member, Design Reviews · Avantika University</span><span class="meta">Ongoing · Ujjain, India</span></div>
+  <ul>
+    <li>Review final-year students on their UX design projects, and foundation-year students on design thinking and craft.</li>
   </ul>
 </div>
 
@@ -95,29 +102,27 @@
 <div class="job">
   <div class="row"><span class="title">Bridge Jobs · <a href="https://jobs.brdg.app">jobs.brdg.app</a></span><span class="meta">Feb 2026 — Present · Live</span></div>
   <ul>
-    <li>Designed and built a job aggregation platform for venture capital networks: 13 ATS integrations, 120+ portfolio companies synced, 4 user roles, 57 components.</li>
-    <li>Product design, design system, and full-stack development (Next.js, Supabase) as a solo designer using agentic AI.</li>
+    <li>A job board venture funds give their portfolio companies: openings collected from 15 hiring tools, a branded jobs page per fund, and who can introduce you on every job. Three funds onboarded; 16,000+ open jobs across 7 networks (Dec 2026).</li>
   </ul>
 </div>
 
 <div class="job">
   <div class="row"><span class="title">Bridge Perks Portal · <a href="https://perks.brdg.app">perks.brdg.app</a></span><span class="meta">Dec 2025 — Feb 2026 · Live</span></div>
   <ul>
-    <li>Designed and developed a domain-gated perks marketplace: 400+ offers across 100+ vendors, 300+ whitelisted domains, tiered access control, and admin analytics.</li>
+    <li>A members-only perks marketplace for the companies venture funds back (400+ perks, 100+ vendors). People without access can browse and are stopped only at Redeem; six or seven of them asked for access and became paying customers.</li>
   </ul>
 </div>
 
 <h2>Education</h2>
 <div class="job">
   <div class="row"><span class="title">Bachelors in Design, Industrial Design · Avantika University, India</span><span class="meta">2017 — 2021</span></div>
-  <p class="sub">Jury member for foundation year reviews at Avantika University (ongoing).</p>
 </div>
 
 <h2>Skills</h2>
 <div class="skills">
   <p><b>Design:</b> Product Design, Design Systems, UX Strategy, User Research, Wireframing, Prototyping, Visual Design, Information Architecture, Interaction Design, Accessibility (WCAG)</p>
   <p><b>Collaboration:</b> Cross-functional Teams, Global Team Coordination, Design-to-Dev Handoff, Stakeholder Communication, Mentoring Designers, Design Reviews, Product Strategy</p>
-  <p><b>Tools &amp; Workflow:</b> Figma, Design Tokens, Claude Code, AI-Assisted Development, Linear, Notion, Miro, Vercel</p>
+  <p><b>Tools &amp; Workflow:</b> Figma, Design Tokens, Claude Code, AI-Assisted Development, React and Next.js, MCP Servers, Linear, Notion, Miro, Vercel</p>
 </div>
 </body>
 </html>

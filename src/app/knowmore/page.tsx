@@ -43,17 +43,19 @@ const experiences: Experience[] = [
     summary:
       'I own product design from start to finish: research, UX strategy, design systems, visual design and production front-end code.',
     metrics: [
-      { value: '100+', label: 'features shipped' },
-      { value: '2', label: 'products built from scratch' },
-      { value: '50+', label: 'design system components' },
+      { value: '3', label: 'products designed and built end to end' },
+      { value: '59', label: 'design system components, 45 in use in the core product' },
+      { value: '16,000+', label: 'open jobs on Bridge Jobs, from 7 venture networks' },
     ],
     points: [
-      'Worked on the design and development of Bridge OS, the new version of the core product that brings all of Bridge\u2019s apps into one ecosystem',
-      'Designed and developed a new signup flow, built into Bridge OS, that works for every Bridge app',
-      'Built Bridge\u2019s design system in code: 50+ components in one package that any Bridge app can install, so they all look and behave the same',
-      'Wrote the design handbook that documents it, and built an MCP server so AI agents can look up the rules, plan screens and check their own code against the system',
-      'Designed and shipped 100+ features, including a full app revamp and a redesign of the core introduction flow, working closely with the CEO and engineers',
-      'Built two standalone products from scratch: Bridge Jobs, a job board that collects openings from 15 hiring tools, and Bridge Perks Portal, a members-only marketplace with 400+ vendor perks',
+      'Designed and built Bridge OS, the rebuild of Bridge\u2019s core product: one home for every Bridge app with a single sign-in, new logic and faster pages. I built it with AI coding tools from its first version in March 2026',
+      'Reorganised the Bridge OS home page around what people come to do, such as making warm introductions or supporting a portfolio, instead of which apps had shipped',
+      'Designed and built a new signup flow inside Bridge OS that works for every Bridge app',
+      'Built Bridge\u2019s design system in code: 59 components in one package that any Bridge app installs, so the apps look and behave the same. 45 are in use in Bridge OS',
+      'Wrote the public design handbook that documents it, and built an MCP server so AI agents can look up the rules, plan screens and check their own code against the system',
+      'Designed and built Bridge Jobs, a job board that venture funds give their portfolio companies. It collects openings from 15 hiring tools, and three funds were onboarded onto it',
+      'Designed and built Bridge Perks Portal, a members-only perks marketplace. I designed what people without access see, and six or seven of them asked for access and became paying customers',
+      'Shipped 100+ features in the earlier product, including a redesign of the core introduction flow, working closely with the CEO and engineers',
     ],
   },
   {
@@ -66,6 +68,18 @@ const experiences: Experience[] = [
     points: [
       'Teach the fundamentals of UX design',
       'Teach research methods, so students learn to understand users before they design for them',
+    ],
+  },
+  {
+    role: 'Jury Member, Design Reviews',
+    company: 'Avantika University',
+    duration: 'Ongoing',
+    location: 'Ujjain, India',
+    isCurrent: true,
+    summary: 'I’m invited back to my university to review students’ work.',
+    points: [
+      'Review final-year students on their UX design projects',
+      'Review foundation-year students on their design thinking, craft and problem-solving',
     ],
   },
   {
@@ -130,7 +144,7 @@ const skillGroups = [
     category: 'Tools',
     tile: 'bg-[var(--color-text-primary)] text-white',
     pill: 'bg-white/10',
-    skills: ['Figma', 'Design tokens', 'Claude Code', 'AI-assisted development', 'Linear', 'Notion', 'Miro', 'Vercel'],
+    skills: ['Figma', 'Design tokens', 'Claude Code', 'AI-assisted development', 'React and Next.js', 'MCP servers', 'Linear', 'Notion', 'Miro', 'Vercel'],
   },
 ];
 
@@ -139,11 +153,6 @@ const education = [
     title: 'Bachelor’s in Design, Industrial Design',
     meta: 'Avantika University, 2017 to 2021',
     description: 'Where I learned to design, from physical products to digital interfaces.',
-  },
-  {
-    title: 'Jury member, foundation year reviews',
-    meta: 'Avantika University, ongoing',
-    description: 'Invited back to review first-year students on their design thinking, craft and problem-solving.',
   },
 ];
 
