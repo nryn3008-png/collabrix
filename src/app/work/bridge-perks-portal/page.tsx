@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -74,96 +76,143 @@ function IconArrowRight({ className = '' }: { className?: string }) {
 
 /* ─── Utility Components ─── */
 
-function Divider() {
-  return <hr className="border-[var(--color-border)] my-16 md:my-20" />;
-}
-
-function IconBox({ children }: { children: React.ReactNode }) {
-  return <div className="w-9 h-9 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center shrink-0">{children}</div>;
-}
 
 /* ─── Page ─── */
+
+function Shot({ file, alt, caption, w = 1456, h = 840 }: { file: string; alt: string; caption: string; w?: number; h?: number }) {
+  return (
+    <figure>
+      <div className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
+        <Image src={`/case-studies/bridge-perks-portal/${file}`} alt={alt} width={w} height={h} sizes="(min-width: 1120px) 1056px, 92vw" className="w-full h-auto" />
+      </div>
+      <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">{caption}</figcaption>
+    </figure>
+  );
+}
+
+const gateFrames = [
+  { file: 'gate-1.jpg', step: 'Starts the check' },
+  { file: 'gate-2.jpg', step: 'Matches the work email domain' },
+  { file: 'gate-3.jpg', step: 'Checks the access level' },
+  { file: 'gate-4.jpg', step: 'Result: can browse, can’t redeem yet' },
+];
+
+/* The access gate, replayed from four frames captured on the live site */
+function GateLoop({ still }: { still: boolean }) {
+  const [frame, setFrame] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    if (still || !playing) return;
+    const t = setTimeout(() => setFrame((f) => (f + 1) % gateFrames.length), frame === gateFrames.length - 1 ? 3200 : 1700);
+    return () => clearTimeout(t);
+  }, [frame, still, playing]);
+
+  if (still) {
+    return (
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {gateFrames.map((g, i) => (
+          <Shot key={g.file} file={g.file} w={520} h={480} alt={`Access gate, step ${i + 1}: ${g.step}`} caption={`${i + 1}. ${g.step}`} />
+        ))}
+      </div>
+    );
+  }
+  return (
+    <figure className="max-w-xl">
+      <div className="relative aspect-[520/480] rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
+        {gateFrames.map((g, i) => (
+          <Image key={g.file} src={`/case-studies/bridge-perks-portal/${g.file}`} alt={i === frame ? `Access gate, step ${i + 1}: ${g.step}` : ''} aria-hidden={i !== frame} width={520} height={480} sizes="(min-width: 640px) 576px, 92vw" className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500" style={{ opacity: i === frame ? 1 : 0 }} />
+        ))}
+      </div>
+      <div className="mt-3 flex items-center gap-3">
+        <button type="button" onClick={() => setPlaying((v) => !v)} className="shrink-0 px-3 py-1.5 text-sm font-medium text-[var(--color-text-primary)] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] rounded-lg hover:border-[var(--color-text-primary)] transition-colors">
+          {playing ? 'Pause' : 'Play'}
+        </button>
+        <div className="flex gap-1.5" aria-hidden="true">
+          {gateFrames.map((g, i) => (
+            <span key={g.file} className={`h-1.5 w-6 rounded-full ${i === frame ? 'bg-[var(--color-mustard)]' : 'bg-[var(--color-border)]'}`} />
+          ))}
+        </div>
+        <p className="text-sm text-[var(--color-text-secondary)]" aria-live="off">
+          {frame + 1}. {gateFrames[frame].step}
+        </p>
+      </div>
+      <figcaption className="mt-2 text-sm text-[var(--color-text-secondary)]">The access gate, replayed from frames of the live product with a demo account.</figcaption>
+    </figure>
+  );
+}
 
 export default function BridgePerksPortalCaseStudy() {
   const shouldReduceMotion = useReducedMotion();
 
-  const Reveal = shouldReduceMotion ? 'div' : SectionReveal;
   const Stagger = shouldReduceMotion ? 'div' : StaggerContainer;
   const Item = shouldReduceMotion ? 'div' : StaggerItem;
 
   return (
     <>
       <Header />
-      <main className="pt-24 md:pt-28 pb-20 md:pb-32">
-        <article className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+      <main>
 
-          {/* Back Link */}
-          <Link href="/work" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors group mb-8">
-            <svg className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" /></svg>
-            Back to work
-          </Link>
-
-          {/* ━━━ HERO — The Hook ━━━ */}
-          {shouldReduceMotion ? (
-            <header className="mb-16 md:mb-20">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span>
-              <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
-                How I turned access control into an engagement funnel for 400+ vendor perks
-              </h1>
-              <p className="text-base md:text-lg text-[var(--color-text-secondary)] mb-2">Bridge Perks Portal — Product Designer &amp; Developer — 2025–2026</p>
-              <a href="https://perks.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors">
-                perks.brdg.app <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
-              </a>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10 pt-8 border-t border-[var(--color-border)]">
-                {[{ v: '400+', l: 'Perks Available' }, { v: '100+', l: 'Vendors Integrated' }, { v: '300+', l: 'Whitelisted VC Domains' }, { v: 'AA', l: 'WCAG Accessibility' }].map((s) => (
-                  <div key={s.l}><p className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">{s.v}</p><p className="text-xs text-[var(--color-text-tertiary)] mt-1">{s.l}</p></div>
-                ))}
-              </div>
-            </header>
-          ) : (
+        {/* ━━━ Hero ━━━ */}
+        <section className="bg-[var(--color-powder)] pt-28 md:pt-36 pb-16 md:pb-20">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
             <HeroReveal>
-              <header className="mb-16 md:mb-20">
-                <HeroItem><span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span></HeroItem>
-                <HeroItem>
-                  <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
-                    How I turned access control into an engagement funnel for 400+ vendor perks
-                  </h1>
-                </HeroItem>
-                <HeroItem>
-                  <p className="text-base md:text-lg text-[var(--color-text-secondary)] mb-2">Bridge Perks Portal — Product Designer &amp; Developer — 2025–2026</p>
-                  <a href="https://perks.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors">
-                    perks.brdg.app <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
+              <HeroItem>
+                <Link href="/work" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors group mb-10">
+                  <svg className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" /></svg>
+                  Back to work
+                </Link>
+              </HeroItem>
+              <HeroItem>
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-4">Bridge Perks Portal · Product designer and developer · 2025–2026</p>
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.03em] text-balance max-w-4xl">
+                  How I turned access control into an engagement funnel for 400+ vendor perks
+                </h1>
+              </HeroItem>
+              <HeroItem>
+                <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                  <a href="https://perks.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200">
+                    Visit perks.brdg.app
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
                   </a>
-                </HeroItem>
-                <HeroItem>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10 pt-8 border-t border-[var(--color-border)]">
-                    {[{ v: '400+', l: 'Perks Available' }, { v: '100+', l: 'Vendors Integrated' }, { v: '300+', l: 'Whitelisted VC Domains' }, { v: 'AA', l: 'WCAG Accessibility' }].map((s) => (
-                      <div key={s.l}><p className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">{s.v}</p><p className="text-xs text-[var(--color-text-tertiary)] mt-1">{s.l}</p></div>
-                    ))}
+                </div>
+              </HeroItem>
+              <HeroItem>
+                <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-8 border-t border-[var(--color-powder-strong)] pt-8">
+                  {[{ v: '400+', l: 'Perks Available' }, { v: '100+', l: 'Vendors Integrated' }, { v: '300+', l: 'Whitelisted VC Domains' }, { v: 'AA', l: 'WCAG Accessibility' }].map((n) => (
+                    <div key={n.l}>
+                      <dd className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight">{n.v}</dd>
+                      <dt className="mt-2 text-[var(--color-text-secondary)] leading-snug">{n.l}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </HeroItem>
+              <HeroItem className="mt-14">
+                <figure>
+                  <div className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
+                    <Image src="/case-studies/bridge-perks-portal/landing.jpg" alt="The Bridge Perks Portal landing page, with the headline Save thousands on the tools you already use" width={1440} height={900} sizes="(min-width: 1120px) 1056px, 92vw" className="w-full h-auto" priority />
                   </div>
-                </HeroItem>
-              </header>
+                  <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">The landing page at perks.brdg.app</figcaption>
+                </figure>
+              </HeroItem>
             </HeroReveal>
-          )}
+          </div>
+        </section>
 
           {/* ━━━ CONTEXT — Setting the Stage ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Context</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Setting the stage</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Bridge needed to turn a generic vendor portal into a product that reinforced VC exclusivity</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Context · Setting the stage</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Bridge needed to turn a generic vendor portal into a product that reinforced VC exclusivity</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-10">
                 <p>Bridge is a platform connecting VC firms with their portfolio companies. They had an existing perks marketplace powered by GetProven — a third-party vendor portal offering cloud credits, dev tools, marketing spend, and HR platforms to startup founders. But it was a generic iframe with no access control, no brand alignment, and no VC-specific flows.</p>
                 <p>I owned the entire product — from discovery and access control UX strategy through design system creation, visual design, and production development. I used Claude Code as my development partner, writing detailed design specs that the AI implemented while I reviewed every output against my design intent.</p>
               </div>
 
               {/* Visual: Ecosystem gap diagram */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Bridge perks ecosystem &mdash; the missing layer</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Bridge perks ecosystem &mdash; the missing layer</p>
                 </div>
                 <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   {[
@@ -180,7 +229,7 @@ export default function BridgePerksPortalCaseStudy() {
                         </div>
                         <div className="space-y-1.5">
                           {col.items.map((item) => (
-                            <p key={item} className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{item}</p>
+                            <p key={item} className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{item}</p>
                           ))}
                         </div>
                       </div>
@@ -196,30 +245,25 @@ export default function BridgePerksPortalCaseStudy() {
                   { label: 'AI partnership', value: 'Claude Code as Dev Partner', detail: 'Wrote detailed design specs; AI implemented while I reviewed every output against design intent' },
                   { label: 'Timeline', value: '~3 Months', detail: 'Dec 2025 – Feb 2026. Next.js 14, TypeScript, Tailwind CSS, Supabase' },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-2">{s.label}</p>
+                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-2">{s.label}</p>
                     <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">{s.value}</p>
-                    <p className="text-[11px] text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
+                    <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The constraint:</span> The perks portal had to feel like a Bridge product, not a white-labeled third-party tool. And access control — the thing that makes these perks exclusive — had to feel motivating, not frustrating. Every design decision flowed from this constraint.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The constraint:</span> The perks portal had to feel like a Bridge product, not a white-labeled third-party tool. And access control — the thing that makes these perks exclusive — had to feel motivating, not frustrating. Every design decision flowed from this constraint.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ THE PROBLEM — What Was Broken ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Problem</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">What was broken</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Without meaningful access control, a perks marketplace is just another coupon site</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Problem · What was broken</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Without meaningful access control, a perks marketplace is just another coupon site</h2>
 
               {/* Three perspectives as numbered cards */}
               <div className="grid md:grid-cols-3 gap-4 mb-10">
@@ -230,72 +274,67 @@ export default function BridgePerksPortalCaseStudy() {
                 ].map((p) => {
                   const Icon = p.icon;
                   return (
-                    <div key={p.num} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={p.num} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-3 mb-4">
                         <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: p.color, backgroundColor: p.color + '12' }}>{p.num}</span>
-                        <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">{p.lens}</p>
+                        <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">{p.lens}</p>
                       </div>
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: p.color + '10', color: p.color }}>
                         <Icon />
                       </div>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{p.text}</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{p.text}</p>
                     </div>
                   );
                 })}
               </div>
 
               {/* Before / After */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                 <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <div className="w-2 h-2 rounded-full bg-[#BA2020]" />
-                      <p className="text-[10px] font-medium text-[#BA2020] uppercase tracking-widest">Before &mdash; GetProven iframe</p>
+                      <p className="text-xs font-medium text-[#BA2020] uppercase tracking-widest">Before &mdash; GetProven iframe</p>
                     </div>
                     <div className="space-y-2">
                       {['No access control — anyone could browse and redeem', 'Generic third-party UI with no Bridge branding', 'Blank pages during API outages', 'No admin visibility into usage or vendor health', 'Denied users had no path to access'].map((item) => (
                         <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">Generic portal. No exclusivity. No brand. No resilience.</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">Generic portal. No exclusivity. No brand. No resilience.</p>
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <div className="w-2 h-2 rounded-full bg-[#0B6E3E]" />
-                      <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">After &mdash; Bridge Perks Portal</p>
+                      <p className="text-xs font-medium text-[#0B6E3E] uppercase tracking-widest">After &mdash; Bridge Perks Portal</p>
                     </div>
                     <div className="space-y-2">
                       {['Domain-gated access with 300+ whitelisted VCs', 'Full Bridge brand alignment across every screen', 'Tiered UX — granted, browse, and restricted states', 'Cached fallback with staleness indicators during outages', '7-section admin dashboard for full marketplace operations'].map((item) => (
                         <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">VC-gated exclusivity. Bridge brand. Resilient architecture.</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">VC-gated exclusivity. Bridge brand. Resilient architecture.</p>
                   </div>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DISCOVERY — How I Understood the Problem ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Discovery</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Research &amp; synthesis</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">I started with the access control problem because it was the one nobody had solved well</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Discovery · Research &amp; synthesis</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">I started with the access control problem because it was the one nobody had solved well</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-10">
                 <p>Before designing any screens, I needed to answer four questions that would determine the shape of the entire product. Each one looked like a technical problem on the surface, but was actually a UX design challenge.</p>
                 <p>The core insight came early: access to perks IS the product. Without meaningful access control, the portal is just another vendor directory. The design challenge was making exclusivity feel motivating for both approved and denied users.</p>
               </div>
 
               {/* Research process flow */}
-              <div className="rounded-xl border border-[var(--color-border)] p-5 mb-10">
-                <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">Research &rarr; synthesis process</p>
-                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <div className="rounded-xl border border-[var(--color-border)] p-5 mb-10 bg-[var(--color-bg-elevated)]">
+                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">Research &rarr; synthesis process</p>
+                <div className="flex flex-wrap items-center gap-2 text-sm">
                   {[
                     'Access control UX audit',
                     'User role mapping (3 types)',
@@ -325,7 +364,7 @@ export default function BridgePerksPortalCaseStudy() {
                   const Icon = p.icon;
                   return (
                     <Item key={p.role}>
-                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
+                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full bg-[var(--color-bg-elevated)]">
                         <div className="p-5">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: p.color + '10', color: p.color }}>
@@ -333,15 +372,15 @@ export default function BridgePerksPortalCaseStudy() {
                             </div>
                             <div>
                               <p className="text-sm font-semibold text-[var(--color-text-primary)]">{p.role}</p>
-                              <p className="text-[10px] text-[var(--color-text-tertiary)]">{p.ctx}</p>
+                              <p className="text-xs text-[var(--color-text-tertiary)]">{p.ctx}</p>
                             </div>
                           </div>
-                          <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-4">{p.goal}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">{p.goal}</p>
                           <div className="space-y-2 pt-3 border-t border-[var(--color-border)]">
                             {p.needs.map((n) => (
                               <div key={n} className="flex items-start gap-2">
                                 <span style={{ color: p.color }}><IconCheck className="shrink-0 mt-0.5" /></span>
-                                <p className="text-[11px] text-[var(--color-text-tertiary)]">{n}</p>
+                                <p className="text-sm text-[var(--color-text-tertiary)]">{n}</p>
                               </div>
                             ))}
                           </div>
@@ -366,56 +405,48 @@ export default function BridgePerksPortalCaseStudy() {
                 ].map((p) => {
                   const Icon = p.icon;
                   return (
-                    <div key={p.t} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={p.t} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-8 h-8 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center">
                           <Icon className="text-[var(--color-text-primary)]" />
                         </div>
                         <p className="text-sm font-semibold text-[var(--color-text-primary)]">{p.t}</p>
                       </div>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{p.d}</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{p.d}</p>
                     </div>
                   );
                 })}
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DESIGN PROCESS — Core Decisions ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Process</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Architecture decisions</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Four design decisions that shaped the product</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Process · Architecture decisions</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Four design decisions that shaped the product</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-14">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-14">
                 <p>Access control is typically treated as a binary gate — you&apos;re in or you&apos;re out. I designed a tiered system with distinct UX for each state, turning the restriction itself into an engagement mechanism. Each decision below required choosing the harder path because the obvious solution undermined the product&apos;s core value.</p>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
           {/* ── Decision 1: The 8-Second Access Gate ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">01</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Trust through delay</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The 8-second access gate — a scanning metaphor that builds trust</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 1 · Trust through delay</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">The 8-second access gate — a scanning metaphor that builds trust</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The obvious approach: check the user&apos;s email domain against the whitelist and show an instant result. But instant &quot;approved&quot; feels cheap for a gated product. I designed an 8-second scanning metaphor that communicates &quot;we&apos;re checking something real.&quot;</p>
                   <p>VC logos cycle through a conveyor belt while the user&apos;s email domain is verified against 300+ whitelisted domains. Pulsating rings, a progress bar, and sequential status messages create a sense of intentional verification. The technical check is instant, but the animation communicates rigor and reinforces exclusivity.</p>
                 </div>
 
                 {/* Visual: The three result states */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Access gate &mdash; three result states</p>
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Access gate &mdash; three result states</p>
                   </div>
                   <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                     {[
@@ -428,11 +459,15 @@ export default function BridgePerksPortalCaseStudy() {
                           <s.icon className="shrink-0" />
                           <p className="text-xs font-semibold text-[var(--color-text-primary)]">{s.state}</p>
                         </div>
-                        <p className="text-[10px] text-[var(--color-text-tertiary)] mb-2">{s.visual} &middot; {s.trigger}</p>
-                        <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{s.desc}</p>
+                        <p className="text-xs text-[var(--color-text-tertiary)] mb-2">{s.visual} &middot; {s.trigger}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{s.desc}</p>
                       </div>
                     ))}
                   </div>
+                </div>
+
+                <div className="mb-8">
+                  <GateLoop still={!!shouldReduceMotion} />
                 </div>
 
                 {/* Animation components */}
@@ -443,42 +478,46 @@ export default function BridgePerksPortalCaseStudy() {
                 </div>
 
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Aesthetic-Usability Effect</span> — users perceive a more carefully designed experience as more trustworthy. The 8-second delay is &quot;security theater&quot; in the best sense: it makes the real verification (which is instant) feel rigorous. It respects <code className="text-[10px] font-mono bg-[var(--color-bg-elevated)] px-1 rounded">prefers-reduced-motion</code> and skips entirely on return visits, applying <span className="text-[var(--color-text-secondary)] font-medium">Jakob&apos;s Law</span> — repeat users get the fast path they expect.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Aesthetic-Usability Effect</span> — users perceive a more carefully designed experience as more trustworthy. The 8-second delay is &quot;security theater&quot; in the best sense: it makes the real verification (which is instant) feel rigorous. It respects <code className="text-xs font-mono bg-[var(--color-bg-elevated)] px-1 rounded">prefers-reduced-motion</code> and skips entirely on return visits, applying <span className="text-[var(--color-text-secondary)] font-medium">Jakob&apos;s Law</span> — repeat users get the fast path they expect.</p>
                 </div>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
           {/* ── Decision 2: Browse Mode for Denied Users ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">02</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Engagement architecture</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Browse mode for denied users — show the catalog, block at redemption</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 2 · Engagement architecture</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Browse mode for denied users — show the catalog, block at redemption</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The standard approach: denied users see a locked door. &quot;You don&apos;t have access. Request it.&quot; This kills engagement instantly because users can&apos;t evaluate whether access is worth requesting.</p>
                   <p>I made the deliberate choice to let denied users browse ALL perk cards freely — but block at redemption. Detail pages show blurred content with a modal overlay explaining how to request access. This was counterintuitive to stakeholders, but the logic is clear: you can&apos;t want what you can&apos;t see. Showing the catalog builds desire; hiding it kills both desire and trust.</p>
                 </div>
 
+                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-10 mb-10 max-w-5xl">
+                  <Shot w={800} h={812} file="no-access-work.jpg" alt="Unlock Perks screen for a work email that matched no approved VC, listing the domains checked, with Connect Another Account and Refresh Access Check buttons" caption="No match: it shows which domains were checked and two ways forward." />
+                  <Shot w={800} h={812} file="no-access-personal.jpg" alt="Unlock Perks screen for someone signed in with a personal email, asking them to connect a work email, above a grid of approved VC firms" caption="Personal email: a different message, asking for a work email instead." />
+                  <Shot w={800} h={812} file="no-access-pending.jpg" alt="A Pending Verification card showing the company and investor submitted, above a searchable list of approved VC firms" caption="Request sent: the status stays visible so people aren’t left guessing." />
+                  <Shot w={800} h={812} file="no-access-rejected.jpg" alt="A red notice saying the previous request was not approved, above the request access form ready to be filled in again" caption="Request declined: it says so plainly and lets them try again." />
+                </div>
+
                 {/* Visual: Browse vs Restricted comparison */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                     <div className="p-5">
-                      <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest mb-3">What denied users CAN do</p>
+                      <p className="text-xs font-medium text-[#0B6E3E] uppercase tracking-widest mb-3">What denied users CAN do</p>
                       <div className="space-y-2">
                         {['Browse all 400+ perk cards freely', 'Use filters and search', 'Switch between Grid and By Vendor views', 'See perk titles, vendors, and categories', 'Discover the full breadth of the marketplace'].map((item) => (
-                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
+                          <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
                         ))}
                       </div>
                     </div>
                     <div className="p-5">
-                      <p className="text-[10px] font-medium text-[#BA2020] uppercase tracking-widest mb-3">What denied users CANNOT do</p>
+                      <p className="text-xs font-medium text-[#BA2020] uppercase tracking-widest mb-3">What denied users CANNOT do</p>
                       <div className="space-y-2">
                         {['See perk detail content (blurred)', 'Access redemption links', 'View deal values and discount specifics', 'Redeem any offer'].map((item) => (
-                          <div key={item} className="flex items-start gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
+                          <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
                         ))}
                       </div>
                     </div>
@@ -487,8 +526,8 @@ export default function BridgePerksPortalCaseStudy() {
 
                 {/* The restricted modal spec */}
                 <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                  <div className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">Restricted modal — design system component</p>
+                  <div className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">Restricted modal — design system component</p>
                     <div className="space-y-2">
                       {[
                         { what: 'Mobile', how: 'Full-screen bottom sheet' },
@@ -499,15 +538,15 @@ export default function BridgePerksPortalCaseStudy() {
                         <div key={c.what} className="flex items-start gap-2">
                           <IconCog className="text-[var(--color-text-tertiary)] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-[11px] font-medium text-[var(--color-text-primary)]">{c.what}</p>
-                            <p className="text-[10px] text-[var(--color-text-tertiary)]">{c.how}</p>
+                            <p className="text-sm font-medium text-[var(--color-text-primary)]">{c.what}</p>
+                            <p className="text-xs text-[var(--color-text-tertiary)]">{c.how}</p>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">The engagement funnel</p>
+                  <div className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">The engagement funnel</p>
                     <div className="space-y-2">
                       {[
                         'User browses perk cards freely',
@@ -516,7 +555,7 @@ export default function BridgePerksPortalCaseStudy() {
                         'Modal explains: "Request access from your VC"',
                         'One tap to start access request flow',
                       ].map((step, i) => (
-                        <div key={step} className="flex gap-2 text-[11px]">
+                        <div key={step} className="flex gap-2 text-sm">
                           <span className="w-5 h-5 rounded-full bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center text-[9px] font-medium text-[var(--color-text-tertiary)] shrink-0">{i + 1}</span>
                           <span className="text-[var(--color-text-secondary)] leading-relaxed">{step}</span>
                         </div>
@@ -526,30 +565,27 @@ export default function BridgePerksPortalCaseStudy() {
                 </div>
 
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Peak-End Rule</span> — by letting users explore freely before hitting the restriction, the &quot;peak&quot; of their experience is discovering valuable perks, not being told &quot;no.&quot; The restriction at redemption (not at browse) creates <span className="text-[var(--color-text-secondary)] font-medium">the IKEA Effect</span> in reverse — users who invested time browsing are more motivated to request access than users who were blocked at the door.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Peak-End Rule</span> — by letting users explore freely before hitting the restriction, the &quot;peak&quot; of their experience is discovering valuable perks, not being told &quot;no.&quot; The restriction at redemption (not at browse) creates <span className="text-[var(--color-text-secondary)] font-medium">the IKEA Effect</span> in reverse — users who invested time browsing are more motivated to request access than users who were blocked at the door.</p>
                 </div>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
           {/* ── Decision 3: Interactive VC Directory ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">03</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Friction reduction</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Interactive VC directory — replacing text input with single-tap selection</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 3 · Friction reduction</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Interactive VC directory — replacing text input with single-tap selection</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The biggest friction point in access request flows is the open-ended &quot;who&apos;s your VC?&quot; text input. Users misspell fund names, use abbreviations, or don&apos;t know which entity to list. Every failed submission is a user lost.</p>
                   <p>I replaced the text input with an interactive directory — a searchable grid of 300+ approved VCs with logos. Clicking a VC pre-fills the request form, reducing the entire question to a single tap. Discovered investors are shown as green chips, auto-detected from Bridge&apos;s API.</p>
                 </div>
 
                 {/* Visual: Access request flow */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Access request flow &mdash; 7 steps</p>
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Access request flow &mdash; 7 steps</p>
                   </div>
                   <div className="p-5">
                     <ol className="space-y-2.5">
@@ -572,22 +608,19 @@ export default function BridgePerksPortalCaseStudy() {
                 </div>
 
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">Hick&apos;s Law</span> — by presenting a visual directory instead of an open text field, I transformed an unbounded decision (type any name) into a bounded selection (pick from a grid). The auto-detected green chips apply <span className="text-[var(--color-text-secondary)] font-medium">Recognition over Recall</span> — users don&apos;t have to remember their VC; the system surfaces it. This also follows <span className="text-[var(--color-text-secondary)] font-medium">Fitts&apos;s Law</span> — a large, clickable VC card is faster to hit than typing a name in a small input field.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">Hick&apos;s Law</span> — by presenting a visual directory instead of an open text field, I transformed an unbounded decision (type any name) into a bounded selection (pick from a grid). The auto-detected green chips apply <span className="text-[var(--color-text-secondary)] font-medium">Recognition over Recall</span> — users don&apos;t have to remember their VC; the system surfaces it. This also follows <span className="text-[var(--color-text-secondary)] font-medium">Fitts&apos;s Law</span> — a large, clickable VC card is faster to hit than typing a name in a small input field.</p>
                 </div>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
           {/* ── Decision 4: Designing for API Failure ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-12">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">04</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Resilience architecture</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Designing for API failure — cached fallback with staleness indicators</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 4 · Resilience architecture</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Designing for API failure — cached fallback with staleness indicators</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The upstream GetProven API had reliability issues — and previously, outages meant founders saw blank pages. The naive solution: show an error message. The better solution: design a fallback experience that prioritizes user continuity over data freshness.</p>
                   <p>I designed a cached data layer using Supabase tracker tables that stores the last known good state. When the API is down, users see slightly stale perks with clear visual indicators — never a blank page. The design challenge wasn&apos;t technical caching; it was communicating staleness honestly without undermining trust.</p>
                 </div>
@@ -599,22 +632,22 @@ export default function BridgePerksPortalCaseStudy() {
                     { label: 'Cached', time: 'API down, data < 24h', color: '#735A00', desc: 'Amber "Showing cached data" banner. Users can browse and plan. Data is slightly stale but functional.' },
                     { label: 'Stale', time: 'API down, data > 24h', color: '#D93025', desc: 'Enhanced warning with timestamp. Users know the data may be outdated. Admin gets sync failure alerts.' },
                   ].map((s) => (
-                    <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-2 mb-4">
                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }} />
-                        <p className="text-[10px] font-medium uppercase tracking-widest" style={{ color: s.color }}>{s.label}</p>
+                        <p className="text-xs font-medium uppercase tracking-widest" style={{ color: s.color }}>{s.label}</p>
                       </div>
                       <p className="text-lg font-bold mb-1" style={{ color: s.color }}>{s.time}</p>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3">Status</p>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{s.desc}</p>
+                      <p className="text-xs text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3">Status</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{s.desc}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* The full resilience chain */}
-                <div className="rounded-xl border border-[var(--color-border)] p-5 mb-6">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">The resilience chain</p>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                <div className="rounded-xl border border-[var(--color-border)] p-5 mb-6 bg-[var(--color-bg-elevated)]">
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">The resilience chain</p>
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
                     {[
                       'GetProven API syncs to Supabase',
                       'Tracker tables store last good state',
@@ -631,28 +664,25 @@ export default function BridgePerksPortalCaseStudy() {
                 </div>
 
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Visibility of System Status</span> (Nielsen&apos;s #1 heuristic) — but elevated from error messages to honest communication. The amber/red color system follows <span className="text-[var(--color-text-secondary)] font-medium">Pre-attentive Processing</span> — users process color faster than reading text, so staleness registers visually before the banner is even read. Slightly stale perks are infinitely better than a blank page, applying <span className="text-[var(--color-text-secondary)] font-medium">Postel&apos;s Law</span> to UX — be liberal in what you accept (stale data), conservative in what you show (clear indicators).</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Visibility of System Status</span> (Nielsen&apos;s #1 heuristic) — but elevated from error messages to honest communication. The amber/red color system follows <span className="text-[var(--color-text-secondary)] font-medium">Pre-attentive Processing</span> — users process color faster than reading text, so staleness registers visually before the banner is even read. Slightly stale perks are infinitely better than a blank page, applying <span className="text-[var(--color-text-secondary)] font-medium">Postel&apos;s Law</span> to UX — be liberal in what you accept (stale data), conservative in what you show (clear indicators).</p>
                 </div>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
           {/* Design System */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">System</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Design foundation</p>
-              </div>
-              <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The design system I built for brand alignment</h3>
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+        <SectionReveal className="bg-[var(--color-bg)] pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">System · Design foundation</p>
+              <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">The design system I built for brand alignment</h3>
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                 <p>I created a complete design token system used across 60+ files — ensuring every screen felt unmistakably like a Bridge product. Tokens were codified as direct hex values, not abstraction layers that could drift.</p>
               </div>
 
               {/* Color palette */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-4">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-4 bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Color palette &mdash; 20+ named tokens</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Color palette &mdash; 20+ named tokens</p>
                 </div>
                 <div className="p-5">
                   <div className="grid grid-cols-4 sm:grid-cols-7 gap-3">
@@ -662,7 +692,7 @@ export default function BridgePerksPortalCaseStudy() {
                     ].map((c) => (
                       <div key={c.n} className="text-center">
                         <div className="w-full aspect-square rounded-lg border border-[var(--color-border)] mb-2" style={{ backgroundColor: c.h }} />
-                        <p className="text-[10px] font-medium text-[var(--color-text-primary)]">{c.n}</p>
+                        <p className="text-xs font-medium text-[var(--color-text-primary)]">{c.n}</p>
                         <p className="text-[9px] text-[var(--color-text-tertiary)] font-mono">{c.h}</p>
                       </div>
                     ))}
@@ -678,33 +708,35 @@ export default function BridgePerksPortalCaseStudy() {
                   { label: 'Animation', value: '6 Tokens', detail: 'fade-in, fade-in-up, scale-in, scale-out, fade-out, shimmer' },
                   { label: 'Radii', value: 'Contextual', detail: 'xl for cards, full for buttons/search, 4px for badges' },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-4">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-1">{s.label}</p>
+                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-4 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-1">{s.label}</p>
                     <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">{s.value}</p>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
+                    <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters for AI development:</span> The design system wasn&apos;t just documentation — it was the <em>instruction set</em> for Claude Code. Every CSS custom property, animation token, and component spec became a constraint that kept AI-generated code on-brand. Without this system, the output would have drifted into visual inconsistency.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters for AI development:</span> The design system wasn&apos;t just documentation — it was the <em>instruction set</em> for Claude Code. Every CSS custom property, animation token, and component spec became a constraint that kept AI-generated code on-brand. Without this system, the output would have drifted into visual inconsistency.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ WHAT I SHIPPED ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Shipped</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Production features</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Every page designed with intent — from landing to admin dashboard</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Shipped · Production features</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Every page designed with intent — from landing to admin dashboard</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-10">
                 <p>Everything below is live at perks.brdg.app and actively used by Bridge&apos;s VC network. I owned the design end-to-end and partnered with Claude Code for implementation, writing detailed specs and reviewing every output against my design intent.</p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-x-6 gap-y-10 mb-14">
+                <Shot file="grid.jpg" alt="The perks listing in Grid view, with deal cards showing discount and value" caption="The perks listing in Grid view, for browsing by deal." />
+                <Shot file="list.jpg" alt="The perks listing in By vendor view, one row per vendor with its deal value" caption="The same listing By vendor, for people who know the tool they want." />
+                <Shot file="detail.jpg" alt="A perk detail page for Cloudflare credits, with the offer on the left and a Redeem Offer panel on the right" caption="A perk detail page: the offer on the left, redemption on the right." />
+                <Shot file="admin.jpg" alt="The admin Offers table listing vendors, offers, discount, value and redemptions, with a Sync to DB button" caption="The admin dashboard’s Offers table, one of its seven sections." />
               </div>
 
               <Stagger className="grid md:grid-cols-2 gap-4 mb-12">
@@ -715,15 +747,15 @@ export default function BridgePerksPortalCaseStudy() {
                   { t: 'Admin Dashboard — 7 Sections', desc: 'Analytics with redemption metrics. Offer and vendor tracking tables with search, filters, sync-to-DB. CSV bulk upload with drag-drop, validation, preview, confirmation. Access request review with colleague lookup. Vendor group management. Provider config and audit log.', why: 'Designed for operators. Every table has search and filters because data sets are large. CSV upload has validation AND preview because bad imports break the marketplace. Access review surfaces colleague info for faster decisions.', color: '#0B6E3E' },
                 ].map((f, i) => (
                   <Item key={f.t}>
-                    <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
+                    <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full bg-[var(--color-bg-elevated)]">
                       <div className="p-6">
                         <div className="flex items-center gap-3 mb-3">
                           <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: f.color, backgroundColor: f.color + '12' }}>0{i + 1}</span>
                           <p className="text-sm font-semibold text-[var(--color-text-primary)]">{f.t}</p>
                         </div>
-                        <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
                         <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-3 py-2">
-                          <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
                         </div>
                       </div>
                     </div>
@@ -736,18 +768,18 @@ export default function BridgePerksPortalCaseStudy() {
                 <div className="rounded-xl border border-[#0B6E3E]/20 p-5 bg-[#0B6E3E]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
                     <IconShield className="text-[#0B6E3E]" />
-                    <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">Accessibility (WCAG 2.2 AA)</p>
+                    <p className="text-xs font-medium text-[#0B6E3E] uppercase tracking-widest">Accessibility (WCAG 2.2 AA)</p>
                   </div>
                   <div className="space-y-2">
                     {['Focus traps in all modals (restricted modal, CSV upload, confirmation dialogs)', 'aria-live regions for access gate status updates', 'Full keyboard navigation — every element reachable via Tab', 'All animations respect prefers-reduced-motion', 'Page-specific document titles and aria-current on navigation', 'Minimum 48px touch targets, focus-visible rings on all controls'].map((a) => (
-                      <div key={a} className="flex gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{a}</div>
+                      <div key={a} className="flex gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{a}</div>
                     ))}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[var(--color-accent)]/20 p-5 bg-[var(--color-accent)]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
                     <IconSparkle className="text-[var(--color-accent)]" />
-                    <p className="text-[10px] font-medium text-[var(--color-accent)] uppercase tracking-widest">Micro-interactions I specified</p>
+                    <p className="text-xs font-medium text-[var(--color-accent)] uppercase tracking-widest">Micro-interactions I specified</p>
                   </div>
                   <div className="space-y-2">
                     {[
@@ -758,28 +790,23 @@ export default function BridgePerksPortalCaseStudy() {
                     ].map((a) => (
                       <div key={a.label} className="flex items-start gap-2">
                         <IconBolt className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                        <p className="text-[11px] text-[var(--color-text-secondary)]"><span className="font-medium text-[var(--color-text-primary)]">{a.label}:</span> {a.value}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)]"><span className="font-medium text-[var(--color-text-primary)]">{a.label}:</span> {a.value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ OUTCOME & IMPACT ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Impact</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Outcome &amp; results</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Shipped to production, serving Bridge&apos;s entire VC network</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Impact · Outcome &amp; results</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Shipped to production, serving Bridge&apos;s entire VC network</h2>
 
               {/* Stats row */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10 bg-[var(--color-bg-elevated)]">
                 <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   {[
                     { v: '400+', l: 'Perks Available', sub: 'From 100+ vendors', color: '#0B6E3E' },
@@ -790,7 +817,7 @@ export default function BridgePerksPortalCaseStudy() {
                     <div key={s.l} className="p-5 text-center">
                       <p className="text-3xl font-bold tracking-tight mb-1" style={{ color: s.color }}>{s.v}</p>
                       <p className="text-xs font-semibold text-[var(--color-text-primary)]">{s.l}</p>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">{s.sub}</p>
+                      <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">{s.sub}</p>
                     </div>
                   ))}
                 </div>
@@ -807,7 +834,7 @@ export default function BridgePerksPortalCaseStudy() {
                   const Icon = item.icon;
                   return (
                     <Item key={item.t}>
-                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
+                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full bg-[var(--color-bg-elevated)]">
                         <div className="p-6">
                           <div className="flex items-center gap-3 mb-3">
                             <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: item.color, backgroundColor: item.color + '12' }}>0{i + 1}</span>
@@ -816,7 +843,7 @@ export default function BridgePerksPortalCaseStudy() {
                             </div>
                           </div>
                           <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{item.t}</p>
-                          <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{item.d}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{item.d}</p>
                         </div>
                       </div>
                     </Item>
@@ -825,9 +852,9 @@ export default function BridgePerksPortalCaseStudy() {
               </Stagger>
 
               {/* What I owned vs what AI handled */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Division of labor &mdash; designer + agentic AI</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Division of labor &mdash; designer + agentic AI</p>
                 </div>
                 <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   <div className="p-5">
@@ -839,7 +866,7 @@ export default function BridgePerksPortalCaseStudy() {
                       {['Product strategy & scope definition', 'Access control UX architecture', 'Design system tokens & specifications', 'UX flows & interaction patterns', 'Visual hierarchy & layout decisions', 'API resilience design strategy'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
                           <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                          <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
                     </div>
@@ -853,26 +880,21 @@ export default function BridgePerksPortalCaseStudy() {
                       {['TypeScript implementation', 'Supabase database & queries', 'GetProven API integration', 'Next.js routing & server components', 'Caching layer & sync engine', 'Admin dashboard tables & forms'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
                           <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                          <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ REFLECTION ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Reflection</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Lessons learned</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug">What I&apos;d do differently next time</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Reflection · Lessons learned</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">What I&apos;d do differently next time</h2>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 {[
@@ -881,7 +903,7 @@ export default function BridgePerksPortalCaseStudy() {
                 ].map((r) => {
                   const Icon = r.icon;
                   return (
-                    <div key={r.num} className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+                    <div key={r.num} className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                       <div className="p-5">
                         <div className="flex items-center gap-3 mb-3">
                           <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: r.color, backgroundColor: r.color + '12' }}>{r.num}</span>
@@ -890,7 +912,7 @@ export default function BridgePerksPortalCaseStudy() {
                           </div>
                         </div>
                         <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{r.title}</p>
-                        <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{r.desc}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{r.desc}</p>
                       </div>
                     </div>
                   );
@@ -898,27 +920,27 @@ export default function BridgePerksPortalCaseStudy() {
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The bigger takeaway:</span> Access control is fundamentally a UX problem. The technical implementation of domain gating is straightforward — the hard part is designing an experience where being restricted doesn&apos;t feel punishing. The tiered browse mode was the most debated design decision, and it turned out to be the most important one.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The bigger takeaway:</span> Access control is fundamentally a UX problem. The technical implementation of domain gating is straightforward — the hard part is designing an experience where being restricted doesn&apos;t feel punishing. The tiered browse mode was the most debated design decision, and it turned out to be the most important one.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ CTA ━━━ */}
-          <Reveal>
-            <section className="text-center">
-              <p className="text-lg md:text-xl text-[var(--color-text-secondary)] mb-6">Want to see Bridge Perks Portal live?</p>
+        <SectionReveal className="bg-[var(--color-powder)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 text-center">
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight text-balance mb-8">Want to see Bridge Perks Portal live?</h2>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="https://perks.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200">
                   Visit perks.brdg.app <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
                 </a>
                 <Link href="/work" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200">Back to all work</Link>
               </div>
-            </section>
-          </Reveal>
-
-        </article>
+              <p className="mt-6 text-[var(--color-text-secondary)]">
+                Want something like this for your team?{' '}
+                <Link href="/#contact" className="font-medium text-[var(--color-text-primary)] underline decoration-2 decoration-[var(--color-mustard)] underline-offset-4 hover:decoration-[var(--color-accent)] transition-colors">Get in touch</Link>
+              </p>
+            </div>
+        </SectionReveal>
       </main>
       <Footer />
     </>

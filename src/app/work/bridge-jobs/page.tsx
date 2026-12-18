@@ -77,20 +77,13 @@ function IconChevronDown({ className = '' }: { className?: string }) {
 
 /* ─── Utility Components ─── */
 
-function Divider() {
-  return <hr className="border-[var(--color-border)] my-16 md:my-20" />;
-}
-
-function IconBox({ children }: { children: React.ReactNode }) {
-  return <div className="w-9 h-9 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center shrink-0">{children}</div>;
-}
 
 /* ─── Screenshot Component ─── */
 
 function Screenshot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   return (
-    <figure className="my-8">
-      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
+    <figure>
+      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)] bg-[var(--color-bg-elevated)]">
         <Image
           src={src}
           alt={alt}
@@ -101,7 +94,7 @@ function Screenshot({ src, alt, caption }: { src: string; alt: string; caption?:
         />
       </div>
       {caption && (
-        <figcaption className="mt-3 text-center text-[11px] text-[var(--color-text-tertiary)]">
+        <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">
           {caption}
         </figcaption>
       )}
@@ -149,9 +142,9 @@ function ExpandableFeatureCards() {
                 <div key={i} className="p-3 rounded border border-[var(--color-border)] bg-white">
                   <div className="flex items-start justify-between mb-2">
                     <div className="text-xs font-semibold">Senior Product Designer</div>
-                    <span className="text-[10px] text-[var(--color-text-tertiary)]">2 days ago</span>
+                    <span className="text-xs text-[var(--color-text-tertiary)]">2 days ago</span>
                   </div>
-                  <div className="text-[10px] text-[var(--color-text-secondary)] line-clamp-1">Remote • Series A</div>
+                  <div className="text-xs text-[var(--color-text-secondary)] line-clamp-1">Remote • Series A</div>
                 </div>
               ))}
             </div>
@@ -174,13 +167,13 @@ function ExpandableFeatureCards() {
             <span className="w-2 h-2 rounded-full bg-green-400" />
           </div>
           <div className="grid grid-cols-3 gap-4 p-4">
-            <div className="col-span-2 space-y-3 text-[10px]">
+            <div className="col-span-2 space-y-3 text-xs">
               <div className="h-2 bg-[var(--color-bg)] rounded w-24" />
               <div className="h-4 bg-[var(--color-bg)] rounded" />
               <div className="h-4 bg-[var(--color-bg)] rounded" />
               <div className="h-4 bg-[var(--color-bg)] rounded w-3/4" />
             </div>
-            <div className="space-y-3 text-[10px]">
+            <div className="space-y-3 text-xs">
               <div className="p-3 rounded border border-[var(--color-border)] space-y-1">
                 <div className="h-2 bg-[var(--color-bg)] rounded w-full" />
                 <div className="h-2 bg-[var(--color-bg)] rounded w-3/4" />
@@ -309,7 +302,7 @@ function ExpandableFeatureCards() {
   return (
     <div className="grid md:grid-cols-2 gap-4 mb-12">
       {features.map((f, i) => (
-        <div key={f.t} className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+        <div key={f.t} className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
           {f.img && (
             <Image src={f.img} alt={`${f.t} screenshot`} width={720} height={450} className="w-full h-auto border-b border-[var(--color-border)]" quality={85} />
           )}
@@ -317,11 +310,11 @@ function ExpandableFeatureCards() {
             <div className="flex items-center gap-3 mb-3">
               <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: f.color, backgroundColor: f.color + '12' }}>0{i + 1}</span>
               <p className="text-sm font-semibold text-[var(--color-text-primary)]">{f.t}</p>
-              <code className="text-[10px] text-[var(--color-text-tertiary)] bg-[var(--color-bg)] border border-[var(--color-border)] px-1.5 py-0.5 rounded shrink-0 ml-auto">{f.r}</code>
+              <code className="text-xs text-[var(--color-text-tertiary)] bg-[var(--color-bg)] border border-[var(--color-border)] px-1.5 py-0.5 rounded shrink-0 ml-auto">{f.r}</code>
             </div>
-            <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
+            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-3">{f.desc}</p>
             <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-3 py-2 mb-4">
-              <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
+              <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Design rationale:</span> {f.why}</p>
             </div>
 
             <button
@@ -361,93 +354,72 @@ function ExpandableFeatureCards() {
 export default function BridgeJobsCaseStudy() {
   const shouldReduceMotion = useReducedMotion();
 
-  const Reveal = shouldReduceMotion ? 'div' : SectionReveal;
   const Stagger = shouldReduceMotion ? 'div' : StaggerContainer;
   const Item = shouldReduceMotion ? 'div' : StaggerItem;
 
   return (
     <>
       <Header />
-      <main className="pt-24 md:pt-28 pb-20 md:pb-32">
-        <article className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+      <main>
 
-          {/* Back Link */}
-          <Link href="/work" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors group mb-8">
-            <svg className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" /></svg>
-            Back to work
-          </Link>
-
-          {/* ━━━ HERO — The Hook ━━━ */}
-          {shouldReduceMotion ? (
-            <header className="mb-16 md:mb-20">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span>
-              </div>
-              <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
-                How I unified 13 ATS providers into one trusted talent board for VC networks
-              </h1>
-              <p className="text-base md:text-lg text-[var(--color-text-secondary)] mb-2">
-                Bridge Jobs — Product Designer &amp; Developer — 2026
-              </p>
-              <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors">
-                jobs.brdg.app <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
-              </a>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 mt-10 pt-8 border-t border-[var(--color-border)]">
-                {[{ v: '13', l: 'ATS Integrations' }, { v: '120+', l: 'Portfolio Companies Synced' }, { v: '15+', l: 'Pages Across 4 Roles' }, { v: '57', l: 'UI Components Shipped' }].map((s) => (
-                  <div key={s.l}><p className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">{s.v}</p><p className="text-xs text-[var(--color-text-tertiary)] mt-1">{s.l}</p></div>
-                ))}
-              </div>
-              <Screenshot src="/case-studies/bridge-jobs/hero-job-board.jpg" alt="Bridge Jobs public job board showing 6,601 open positions across 334 companies and 7 VC networks" caption="The public job board — aggregating 6,601 jobs across 7 VC networks into one trusted surface" />
-            </header>
-          ) : (
+        {/* ━━━ Hero ━━━ */}
+        <section className="bg-[var(--color-powder)] pt-28 md:pt-36 pb-16 md:pb-20">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
             <HeroReveal>
-              <header className="mb-16 md:mb-20">
-                <HeroItem>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 mb-4"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Live in Production</span>
-                </HeroItem>
-                <HeroItem>
-                  <h1 className="text-3xl md:text-5xl font-semibold text-[var(--color-text-primary)] tracking-tight leading-tight mb-4">
-                    How I unified 13 ATS providers into one trusted talent board for VC networks
-                  </h1>
-                </HeroItem>
-                <HeroItem>
-                  <p className="text-base md:text-lg text-[var(--color-text-secondary)] mb-2">Bridge Jobs — Product Designer &amp; Developer — 2026</p>
-                  <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors">
-                    jobs.brdg.app <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
+              <HeroItem>
+                <Link href="/work" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors group mb-10">
+                  <svg className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" /></svg>
+                  Back to work
+                </Link>
+              </HeroItem>
+              <HeroItem>
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-4">
+                Bridge Jobs · Product designer and developer · 2026
+              </p>
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.03em] text-balance max-w-4xl">
+                  How I unified 13 ATS providers into one trusted talent board for VC networks
+                </h1>
+              </HeroItem>
+              <HeroItem>
+                <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                  <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200">
+                    Visit jobs.brdg.app
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
                   </a>
-                </HeroItem>
-                <HeroItem>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 mt-10 pt-8 border-t border-[var(--color-border)]">
-                    {[{ v: '13', l: 'ATS Integrations' }, { v: '120+', l: 'Portfolio Companies Synced' }, { v: '15+', l: 'Pages Across 4 Roles' }, { v: '57', l: 'UI Components Shipped' }].map((s) => (
-                      <div key={s.l}><p className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">{s.v}</p><p className="text-xs text-[var(--color-text-tertiary)] mt-1">{s.l}</p></div>
-                    ))}
-                  </div>
-                </HeroItem>
-                <HeroItem>
-                  <Screenshot src="/case-studies/bridge-jobs/hero-job-board.jpg" alt="Bridge Jobs public job board showing 6,601 open positions across 334 companies and 7 VC networks" caption="The public job board — aggregating 6,601 jobs across 7 VC networks into one trusted surface" />
-                </HeroItem>
-              </header>
+                </div>
+              </HeroItem>
+              <HeroItem>
+                <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-8 border-t border-[var(--color-powder-strong)] pt-8">
+                  {[{ v: '13', l: 'ATS Integrations' }, { v: '120+', l: 'Portfolio Companies Synced' }, { v: '15+', l: 'Pages Across 4 Roles' }, { v: '57', l: 'UI Components Shipped' }].map((n) => (
+                    <div key={n.l}>
+                      <dd className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight">{n.v}</dd>
+                      <dt className="mt-2 text-[var(--color-text-secondary)] leading-snug">{n.l}</dt>
+                    </div>
+                  ))}
+                </dl>
+              </HeroItem>
+              <HeroItem className="mt-14">
+                <Screenshot src="/case-studies/bridge-jobs/hero-job-board.jpg" alt="Bridge Jobs public job board showing 6,601 open positions across 334 companies and 7 VC networks" caption="The public job board — aggregating 6,601 jobs across 7 VC networks into one trusted surface" />
+              </HeroItem>
             </HeroReveal>
-          )}
+          </div>
+        </section>
 
           {/* ━━━ CONTEXT — Setting the Stage ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Context</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Setting the stage</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Bridge needed a way to turn its VC social graph into a hiring advantage</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Context · Setting the stage</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Bridge needed a way to turn its VC social graph into a hiring advantage</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-10">
                 <p>Bridge is a VC networking platform connecting investors, portfolio companies, and talent through warm introductions. The platform had a strong social graph and intro system — but no way for portfolio companies to surface their open roles to network talent, and no way for talent to discover jobs across the VC ecosystem.</p>
                 <p>I owned the entire product — from discovery and competitive research through UX strategy, design system creation, and production development. The scope was equivalent to what a designer plus 2–3 engineers would deliver over several months. I used Claude Code (Anthropic&apos;s agentic AI) as my development partner, authoring 9 custom skills to maintain design quality throughout.</p>
               </div>
 
               {/* Visual: Ecosystem gap diagram */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Bridge ecosystem &mdash; the missing layer</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Bridge ecosystem &mdash; the missing layer</p>
                 </div>
                 <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   {[
@@ -464,7 +436,7 @@ export default function BridgeJobsCaseStudy() {
                         </div>
                         <div className="space-y-1.5">
                           {col.items.map((item) => (
-                            <p key={item} className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{item}</p>
+                            <p key={item} className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{item}</p>
                           ))}
                         </div>
                       </div>
@@ -480,30 +452,25 @@ export default function BridgeJobsCaseStudy() {
                   { label: 'AI partnership', value: '9 Custom Claude Code Skills', detail: 'Authored skills for UI, UX, accessibility, code quality, and design system fidelity' },
                   { label: 'Scope equivalent', value: '1 Designer + 2\u20133 Engineers', detail: 'Multi-month project delivered by one person with agentic AI as multiplier' },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-2">{s.label}</p>
+                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-2">{s.label}</p>
                     <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">{s.value}</p>
-                    <p className="text-[11px] text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
+                    <p className="text-sm text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The constraint:</span> Bridge&apos;s existing users already had access to warm intros and investor profiles. The talent product had to feel native to that ecosystem — not a bolted-on job board. Every design decision flowed from this constraint.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The constraint:</span> Bridge&apos;s existing users already had access to warm intros and investor profiles. The talent product had to feel native to that ecosystem — not a bolted-on job board. Every design decision flowed from this constraint.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ THE PROBLEM — What Was Broken ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Problem</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">What was broken</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Talent in VC networks had no way to discover jobs — the network advantage was invisible</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Problem · What was broken</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Talent in VC networks had no way to discover jobs — the network advantage was invisible</h2>
 
               {/* Three perspectives as numbered cards */}
               <div className="grid md:grid-cols-3 gap-4 mb-10">
@@ -514,46 +481,46 @@ export default function BridgeJobsCaseStudy() {
                 ].map((p) => {
                   const Icon = p.icon;
                   return (
-                    <div key={p.num} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={p.num} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-3 mb-4">
                         <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: p.color, backgroundColor: p.color + '12' }}>{p.num}</span>
-                        <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">{p.lens}</p>
+                        <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">{p.lens}</p>
                       </div>
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: p.color + '10', color: p.color }}>
                         <Icon />
                       </div>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{p.text}</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{p.text}</p>
                     </div>
                   );
                 })}
               </div>
 
               {/* Before / After */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10 bg-[var(--color-bg-elevated)]">
                 <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <div className="w-2 h-2 rounded-full bg-[#BA2020]" />
-                      <p className="text-[10px] font-medium text-[#BA2020] uppercase tracking-widest">Before &mdash; Fragmented</p>
+                      <p className="text-xs font-medium text-[#BA2020] uppercase tracking-widest">Before &mdash; Fragmented</p>
                     </div>
                     <div className="space-y-2">
                       {['Greenhouse careers page', 'Lever careers page', 'Workable careers page', 'Ashby careers page', '9 more ATS career pages...'].map((item) => (
                         <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconX className="text-[#BA2020]/60 shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">Talent checks 10+ separate pages. Network advantage = zero.</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">Talent checks 10+ separate pages. Network advantage = zero.</p>
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-2 mb-4">
                       <div className="w-2 h-2 rounded-full bg-[#0B6E3E]" />
-                      <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">After &mdash; Unified</p>
+                      <p className="text-xs font-medium text-[#0B6E3E] uppercase tracking-widest">After &mdash; Unified</p>
                     </div>
                     <div className="space-y-2">
                       {['All 13 ATS providers in one board', 'VC trust signals on every job', 'Warm intro paths visible', 'Company discovery by network', 'Branded pages per VC fund'].map((item) => (
                         <div key={item} className="flex items-start gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{item}</div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">One trusted board. Network advantage = the product.</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)] mt-4 pt-3 border-t border-[var(--color-border)]">One trusted board. Network advantage = the product.</p>
                   </div>
                 </div>
               </div>
@@ -563,7 +530,7 @@ export default function BridgeJobsCaseStudy() {
                 <IconChart className="text-[var(--color-accent)]" />
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">Competitive landscape</h3>
               </div>
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead><tr className="border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
@@ -587,29 +554,24 @@ export default function BridgeJobsCaseStudy() {
                   </table>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DISCOVERY — How I Understood the Problem ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Discovery</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Research &amp; synthesis</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">I mapped three user worlds before drawing a single screen</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Discovery · Research &amp; synthesis</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">I mapped three user worlds before drawing a single screen</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-10">
                 <p>I started with a comprehensive product specification — not wireframes. Before I could design interfaces for a multi-role platform, I needed to understand what each user type actually needed to accomplish and where those needs overlapped or conflicted.</p>
                 <p>The competitive analysis revealed an insight that shaped the entire product: existing solutions treated job boards as a standalone feature. None of them leveraged an existing social graph. Bridge already had the trust layer — the design opportunity was to make it visible in the hiring experience.</p>
               </div>
 
               {/* Research process flow */}
-              <div className="rounded-xl border border-[var(--color-border)] p-5 mb-10">
-                <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">Research &rarr; synthesis process</p>
-                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              <div className="rounded-xl border border-[var(--color-border)] p-5 mb-10 bg-[var(--color-bg-elevated)]">
+                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">Research &rarr; synthesis process</p>
+                <div className="flex flex-wrap items-center gap-2 text-sm">
                   {[
                     'Competitive analysis (Getro, Consider, Wellfound)',
                     'User role mapping (4 roles, overlapping needs)',
@@ -639,7 +601,7 @@ export default function BridgeJobsCaseStudy() {
                   const Icon = p.icon;
                   return (
                     <Item key={p.role}>
-                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
+                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full bg-[var(--color-bg-elevated)]">
                         <div className="p-5">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: p.color + '10', color: p.color }}>
@@ -647,15 +609,15 @@ export default function BridgeJobsCaseStudy() {
                             </div>
                             <div>
                               <p className="text-sm font-semibold text-[var(--color-text-primary)]">{p.role}</p>
-                              <p className="text-[10px] text-[var(--color-text-tertiary)]">{p.ctx}</p>
+                              <p className="text-xs text-[var(--color-text-tertiary)]">{p.ctx}</p>
                             </div>
                           </div>
-                          <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed mb-4">{p.goal}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">{p.goal}</p>
                           <div className="space-y-2 pt-3 border-t border-[var(--color-border)]">
                             {p.needs.map((n) => (
                               <div key={n} className="flex items-start gap-2">
                                 <span style={{ color: p.color }}><IconCheck className="shrink-0 mt-0.5" /></span>
-                                <p className="text-[11px] text-[var(--color-text-tertiary)]">{n}</p>
+                                <p className="text-sm text-[var(--color-text-tertiary)]">{n}</p>
                               </div>
                             ))}
                           </div>
@@ -681,7 +643,7 @@ export default function BridgeJobsCaseStudy() {
                 ].map((p, i) => {
                   const Icon = p.icon;
                   return (
-                    <div key={p.t} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={p.t} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-3 mb-3">
                         <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2 py-0.5 rounded">0{i + 1}</span>
                         <div className="w-8 h-8 rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] flex items-center justify-center">
@@ -689,53 +651,45 @@ export default function BridgeJobsCaseStudy() {
                         </div>
                         <p className="text-sm font-semibold text-[var(--color-text-primary)]">{p.t}</p>
                       </div>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{p.d}</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{p.d}</p>
                     </div>
                   );
                 })}
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DESIGN PROCESS — Decisions & Tradeoffs ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Process</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Architecture decisions</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Four product decisions that shaped the architecture</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Process · Architecture decisions</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Four product decisions that shaped the architecture</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-14">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-14">
                 <p>These aren&apos;t UI polish decisions. Each one determined how four user roles, 120+ companies, and 13 ATS providers coexist in a single product — and each one required choosing the harder path because the obvious solution didn&apos;t scale.</p>
               </div>
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
               {/* ── Decision 1: One Job Record, Three Experiences ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">01</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Data architecture</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">One job record, three completely different experiences</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 1 · Data architecture</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">One job record, three completely different experiences</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The obvious approach: build a job board and bolt on VC management later. Instead, I treated each VC&apos;s data scope as the fundamental design unit. A single job record in the database flows through three entirely different user experiences — with zero data duplication.</p>
                   <p>The key insight: a VC should be able to hide a job from their branded career page without affecting the public board or other VCs. This isn&apos;t a visibility toggle on the job itself — it&apos;s <em>context-dependent availability</em>. The same &quot;Senior Engineer at Stripe&quot; listing can be visible on the public board, hidden from Techstars&apos; career page, and featured on Orange DAO&apos;s — all from one database record.</p>
                 </div>
 
                 {/* Visual: Single record → three surfaces */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   <div className="p-5 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-lg bg-[var(--color-accent)]/10 flex items-center justify-center"><IconCube className="text-[var(--color-accent)]" /></div>
                       <div>
                         <p className="text-xs font-semibold text-[var(--color-text-primary)]">Senior Engineer at Stripe</p>
-                        <p className="text-[10px] text-[var(--color-text-tertiary)]">Single record in database &middot; source: Greenhouse &middot; synced 2h ago</p>
+                        <p className="text-xs text-[var(--color-text-tertiary)]">Single record in database &middot; source: Greenhouse &middot; synced 2h ago</p>
                       </div>
                     </div>
                   </div>
@@ -745,60 +699,57 @@ export default function BridgeJobsCaseStudy() {
                         <IconGlobe className="text-[var(--color-accent)]" />
                         <p className="text-xs font-semibold text-[var(--color-text-primary)]">Public Job Board</p>
                       </div>
-                      <div className="flex items-center gap-1.5 mb-2"><IconCheck className="text-[#0B6E3E]" /><p className="text-[11px] text-[var(--color-text-secondary)]">Visible to all talent</p></div>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">Aggregated across all VCs. Deduplicated by company domain. Shows every active job.</p>
+                      <div className="flex items-center gap-1.5 mb-2"><IconCheck className="text-[#0B6E3E]" /><p className="text-sm text-[var(--color-text-secondary)]">Visible to all talent</p></div>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">Aggregated across all VCs. Deduplicated by company domain. Shows every active job.</p>
                     </div>
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-3">
                         <div className="w-5 h-5 rounded" style={{ backgroundColor: '#00B2A9' }} />
                         <p className="text-xs font-semibold text-[var(--color-text-primary)]">Techstars Careers</p>
                       </div>
-                      <div className="flex items-center gap-1.5 mb-2"><IconX className="text-[#BA2020]" /><p className="text-[11px] text-[var(--color-text-secondary)]">Hidden by VC manager</p></div>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">VcHiddenJob record exists. This job won&apos;t appear on Techstars&apos; branded page.</p>
+                      <div className="flex items-center gap-1.5 mb-2"><IconX className="text-[#BA2020]" /><p className="text-sm text-[var(--color-text-secondary)]">Hidden by VC manager</p></div>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">VcHiddenJob record exists. This job won&apos;t appear on Techstars&apos; branded page.</p>
                     </div>
                     <div className="p-5">
                       <div className="flex items-center gap-2 mb-3">
                         <div className="w-5 h-5 rounded" style={{ backgroundColor: '#FF6B00' }} />
                         <p className="text-xs font-semibold text-[var(--color-text-primary)]">Orange DAO Careers</p>
                       </div>
-                      <div className="flex items-center gap-1.5 mb-2"><IconCheck className="text-[#0B6E3E]" /><p className="text-[11px] text-[var(--color-text-secondary)]">Featured on their page</p></div>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">No hidden record. Stripe is in Orange DAO&apos;s portfolio, so the job appears.</p>
+                      <div className="flex items-center gap-1.5 mb-2"><IconCheck className="text-[#0B6E3E]" /><p className="text-sm text-[var(--color-text-secondary)]">Featured on their page</p></div>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">No hidden record. Stripe is in Orange DAO&apos;s portfolio, so the job appears.</p>
                     </div>
                   </div>
                 </div>
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> Most multi-tenant platforms duplicate data per tenant or use simple boolean flags. I designed a join-table approach (<code className="text-[10px] font-mono bg-[var(--color-bg-elevated)] px-1 rounded">VcHiddenJob</code>) that creates scope isolation without copying records. One source of truth, infinite presentation contexts. This applies <span className="text-[var(--color-text-secondary)] font-medium">Jakob&apos;s Law</span> at the platform level — each user group experiences an interface that matches the mental model of their own domain (talent sees a job board, VCs see a portfolio tool), even though the underlying data is shared.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> Most multi-tenant platforms duplicate data per tenant or use simple boolean flags. I designed a join-table approach (<code className="text-xs font-mono bg-[var(--color-bg-elevated)] px-1 rounded">VcHiddenJob</code>) that creates scope isolation without copying records. One source of truth, infinite presentation contexts. This applies <span className="text-[var(--color-text-secondary)] font-medium">Jakob&apos;s Law</span> at the platform level — each user group experiences an interface that matches the mental model of their own domain (talent sees a job board, VCs see a portfolio tool), even though the underlying data is shared.</p>
                 </div>
               </div>
 
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
               {/* ── Decision 2: Role as a Lens, Not a Gate ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">02</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Multi-role UX</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Same data, four different relationships — role as a lens, not a gate</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 2 · Multi-role UX</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Same data, four different relationships — role as a lens, not a gate</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>The standard approach to multi-role products: show different features per role. Show more buttons for admins, fewer for talent. But Bridge&apos;s users don&apos;t just need different features — they need a fundamentally different <em>relationship</em> with the same data.</p>
                   <p>A VC manager looking at &quot;23 jobs this week&quot; sees a portfolio health metric. An admin seeing the same number sees a platform growth signal. Talent sees opportunity. Same number, three meanings. I designed the entire interface around this principle: roles don&apos;t just gate access — they change what data <em>means</em>.</p>
                 </div>
 
                 {/* Visual: NavSwitcher + Data reinterpretation */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   {/* NavSwitcher mockup */}
                   <div className="flex items-center gap-3 px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
                     <p className="text-xs font-medium text-[var(--color-text-tertiary)]">NavSwitcher</p>
                     <div className="flex gap-1">
                       {['Job Board', 'VC Manager', 'Admin'].map((v, i) => (
-                        <span key={v} className={`text-[10px] font-medium px-2.5 py-1 rounded-full ${i === 1 ? 'bg-[#0038FF] text-white' : 'text-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)]'}`}>{v}</span>
+                        <span key={v} className={`text-xs font-medium px-2.5 py-1 rounded-full ${i === 1 ? 'bg-[#0038FF] text-white' : 'text-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)]'}`}>{v}</span>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] ml-auto">One dropdown changes everything</p>
+                    <p className="text-xs text-[var(--color-text-tertiary)] ml-auto">One dropdown changes everything</p>
                   </div>
                   <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                     {[
@@ -807,10 +758,10 @@ export default function BridgeJobsCaseStudy() {
                       { role: 'Admin', metric: '23 new jobs', meaning: 'Platform-wide growth', sees: 'Cross-VC aggregates, provider distribution, system health', color: '#7450DA' },
                     ].map((r) => (
                       <div key={r.role} className="p-5">
-                        <p className="text-[10px] font-medium uppercase tracking-widest mb-3" style={{ color: r.color }}>{r.role}</p>
+                        <p className="text-xs font-medium uppercase tracking-widest mb-3" style={{ color: r.color }}>{r.role}</p>
                         <p className="text-2xl font-bold text-[var(--color-text-primary)] mb-1">23</p>
                         <p className="text-xs font-medium text-[var(--color-text-secondary)] mb-3">{r.meaning}</p>
-                        <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{r.sees}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{r.sees}</p>
                       </div>
                     ))}
                   </div>
@@ -818,8 +769,8 @@ export default function BridgeJobsCaseStudy() {
 
                 {/* Shared component reuse diagram */}
                 <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                  <div className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">The component architecture</p>
+                  <div className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">The component architecture</p>
                     <div className="space-y-2">
                       {[
                         { component: 'VcDashboardSections', usedBy: 'VC dashboard, Admin dashboard, Admin VC detail' },
@@ -829,15 +780,15 @@ export default function BridgeJobsCaseStudy() {
                         <div key={c.component} className="flex items-start gap-2">
                           <IconLayers className="text-[var(--color-accent)] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-[11px] font-medium text-[var(--color-text-primary)]">{c.component}</p>
-                            <p className="text-[10px] text-[var(--color-text-tertiary)]">{c.usedBy}</p>
+                            <p className="text-sm font-medium text-[var(--color-text-primary)]">{c.component}</p>
+                            <p className="text-xs text-[var(--color-text-tertiary)]">{c.usedBy}</p>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] p-5">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">What changes per role</p>
+                  <div className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-3">What changes per role</p>
                     <div className="space-y-2">
                       {[
                         { what: 'Data scope', how: 'basePath prop switches between /vc/:domain and /admin' },
@@ -847,8 +798,8 @@ export default function BridgeJobsCaseStudy() {
                         <div key={c.what} className="flex items-start gap-2">
                           <IconCog className="text-[var(--color-text-tertiary)] mt-0.5 shrink-0" />
                           <div>
-                            <p className="text-[11px] font-medium text-[var(--color-text-primary)]">{c.what}</p>
-                            <p className="text-[10px] text-[var(--color-text-tertiary)]">{c.how}</p>
+                            <p className="text-sm font-medium text-[var(--color-text-primary)]">{c.what}</p>
+                            <p className="text-xs text-[var(--color-text-tertiary)]">{c.how}</p>
                           </div>
                         </div>
                       ))}
@@ -856,32 +807,29 @@ export default function BridgeJobsCaseStudy() {
                   </div>
                 </div>
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> I designed one shared <code className="text-[10px] font-mono bg-[var(--color-bg-elevated)] px-1 rounded">VcDashboardSections</code> component that renders identically across three dashboards — only the data scope changes via a <code className="text-[10px] font-mono bg-[var(--color-bg-elevated)] px-1 rounded">basePath</code> prop. This applies <span className="text-[var(--color-text-secondary)] font-medium">Miller&apos;s Law</span> — by keeping the visual structure consistent across roles, users chunk information the same way regardless of which dashboard they&apos;re on. A VC manager promoted to admin doesn&apos;t relearn the interface. And it embodies the <span className="text-[var(--color-text-secondary)] font-medium">Aesthetic-Usability Effect</span> — the visual consistency signals reliability, making users trust the data more because the container feels familiar.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> I designed one shared <code className="text-xs font-mono bg-[var(--color-bg-elevated)] px-1 rounded">VcDashboardSections</code> component that renders identically across three dashboards — only the data scope changes via a <code className="text-xs font-mono bg-[var(--color-bg-elevated)] px-1 rounded">basePath</code> prop. This applies <span className="text-[var(--color-text-secondary)] font-medium">Miller&apos;s Law</span> — by keeping the visual structure consistent across roles, users chunk information the same way regardless of which dashboard they&apos;re on. A VC manager promoted to admin doesn&apos;t relearn the interface. And it embodies the <span className="text-[var(--color-text-secondary)] font-medium">Aesthetic-Usability Effect</span> — the visual consistency signals reliability, making users trust the data more because the container feels familiar.</p>
                 </div>
               </div>
 
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
               {/* ── Decision 3: Making Bridge Disappear ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">03</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Platform strategy</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Making Bridge disappear — career pages as invisible infrastructure</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 3 · Platform strategy</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Making Bridge disappear — career pages as invisible infrastructure</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>Here&apos;s the counterintuitive product decision: Bridge&apos;s best outcome is when VCs forget they&apos;re using Bridge. The career page at <code className="text-xs bg-[var(--color-bg)] border border-[var(--color-border)] px-1.5 py-0.5 rounded font-mono">careers.techstars.com</code> shouldn&apos;t look like a Bridge product — it should look like Techstars built it themselves.</p>
                   <p>I designed the career pages not as white-label templates (slap a logo on and ship), but as fully owned product surfaces. Custom domain routing at the edge proxy level. Per-VC navigation, hero content, footer links, and social icons — all configurable from the VC Manager settings panel. JSON-LD structured data scoped to each VC. Even an offline screen that carries the VC&apos;s brand, not Bridge&apos;s.</p>
                   <p>This changed Bridge&apos;s distribution model. VCs don&apos;t share bridge.app links — they share <em>their own</em> career page URL. Bridge becomes invisible infrastructure, and that&apos;s exactly what makes VCs adopt it.</p>
                 </div>
 
                 {/* Visual: What the VC Manager controls */}
-                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6">
+                <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-6 bg-[var(--color-bg-elevated)]">
                   <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">VC Manager Settings &rarr; what they control</p>
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">VC Manager Settings &rarr; what they control</p>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[var(--color-border)]">
                     {[
@@ -891,9 +839,9 @@ export default function BridgeJobsCaseStudy() {
                       { area: 'Distribution', items: ['Custom domain', 'SEO metadata', 'JSON-LD schema', 'Owner banner'] },
                     ].map((section) => (
                       <div key={section.area} className="p-4">
-                        <p className="text-[10px] font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-2">{section.area}</p>
+                        <p className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-2">{section.area}</p>
                         {section.items.map((item) => (
-                          <p key={item} className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">{item}</p>
+                          <p key={item} className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{item}</p>
                         ))}
                       </div>
                     ))}
@@ -913,7 +861,7 @@ export default function BridgeJobsCaseStudy() {
                       <div className="px-4 py-3 border-t border-[var(--color-border)]">
                         <div className="flex items-center gap-2">
                           <div className="w-3 h-3 rounded" style={{ backgroundColor: vc.color }} />
-                          <p className="text-[11px] font-semibold text-[var(--color-text-primary)]">{vc.name}</p>
+                          <p className="text-sm font-semibold text-[var(--color-text-primary)]">{vc.name}</p>
                           <p className="text-[9px] text-[var(--color-text-tertiary)] font-mono ml-auto">{vc.domain}</p>
                         </div>
                       </div>
@@ -921,23 +869,20 @@ export default function BridgeJobsCaseStudy() {
                   ))}
                 </div>
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">Tesler&apos;s Law</span> (the conservation of complexity) — the complexity of custom domains, SEO schemas, and brand theming doesn&apos;t disappear; it shifts from the VC to the system. The settings panel absorbs all the technical complexity so fund operators never touch code. The owner banner applies <span className="text-[var(--color-text-secondary)] font-medium">Postel&apos;s Law</span> to UI — be generous in what context you show the user. When a VC visits their own page, the system proactively tells them &quot;You&apos;re viewing your own directory,&quot; reducing the cognitive load of figuring out what mode they&apos;re in.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">Tesler&apos;s Law</span> (the conservation of complexity) — the complexity of custom domains, SEO schemas, and brand theming doesn&apos;t disappear; it shifts from the VC to the system. The settings panel absorbs all the technical complexity so fund operators never touch code. The owner banner applies <span className="text-[var(--color-text-secondary)] font-medium">Postel&apos;s Law</span> to UI — be generous in what context you show the user. When a VC visits their own page, the system proactively tells them &quot;You&apos;re viewing your own directory,&quot; reducing the cognitive load of figuring out what mode they&apos;re in.</p>
                 </div>
               </div>
 
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
               {/* ── Decision 4: Sync Freshness as a First-Class Metric ── */}
-          <Reveal>
-            <section>
+        <SectionReveal className="bg-[var(--color-bg)]">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
               <div className="mb-12">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">04</span>
-                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Trust through transparency</p>
-                </div>
-                <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">Exposing the machine — sync freshness as a visible trust metric</h3>
-                <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Decision 4 · Trust through transparency</p>
+                <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">Exposing the machine — sync freshness as a visible trust metric</h3>
+                <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                   <p>A job board that shows stale listings is worse than no job board at all. But most platforms hide their sync status behind admin dashboards or monitoring tools. I made a different choice: make data freshness a first-class, visible metric that VC managers and admins see every time they open their dashboard.</p>
                   <p>The &quot;Last synced&quot; stat card uses color-coded urgency — green when fresh, amber when aging, red when stale. This isn&apos;t decoration. It&apos;s a trust mechanism that turns infrastructure health into a product feature. VCs can immediately tell if their job data is current without filing a support ticket.</p>
                 </div>
@@ -949,22 +894,22 @@ export default function BridgeJobsCaseStudy() {
                     { label: 'Aging', time: '18 hours ago', color: '#735A00', bg: '#735A00', desc: 'Between 6-48 hours since last sync. May be worth a manual refresh.' },
                     { label: 'Stale', time: '3 days ago', color: '#D93025', bg: '#D93025', desc: 'Over 48 hours. Something may be wrong. Investigate immediately.' },
                   ].map((s) => (
-                    <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5">
+                    <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                       <div className="flex items-center gap-2 mb-4">
                         <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.bg }} />
-                        <p className="text-[10px] font-medium uppercase tracking-widest" style={{ color: s.color }}>{s.label}</p>
+                        <p className="text-xs font-medium uppercase tracking-widest" style={{ color: s.color }}>{s.label}</p>
                       </div>
                       <p className="text-lg font-bold mb-1" style={{ color: s.color }}>{s.time}</p>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3">Last synced</p>
-                      <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{s.desc}</p>
+                      <p className="text-xs text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3">Last synced</p>
+                      <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-3 border-t border-[var(--color-border)]">{s.desc}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* How it connects to the bigger picture */}
-                <div className="rounded-xl border border-[var(--color-border)] p-5 mb-6">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">The full trust chain</p>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                <div className="rounded-xl border border-[var(--color-border)] p-5 mb-6 bg-[var(--color-bg-elevated)]">
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-4">The full trust chain</p>
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
                     {[
                       '13 ATS providers sync every 6h',
                       'Freshness color on dashboard',
@@ -980,29 +925,26 @@ export default function BridgeJobsCaseStudy() {
                   </div>
                 </div>
                 <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                  <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Visibility of System Status</span> (Nielsen&apos;s #1 heuristic) — but elevated from a loading spinner to a persistent trust metric. Green/amber/red follows the <span className="text-[var(--color-text-secondary)] font-medium">Pre-attentive Processing</span> principle: users process color faster than reading text, so a stale sync registers as a problem before the number is even read. The <code className="text-[10px] font-mono bg-[var(--color-bg-elevated)] px-1 rounded">valueColor</code> prop creates what <span className="text-[var(--color-text-secondary)] font-medium">Doherty Threshold</span> research calls &quot;system confidence&quot; — when the interface communicates its own health, users trust the data it shows. Combined with the activity audit log, this closes the loop: VCs never ask &quot;is this current?&quot; — the interface answers before they think to ask.</p>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters:</span> This applies <span className="text-[var(--color-text-secondary)] font-medium">the Visibility of System Status</span> (Nielsen&apos;s #1 heuristic) — but elevated from a loading spinner to a persistent trust metric. Green/amber/red follows the <span className="text-[var(--color-text-secondary)] font-medium">Pre-attentive Processing</span> principle: users process color faster than reading text, so a stale sync registers as a problem before the number is even read. The <code className="text-xs font-mono bg-[var(--color-bg-elevated)] px-1 rounded">valueColor</code> prop creates what <span className="text-[var(--color-text-secondary)] font-medium">Doherty Threshold</span> research calls &quot;system confidence&quot; — when the interface communicates its own health, users trust the data it shows. Combined with the activity audit log, this closes the loop: VCs never ask &quot;is this current?&quot; — the interface answers before they think to ask.</p>
                 </div>
               </div>
 
-            </section>
-          </Reveal>
+            </div>
+        </SectionReveal>
 
               {/* Design System */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">System</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Design foundation</p>
-              </div>
-              <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-4">The design system I built before the first line of code</h3>
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed space-y-3 mb-8">
+        <SectionReveal className="bg-[var(--color-bg)] pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">System · Design foundation</p>
+              <h3 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-5">The design system I built before the first line of code</h3>
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-8">
                 <p>I codified every design decision into CSS custom properties and Tailwind utilities. This became the single source of truth, and critically, the instruction set that kept AI-generated code consistent with my design intent across 57 components.</p>
               </div>
 
               {/* Color palette */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-4">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-4 bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Color palette &mdash; 8 semantic tokens</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Color palette &mdash; 8 semantic tokens</p>
                 </div>
                 <div className="p-5">
                   <div className="grid grid-cols-4 sm:grid-cols-8 gap-3">
@@ -1012,7 +954,7 @@ export default function BridgeJobsCaseStudy() {
                     ].map((c) => (
                       <div key={c.n} className="text-center">
                         <div className="w-full aspect-square rounded-lg border border-[var(--color-border)] mb-2" style={{ backgroundColor: c.h }} />
-                        <p className="text-[10px] font-medium text-[var(--color-text-primary)]">{c.n}</p>
+                        <p className="text-xs font-medium text-[var(--color-text-primary)]">{c.n}</p>
                         <p className="text-[9px] text-[var(--color-text-tertiary)] font-mono">{c.h}</p>
                       </div>
                     ))}
@@ -1028,32 +970,27 @@ export default function BridgeJobsCaseStudy() {
                   { label: 'Elevation', value: '3 Levels', detail: 'Ds1 (subtle), Ds2 (card resting), Ds3 (hover/focus)' },
                   { label: 'Radii', value: 'Contextual', detail: 'xl for cards, full for buttons/search/filters, 4px for badges' },
                 ].map((s) => (
-                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-4">
-                    <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-1">{s.label}</p>
+                  <div key={s.label} className="rounded-xl border border-[var(--color-border)] p-4 bg-[var(--color-bg-elevated)]">
+                    <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest mb-1">{s.label}</p>
                     <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-1">{s.value}</p>
-                    <p className="text-[10px] text-[var(--color-text-tertiary)] leading-relaxed">{s.detail}</p>
+                    <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{s.detail}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters for AI development:</span> The design system wasn&apos;t just documentation — it was the <em>instruction set</em> for Claude Code. Every CSS custom property, spacing token, and elevation level became a constraint that kept AI-generated components on-brand. Without this system, 57 components across 15+ pages would have drifted into visual inconsistency.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Why this matters for AI development:</span> The design system wasn&apos;t just documentation — it was the <em>instruction set</em> for Claude Code. Every CSS custom property, spacing token, and elevation level became a constraint that kept AI-generated components on-brand. Without this system, 57 components across 15+ pages would have drifted into visual inconsistency.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ THE SOLUTION — What I Shipped ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Shipped</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Production features</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">15+ pages across 4 user roles — live at jobs.brdg.app</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Shipped · Production features</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">15+ pages across 4 user roles — live at jobs.brdg.app</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-10">
                 <p>Every feature below is live in production and actively used. I owned the design end-to-end and partnered with Claude Code for implementation — authoring 9 custom AI skills to maintain design system fidelity, accessibility standards, and UX consistency throughout development.</p>
               </div>
 
@@ -1064,9 +1001,9 @@ export default function BridgeJobsCaseStudy() {
                 <IconLayers className="text-[var(--color-accent)]" />
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)]">57 components across 7 domains</h3>
               </div>
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10 bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Component architecture breakdown</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Component architecture breakdown</p>
                 </div>
                 <table className="w-full text-sm">
                   <thead><tr className="border-b border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
@@ -1099,18 +1036,18 @@ export default function BridgeJobsCaseStudy() {
                 <div className="rounded-xl border border-[#0B6E3E]/20 p-5 bg-[#0B6E3E]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
                     <IconShield className="text-[#0B6E3E]" />
-                    <p className="text-[10px] font-medium text-[#0B6E3E] uppercase tracking-widest">Accessibility</p>
+                    <p className="text-xs font-medium text-[#0B6E3E] uppercase tracking-widest">Accessibility</p>
                   </div>
                   <div className="space-y-2">
                     {['WCAG AA color contrast on all text', 'Focus rings: 2px Royal Blue, 2px offset', 'Reduced motion via @media query', 'Semantic HTML with heading hierarchy', 'Keyboard navigation (Radix primitives)'].map((a) => (
-                      <div key={a} className="flex gap-2 text-[11px] text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{a}</div>
+                      <div key={a} className="flex gap-2 text-sm text-[var(--color-text-secondary)]"><IconCheck className="text-[#0B6E3E] shrink-0 mt-0.5" />{a}</div>
                     ))}
                   </div>
                 </div>
                 <div className="rounded-xl border border-[var(--color-accent)]/20 p-5 bg-[var(--color-accent)]/[0.02]">
                   <div className="flex items-center gap-2 mb-4">
                     <IconSparkle className="text-[var(--color-accent)]" />
-                    <p className="text-[10px] font-medium text-[var(--color-accent)] uppercase tracking-widest">Micro-interactions I specified</p>
+                    <p className="text-xs font-medium text-[var(--color-accent)] uppercase tracking-widest">Micro-interactions I specified</p>
                   </div>
                   <div className="space-y-2">
                     {[
@@ -1121,27 +1058,22 @@ export default function BridgeJobsCaseStudy() {
                     ].map((a) => (
                       <div key={a.label} className="flex items-start gap-2">
                         <IconBolt className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                        <p className="text-[11px] text-[var(--color-text-secondary)]"><span className="font-medium text-[var(--color-text-primary)]">{a.label}:</span> {a.value}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)]"><span className="font-medium text-[var(--color-text-primary)]">{a.label}:</span> {a.value}</p>
                       </div>
                     ))}
                   </div>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DEEP DIVE — VC Manager Views ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Deep Dive</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">VC Manager views</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">Network managers track portfolio health from a single dashboard</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Deep Dive · VC Manager views</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">Network managers track portfolio health from a single dashboard</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-10">
                 <p>VC managers live in dashboards. They need at-a-glance visibility into hiring trends across their portfolio, which companies are actively recruiting, and whether synced job data is fresh. The dashboard consolidates 13 ATS data streams into four stat cards, a 12-week trend visualization, and two sortable tables for quick decision-making.</p>
               </div>
 
@@ -1159,8 +1091,8 @@ export default function BridgeJobsCaseStudy() {
                     { label: 'Companies with jobs', value: '18', color: '#7450DA' },
                     { label: 'Trending up', value: '+12%', color: '#735A00' },
                   ].map((stat) => (
-                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4">
-                      <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
+                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4 bg-[var(--color-bg-elevated)]">
+                      <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
                       <p className="text-2xl font-semibold" style={{ color: stat.color }}>{stat.value}</p>
                     </div>
                   ))}
@@ -1182,7 +1114,7 @@ export default function BridgeJobsCaseStudy() {
                         { name: 'Tech Startup', jobs: '8', fresh: 'amber' },
                         { name: 'Growth Co.', jobs: '6', fresh: 'green' },
                       ].map((c) => (
-                        <div key={c.name} className="flex items-center justify-between px-3 py-2 rounded border border-[var(--color-border)] bg-white text-[10px]">
+                        <div key={c.name} className="flex items-center justify-between px-3 py-2 rounded border border-[var(--color-border)] bg-white text-xs">
                           <span className="font-medium text-[var(--color-text-primary)]">{c.name}</span>
                           <div className="flex items-center gap-2">
                             <span className="text-[var(--color-text-tertiary)]">{c.jobs} jobs</span>
@@ -1202,27 +1134,22 @@ export default function BridgeJobsCaseStudy() {
                   { title: 'Portfolio View', desc: 'Company roster with sync status (✓ active, ⏳ pending, ✗ sync failed). One-click resync for out-of-date company profiles.' },
                   { title: 'Branding & Settings', desc: 'Customize career page colors, logo, footer text. Real-time preview iframe shows changes instantly.' },
                 ].map((view) => (
-                  <div key={view.title} className="rounded-xl border border-[var(--color-border)] p-5">
+                  <div key={view.title} className="rounded-xl border border-[var(--color-border)] p-5 bg-[var(--color-bg-elevated)]">
                     <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{view.title}</p>
-                    <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{view.desc}</p>
+                    <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{view.desc}</p>
                   </div>
                 ))}
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ DEEP DIVE — Admin Panel Views ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[#BA2020] bg-[#BA2020]/8 px-2.5 py-0.5 rounded">Deep Dive</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Platform administration</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">System-wide visibility across all VC networks</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Deep Dive · Platform administration</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">System-wide visibility across all VC networks</h2>
 
-              <div className="max-w-3xl text-sm text-[var(--color-text-secondary)] leading-relaxed mb-10">
+              <div className="max-w-2xl text-base md:text-lg text-[var(--color-text-secondary)] leading-relaxed mb-10">
                 <p>The admin panel provides Bridge platform operators with system-wide metrics, VC network management, and sync health monitoring. Admins manage 7 VC networks, 6,850+ company profiles, and 6,601 live jobs across 13 ATS providers. The interface prioritizes data density and bulk actions without sacrificing scannability.</p>
               </div>
 
@@ -1240,8 +1167,8 @@ export default function BridgeJobsCaseStudy() {
                     { label: 'Companies', value: '6,850', color: '#7450DA' },
                     { label: 'With Jobs', value: '334', color: '#0B6E3E' },
                   ].map((stat) => (
-                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4">
-                      <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
+                    <div key={stat.label} className="rounded-lg border border-[var(--color-border)] p-4 bg-[var(--color-bg-elevated)]">
+                      <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">{stat.label}</p>
                       <p className="text-2xl font-semibold" style={{ color: stat.color }}>{stat.value}</p>
                     </div>
                   ))}
@@ -1249,7 +1176,7 @@ export default function BridgeJobsCaseStudy() {
                 <div className="p-6">
                   <p className="text-xs font-semibold text-[var(--color-text-primary)] mb-3">VC Networks</p>
                   <div className="border border-[var(--color-border)] rounded-lg overflow-hidden">
-                    <table className="w-full text-[10px]">
+                    <table className="w-full text-xs">
                       <thead>
                         <tr className="border-b border-[var(--color-border)] bg-[var(--color-bg)]">
                           <th className="text-left px-4 py-2 font-medium text-[var(--color-text-tertiary)]">Network</th>
@@ -1285,24 +1212,19 @@ export default function BridgeJobsCaseStudy() {
 
               {/* Admin Actions */}
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Admin capabilities:</span> Network CRUD operations, bulk sync controls, ATS credential management, user role assignment, job deduplication rules, and real-time sync health monitoring with alerting for stale data across any network.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">Admin capabilities:</span> Network CRUD operations, bulk sync controls, ATS credential management, user role assignment, job deduplication rules, and real-time sync health monitoring with alerting for stale data across any network.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ OUTCOME & IMPACT ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Impact</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Outcome &amp; results</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-6 leading-snug">A production SaaS serving Bridge&apos;s entire VC network</h2>
+        <SectionReveal className="bg-[var(--color-bg)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Impact · Outcome &amp; results</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">A production SaaS serving Bridge&apos;s entire VC network</h2>
 
               {/* Stats row */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden mb-10 bg-[var(--color-bg-elevated)]">
                 <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                   {[
                     { v: '1', l: 'Production SaaS', sub: 'Live at jobs.brdg.app', color: '#0B6E3E' },
@@ -1313,7 +1235,7 @@ export default function BridgeJobsCaseStudy() {
                     <div key={s.l} className="p-5 text-center">
                       <p className="text-3xl font-bold tracking-tight mb-1" style={{ color: s.color }}>{s.v}</p>
                       <p className="text-xs font-semibold text-[var(--color-text-primary)]">{s.l}</p>
-                      <p className="text-[10px] text-[var(--color-text-tertiary)] mt-0.5">{s.sub}</p>
+                      <p className="text-xs text-[var(--color-text-tertiary)] mt-0.5">{s.sub}</p>
                     </div>
                   ))}
                 </div>
@@ -1330,7 +1252,7 @@ export default function BridgeJobsCaseStudy() {
                   const Icon = item.icon;
                   return (
                     <Item key={item.t}>
-                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full">
+                      <div className="rounded-xl border border-[var(--color-border)] overflow-hidden h-full bg-[var(--color-bg-elevated)]">
                         <div className="p-6">
                           <div className="flex items-center gap-3 mb-3">
                             <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: item.color, backgroundColor: item.color + '12' }}>0{i + 1}</span>
@@ -1339,7 +1261,7 @@ export default function BridgeJobsCaseStudy() {
                             </div>
                           </div>
                           <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{item.t}</p>
-                          <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{item.d}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{item.d}</p>
                         </div>
                       </div>
                     </Item>
@@ -1348,9 +1270,9 @@ export default function BridgeJobsCaseStudy() {
               </Stagger>
 
               {/* What I owned vs what AI handled */}
-              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+              <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                 <div className="px-5 py-3 bg-[var(--color-bg)] border-b border-[var(--color-border)]">
-                  <p className="text-[10px] font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Division of labor &mdash; designer + agentic AI</p>
+                  <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-widest">Division of labor &mdash; designer + agentic AI</p>
                 </div>
                 <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
                   <div className="p-5">
@@ -1362,7 +1284,7 @@ export default function BridgeJobsCaseStudy() {
                       {['Product strategy & scope definition', 'Information architecture for 4 roles', 'Design system tokens & specifications', 'UX flows & interaction patterns', 'Visual hierarchy & layout decisions', '9 custom AI skills for quality control'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
                           <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                          <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
                     </div>
@@ -1376,26 +1298,21 @@ export default function BridgeJobsCaseStudy() {
                       {['TypeScript implementation', 'Prisma ORM & database queries', '13 ATS API client integrations', 'Next.js routing & server components', 'Cron job & sync engine logic', 'Test coverage & error handling'].map((item) => (
                         <div key={item} className="flex items-start gap-2">
                           <IconCheck className="text-[var(--color-accent)] shrink-0 mt-0.5" />
-                          <p className="text-[11px] text-[var(--color-text-secondary)]">{item}</p>
+                          <p className="text-sm text-[var(--color-text-secondary)]">{item}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ REFLECTION ━━━ */}
-          <Reveal>
-            <section>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-xs font-mono font-medium text-[var(--color-accent)] bg-[var(--color-mustard-soft)] px-2.5 py-0.5 rounded">Reflection</span>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide">Lessons learned</p>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-8 leading-snug">What I&apos;d do differently next time</h2>
+        <SectionReveal className="bg-[var(--color-bg-elevated)] pt-20 md:pt-28 pb-20 md:pb-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+              <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Reflection · Lessons learned</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance mb-8">What I&apos;d do differently next time</h2>
 
               <div className="grid sm:grid-cols-2 gap-4 mb-6">
                 {[
@@ -1404,7 +1321,7 @@ export default function BridgeJobsCaseStudy() {
                 ].map((r) => {
                   const Icon = r.icon;
                   return (
-                    <div key={r.num} className="rounded-xl border border-[var(--color-border)] overflow-hidden">
+                    <div key={r.num} className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-elevated)]">
                       <div className="p-5">
                         <div className="flex items-center gap-3 mb-3">
                           <span className="text-xs font-mono font-medium px-2 py-0.5 rounded" style={{ color: r.color, backgroundColor: r.color + '12' }}>{r.num}</span>
@@ -1413,7 +1330,7 @@ export default function BridgeJobsCaseStudy() {
                           </div>
                         </div>
                         <p className="text-sm font-semibold text-[var(--color-text-primary)] mb-2">{r.title}</p>
-                        <p className="text-[11px] text-[var(--color-text-secondary)] leading-relaxed">{r.desc}</p>
+                        <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{r.desc}</p>
                       </div>
                     </div>
                   );
@@ -1421,27 +1338,27 @@ export default function BridgeJobsCaseStudy() {
               </div>
 
               <div className="rounded-lg bg-[var(--color-bg)] border border-[var(--color-border)] px-4 py-3">
-                <p className="text-xs text-[var(--color-text-tertiary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The bigger takeaway:</span> The designer-developer gap isn&apos;t closing because designers are learning to code. It&apos;s closing because AI lets designers express intent at a level of specificity that produces engineering-quality output. The design system was the bridge.</p>
+                <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed"><span className="font-medium text-[var(--color-text-secondary)]">The bigger takeaway:</span> The designer-developer gap isn&apos;t closing because designers are learning to code. It&apos;s closing because AI lets designers express intent at a level of specificity that produces engineering-quality output. The design system was the bridge.</p>
               </div>
-            </section>
-          </Reveal>
-
-          <Divider />
+            </div>
+        </SectionReveal>
 
           {/* ━━━ CTA ━━━ */}
-          <Reveal>
-            <section className="text-center">
-              <p className="text-lg md:text-xl text-[var(--color-text-secondary)] mb-6">Want to see Bridge Jobs live?</p>
+        <SectionReveal className="bg-[var(--color-powder)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 text-center">
+              <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight text-balance mb-8">Want to see Bridge Jobs live?</h2>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="https://jobs.brdg.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200">
                   Visit jobs.brdg.app <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6m0 0v6m0-6L10 14" /></svg>
                 </a>
                 <Link href="/work" className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200">Back to all work</Link>
               </div>
-            </section>
-          </Reveal>
-
-        </article>
+              <p className="mt-6 text-[var(--color-text-secondary)]">
+                Want something like this for your team?{' '}
+                <Link href="/#contact" className="font-medium text-[var(--color-text-primary)] underline decoration-2 decoration-[var(--color-mustard)] underline-offset-4 hover:decoration-[var(--color-accent)] transition-colors">Get in touch</Link>
+              </p>
+            </div>
+        </SectionReveal>
       </main>
       <Footer />
     </>
