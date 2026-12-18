@@ -12,6 +12,32 @@ export const companies = [
 // `summary` is the short text shown on cards; `description` is used for search and sharing
 export const projects = [
   {
+    slug: 'bridge-os',
+    company: 'Bridge',
+    name: 'Bridge OS',
+    summary:
+      'The replacement for Bridge’s core product: the old app split into mini apps, with one front door, new logic and faster pages.',
+    image: {
+      src: '/case-studies/bridge-os/activity.jpg',
+      alt: 'The Bridge OS Activity page, showing what is new across a person’s network',
+    },
+    title: 'Bridge OS — Replacing Bridge’s Core Product',
+    category: 'Product Design · Front-End Development · AI-Assisted Development',
+    timeline: 'Mar 2026 — Present',
+    description:
+      'Bridge’s original app had never been rebuilt. I designed and built its replacement: the core split into mini apps, one front door, and new logic underneath.',
+    stats: [
+      { value: '13', label: 'Apps, One Front Door' },
+      { value: '1', label: 'Designer and Builder' },
+      { value: '~30', label: 'Screens' },
+      { value: '9', label: 'Months' },
+    ],
+    tags: ['Product Design', 'Information Architecture', 'Design Systems', 'Next.js', 'AI-Assisted Development'],
+    status: 'Live',
+    url: 'os.brdg.app',
+    gradient: 'from-[var(--color-powder)] to-[var(--color-powder-strong)]',
+  },
+  {
     slug: 'bridge-design-system',
     company: 'Bridge',
     name: 'Bridge Design System',

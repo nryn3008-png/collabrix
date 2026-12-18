@@ -15,7 +15,7 @@ export default function SelectedWork() {
               Selected work
             </h2>
             <p className="text-lg text-[var(--color-text-secondary)] max-w-2xl">
-              A design system and two products I designed and built end to end. All three are live.
+              Bridge’s core product, its design system and a job board. I designed and built all three, and all three are live.
             </p>
           </div>
           <Link
@@ -37,7 +37,7 @@ export default function SelectedWork() {
         </div>
 
         <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {projects.map((project) => (
+          {projects.slice(0, 3).map((project) => (
             <StaggerItem key={project.slug} className="h-full">
               <ProjectCard project={project} compact />
             </StaggerItem>

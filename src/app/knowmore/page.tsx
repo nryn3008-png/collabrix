@@ -309,13 +309,20 @@ export default function KnowMore() {
                   </p>
                 </HeroItem>
                 <HeroItem>
-                  <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                     <a
                       href="/aman-soni-resume.pdf"
                       download
                       className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-[var(--color-text-primary)] bg-[var(--color-mustard)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
                     >
                       Download resume (PDF)
+                    </a>
+                    <a
+                      href="/aman-soni-cover-letter.pdf"
+                      download
+                      className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium whitespace-nowrap text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-colors duration-200"
+                    >
+                      Download cover letter (PDF)
                     </a>
                     <Link
                       href="/work"
