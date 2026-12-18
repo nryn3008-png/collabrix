@@ -53,7 +53,7 @@ const experiences: Experience[] = [
       'Built Bridge\u2019s design system in code: 50+ components in one package that any Bridge app can install, so they all look and behave the same',
       'Wrote the design handbook that documents it, and built an MCP server so AI agents can look up the rules, plan screens and check their own code against the system',
       'Designed and shipped 100+ features, including a full app revamp and a redesign of the core introduction flow, working closely with the CEO and engineers',
-      'Built two standalone products from scratch: Bridge Jobs, a talent board with 13 ATS integrations, and Bridge Perks Portal, a members-only marketplace with 400+ vendor perks',
+      'Built two standalone products from scratch: Bridge Jobs, a job board that collects openings from 15 hiring tools, and Bridge Perks Portal, a members-only marketplace with 400+ vendor perks',
     ],
   },
   {

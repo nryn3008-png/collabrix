@@ -1,7 +1,19 @@
-// `summary` is the short version for the home page; `description` is for /work
+// /work groups projects by company, in this order. Add a company here, then
+// set `company` on its projects to the same name.
+export const companies = [
+  {
+    name: 'Bridge',
+    role: 'Product Designer',
+    period: 'Dec 2023 to now',
+    about: 'Software for venture networks: introductions, fundraising, jobs and perks.',
+  },
+];
+
+// `summary` is the short text shown on cards; `description` is used for search and sharing
 export const projects = [
   {
     slug: 'bridge-design-system',
+    company: 'Bridge',
     name: 'Bridge Design System',
     summary:
       'A design system Bridge\u2019s apps install and AI agents can ask: a component package, a public handbook and a server that checks an agent\u2019s code.',
@@ -34,6 +46,7 @@ export const projects = [
   },
   {
     slug: 'bridge-jobs',
+    company: 'Bridge',
     name: 'Bridge Jobs',
     summary:
       'A job board for venture capital networks. It brings openings from every portfolio company into one place and shows who can introduce you.',
@@ -65,6 +78,7 @@ export const projects = [
   },
   {
     slug: 'bridge-perks-portal',
+    company: 'Bridge',
     name: 'Bridge Perks Portal',
     summary:
       'A members-only marketplace where startup founders find discounts on the tools they already use, with access decided by their work email.',
