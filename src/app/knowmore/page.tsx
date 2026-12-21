@@ -30,6 +30,7 @@ interface Experience {
   summary: string;
   metrics?: { value: string; label: string }[];
   points: string[];
+  groups?: { title: string; points: string[] }[];
 }
 
 const experiences: Experience[] = [
@@ -41,23 +42,50 @@ const experiences: Experience[] = [
     isCurrent: true,
     showProjects: true,
     summary:
-      'I own product design from start to finish: research, UX strategy, design systems, visual design and production front-end code.',
+      'I design the product and I build it. At Bridge I\u2019ve shipped three products end to end, the design system they run on, and the tools that let AI agents use Bridge and build with it.',
     metrics: [
-      { value: '3', label: 'products designed and built end to end' },
-      { value: '59', label: 'design system components, 45 in use in the core product' },
-      { value: '16,000+', label: 'open jobs on Bridge Jobs, from 7 venture networks' },
+      { value: '3', label: 'products built end to end' },
+      { value: '2', label: 'MCP servers built for AI agents' },
+      { value: '100+', label: 'features shipped' },
     ],
-    points: [
-      'Designed and built Bridge OS, the replacement for Bridge\u2019s core product. The original had never been rebuilt and had become slow and crowded. I split it into mini apps with one front door and rewrote it with AI coding tools, as the only designer and builder',
-      'Rebuilt introductions as a table with details in a side panel, one search for people and companies, and the network, outcomes and profile pages. Suggestions now come from who each person says they want to meet',
-      'Made it fast: data is kept on the device and refreshed in the background, and only changes are fetched. One page went from about 560 requests to a few',
-      'Built an MCP server and a machine-readable view of the site, so a customer\u2019s AI agent can ask Bridge OS directly: 16 read-only lookups that work with Claude, ChatGPT and Cursor',
-      'Designed and built the phone version, and a new signup flow that works for every Bridge app',
-      'Built Bridge\u2019s design system in code: 59 components in one package that any Bridge app installs, so the apps look and behave the same. 45 are in use in Bridge OS',
-      'Wrote the public design handbook that documents it, and built an MCP server so AI agents can look up the rules, plan screens and check their own code against the system',
-      'Designed and built Bridge Jobs, a job board that venture funds give their portfolio companies. It collects openings from 15 hiring tools, and three funds were onboarded onto it',
-      'Designed and built Bridge Perks Portal, a members-only perks marketplace. I designed what people without access see, and six or seven of them asked for access and became paying customers',
-      'Shipped 100+ features in the earlier product, including a redesign of the core introduction flow, working closely with the CEO and engineers',
+    points: [],
+    groups: [
+      {
+        title: 'Products I shipped',
+        points: [
+          'Bridge OS, the replacement for Bridge\u2019s core product. The original had never been rebuilt and had become slow and crowded. I split it into mini apps with one front door and rewrote it, as the only designer and builder',
+          'Inside Bridge OS: introductions as a table with a side panel, one search for people and companies, the network, outcomes and profile pages, suggestions based on who each person wants to meet, and a phone version',
+          'A new signup flow that works for every Bridge app',
+          'Bridge Jobs, a job board that venture funds give their portfolio companies. It collects openings from 15 hiring tools, and three funds were onboarded onto it',
+          'Bridge Perks Portal, a members-only perks marketplace. I designed what people without access see, and six or seven of them asked for access and became paying customers',
+          '100+ features in the original product, including a redesign of the core introduction flow, working closely with the CEO and engineers',
+        ],
+      },
+      {
+        title: 'Built for AI agents',
+        points: [
+          'An MCP server for Bridge OS, so a customer\u2019s AI agent can look up their network without opening Bridge: 16 read-only lookups that work with Claude, ChatGPT and Cursor',
+          'A machine-readable view of Bridge OS, so an agent that arrives at the site can learn what Bridge does and how to use it',
+          'An MCP server for the design system, with 13 tools: an agent can look up the rules, plan a screen, find the right component and check its own code',
+          'Job collection for Bridge Jobs that an AI agent runs every week across the hiring tools',
+          'I build with Claude Code as my coding agent: I make the design decisions and review the results',
+        ],
+      },
+      {
+        title: 'Design system',
+        points: [
+          'Built Bridge\u2019s design system in code, beyond Figma: 59 components in one package that any Bridge app installs',
+          'Wrote the public handbook that documents every component, pattern and rule',
+          'Moved three apps onto it: Bridge OS, Directories and Portfolio',
+        ],
+      },
+      {
+        title: 'Speed and reliability',
+        points: [
+          'Made Bridge OS fast: data is kept on the device and refreshed in the background, and only changes are fetched. One page went from about 560 requests to a few',
+          'Every part of a screen says when it\u2019s loading, empty or failed, and offers a way to try again',
+        ],
+      },
     ],
   },
   {
@@ -258,11 +286,24 @@ function ExperienceRow({ exp }: { exp: Experience }) {
           </dl>
         )}
 
-        <ul className="mt-6 space-y-3 list-disc list-outside pl-5 marker:text-[var(--color-mustard)] text-[var(--color-text-secondary)] leading-relaxed">
-          {exp.points.map((point) => (
-            <li key={point}>{point}</li>
-          ))}
-        </ul>
+        {exp.points.length > 0 && (
+          <ul className="mt-6 space-y-3 list-disc list-outside pl-5 marker:text-[var(--color-mustard)] text-[var(--color-text-secondary)] leading-relaxed">
+            {exp.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        )}
+
+        {exp.groups?.map((group) => (
+          <div key={group.title} className="mt-8">
+            <h4 className="text-base font-semibold text-[var(--color-text-primary)]">{group.title}</h4>
+            <ul className="mt-3 space-y-3 list-disc list-outside pl-5 marker:text-[var(--color-mustard)] text-[var(--color-text-secondary)] leading-relaxed">
+              {group.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
         {exp.showProjects && (
           <>
