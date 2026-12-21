@@ -66,15 +66,31 @@ function Band({
   );
 }
 
-function Shot({ file, alt, caption, crop = false }: { file: string; alt: string; caption: string; crop?: boolean }) {
+function Shot({
+  file,
+  alt,
+  caption,
+  crop = false,
+  base = IMG,
+  w,
+  h,
+}: {
+  file: string;
+  alt: string;
+  caption: string;
+  crop?: boolean;
+  base?: string;
+  w?: number;
+  h?: number;
+}) {
   return (
     <figure>
       <div className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
         <Image
-          src={`${IMG}/${file}`}
+          src={`${base}/${file}`}
           alt={alt}
-          width={crop ? 1500 : 1800}
-          height={crop ? 1000 : 1125}
+          width={w ?? (crop ? 1500 : 1800)}
+          height={h ?? (crop ? 1000 : 1125)}
           sizes="(min-width: 1120px) 1056px, 92vw"
           className="w-full h-auto"
         />
@@ -104,9 +120,9 @@ function Strong({ children }: { children: React.ReactNode }) {
 /* ─── Content ─── */
 
 const heroNumbers = [
-  { value: '45 of 59', label: 'components in use in Bridge OS, the core product' },
-  { value: '12', label: 'app codebases reviewed before I designed anything' },
-  { value: '15–20', label: 'days to build the core, working alone' },
+  { value: '3', label: 'apps run on it fully: Bridge OS, Directories and Portfolio' },
+  { value: '59', label: 'components in one package, 45 of them in use in Bridge OS' },
+  { value: '13', label: 'tools an AI agent can ask, from planning a screen to checking its code' },
 ];
 
 const problemNumbers = [
@@ -141,8 +157,8 @@ const research = [
     text: 'It was made before we built with AI, and showed what had already been decided.',
   },
   {
-    title: 'Studied another team’s system',
-    text: 'Oration’s public handbook showed how one source could serve people and AI agents. I followed its structure and method, and kept Bridge’s own look and rules.',
+    title: 'Looked at public design systems',
+    text: 'Before starting, I read how other teams publish and organise theirs, to see what a good one covers. Bridge’s structure, rules and components are its own.',
   },
 ];
 
@@ -205,12 +221,12 @@ const reflections = [
     text: 'An agent can move most of an app onto the system, but it misses things. Someone has to stay in the loop.',
   },
   {
-    title: 'Designing for two readers is harder than for one',
-    text: 'Building for people and agents together caused most of the back and forth. What worked was deciding how an agent would use it, then making that clear to people too.',
+    title: 'Next time, I’d start with the agent',
+    text: 'Most of the building is done by agents, with a person directing. I began by assuming people would find their way and agents would follow. It was the other way round, and understanding how agents read and use a system took the most time. I’d still design for people, but I’d work out the agent’s side first.',
   },
   {
-    title: 'Next time I’d survey every app more slowly',
-    text: 'I did look at all of them, but in a rush. Starting with the base components and a slower review would have saved rework.',
+    title: 'A design system can live beyond Figma',
+    text: 'This project taught me how a design system is built when the team no longer works from design files. The components, the rules and the guidance live in code, and MCP tools let an agent use them directly. It’s where I think design systems are heading.',
   },
 ];
 
@@ -241,13 +257,14 @@ export default function BridgeDesignSystemCaseStudy() {
                   Bridge design system · Product designer, working alone · 2026
                 </p>
                 <h1 className="text-4xl sm:text-5xl xl:text-6xl font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.03em] text-balance max-w-4xl">
-                  One design system that people and AI agents can both build with
+                  A design system built beyond Figma, for people and AI agents
                 </h1>
               </HeroItem>
               <HeroItem>
                 <p className="mt-6 text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
                   We were building Bridge’s apps with AI, with no screens and no handoffs, and every app came out
-                  looking different. I built a design system the apps install and AI agents can ask, so engineers no
+                  looking different. I built a design system that lives in code, not in a design file. The apps install
+                  it and AI agents can ask it, so engineers no
                   longer have to decide which button to use.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -304,7 +321,8 @@ export default function BridgeDesignSystemCaseStudy() {
                 fundraising, jobs, perks and more.
               </p>
               <p>
-                We built them with AI. That made building fast, but it removed the usual steps. There were no design
+                We built them with AI agents: coding assistants, such as Claude Code, that write the interface from an
+                engineer’s description. That made building fast, but it removed the usual steps. There were no design
                 screens and no handoffs, so engineers had no direction on which button, table or component to use.
               </p>
               <p>
@@ -648,10 +666,22 @@ export default function BridgeDesignSystemCaseStudy() {
         <Band
           tone="white"
           label="Final design"
-          title="What shipped"
-          intro="59 components, 20 patterns and 8 page templates, each with its own page. Every example in the handbook is the real component."
+          title="The system is the design work"
+          intro="Organising a design system so that a team and its agents can both use it is the design work. It holds 59 components, 20 patterns and 8 page templates, each with its own page, and every example in the handbook is the real component."
         >
           <div className="space-y-14">
+            <div className="grid lg:grid-cols-2 gap-x-10 gap-y-14">
+              <Shot
+                file="components.jpg"
+                alt="The handbook’s All components page: a search box, filters for level, category and status, and a card for each component with one line on what it’s for"
+                caption="All 59 components, each with one line on what it’s for, its level and how settled it is."
+              />
+              <Shot
+                file="type.jpg"
+                alt="The Typography page in the handbook: the Mulish typeface, its four weights and what each weight is used for"
+                caption="Type: one typeface on one ladder of sizes, and each weight has one job."
+              />
+            </div>
             <Shot
               file="button.jpg"
               alt="The Button page in the handbook, showing its status, where it’s used and six variants"
@@ -697,8 +727,9 @@ export default function BridgeDesignSystemCaseStudy() {
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-5">For engineers</h3>
                 <Dots
                   items={[
-                    'They no longer decide which component to use. They describe what they need, and their agent gets the right part and its code from the handbook',
-                    'Engineers I asked said it helped: they don’t have to think about the interface now',
+                    'They no longer think about which component goes where, which button to use or how a screen is laid out. The base layout and the shape of a screen are already decided',
+                    'Their agents don’t have to work it out either. The handbook answers them directly, with the right part and its code',
+                    'Finding the right way to show a piece of data used to take them hours. Now it’s quick',
                     'A change to a button is made once, in the package, and apps get it when they update',
                   ]}
                 />
@@ -707,20 +738,23 @@ export default function BridgeDesignSystemCaseStudy() {
                 <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-5">For the product</h3>
                 <Dots
                   items={[
-                    'Bridge OS runs on it: 45 of the 59 components are in use there',
-                    'Directories and Portfolio are being moved',
+                    'Three apps run on it fully: Bridge OS, Directories and Portfolio',
+                    <>
+                      45 of the 59 components are in use in{' '}
+                      <Link href="/work/bridge-os" className={linkClass}>
+                        Bridge OS
+                      </Link>
+                      , the core product
+                    </>,
+                    'Those apps now look and behave like one product, because they share the same parts',
                   ]}
                 />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-5">Still open</h3>
-                <Dots
-                  items={[
-                    'Most apps haven’t moved yet, and each move needs a person',
-                    '14 components weren’t in use in any app at the last count',
-                    'I haven’t measured the time saved yet',
-                  ]}
-                />
+                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-3">What’s next</h3>
+                <p className="text-[var(--color-text-secondary)] leading-relaxed">
+                  The remaining apps move over once the team’s current work on sign-in is done.
+                </p>
               </div>
             </div>
             <Shot
@@ -730,10 +764,28 @@ export default function BridgeDesignSystemCaseStudy() {
               caption="The handbook keeps its own count of which components are really in use. The button appears in 51 Bridge OS files."
             />
           </div>
+          <div className="mt-16">
+            <Shot
+              base="/case-studies/bridge-os"
+              file="intros.jpg"
+              w={1280}
+              h={764}
+              alt="The introductions page in Bridge OS: a table of introductions with tabs, filters and status tags, all built from the design system’s components"
+              caption="The system in a product: the introductions page in Bridge OS, built from its table, tabs, tags and buttons. Shown with sample data."
+            />
+            <p className="mt-6 text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
+              The agent server described here is for people building Bridge. Bridge OS has a separate one that lets
+              customers’ AI agents look up their network, covered in the{' '}
+              <Link href="/work/bridge-os" className={linkClass}>
+                Bridge OS case study
+              </Link>
+              .
+            </p>
+          </div>
         </Band>
 
         {/* ━━━ Reflection ━━━ */}
-        <Band tone="white" label="Reflection" title="What I’d do differently">
+        <Band tone="white" label="Reflection" title="What I learned">
           <div className="grid md:grid-cols-2 gap-6">
             {reflections.map((r) => (
               <div key={r.title} className="rounded-2xl border border-[var(--color-border)] p-7">

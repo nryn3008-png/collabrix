@@ -47,7 +47,7 @@ export const projects = [
       src: '/case-studies/bridge-design-system/home.jpg',
       alt: 'The Bridge handbook home page, titled Bridge design system',
     },
-    title: 'Bridge Design System — Built for People and AI Agents',
+    title: 'Bridge Design System — Built Beyond Figma, for People and AI Agents',
     category: 'Design Systems · Product Design · Front-End Development',
     timeline: 'Oct 2026 — Present',
     description:
@@ -56,7 +56,7 @@ export const projects = [
       { value: '59', label: 'Components' },
       { value: '45', label: 'In Use in Bridge OS' },
       { value: '13', label: 'Tools for AI Agents' },
-      { value: '12', label: 'Apps Reviewed' },
+      { value: '3', label: 'Apps Running on It' },
     ],
     tags: [
       'Design Systems',
