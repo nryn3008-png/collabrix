@@ -45,7 +45,7 @@ export default function Header() {
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -56,6 +56,13 @@ export default function Header() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="/ihumane"
+              aria-current={pathname.startsWith('/ihumane') ? 'page' : undefined}
+              className="text-sm font-medium px-4 py-2 text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] aria-[current=page]:border-[var(--color-text-primary)] transition-colors duration-200"
+            >
+              ihumane.ai
+            </a>
             <a
               href={isHome ? '#contact' : '/#contact'}
               className="text-sm font-medium px-4 py-2 bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
@@ -109,6 +116,13 @@ export default function Header() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="/ihumane"
+                className="inline-flex justify-center text-base font-medium px-4 py-3 text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] transition-colors duration-200 mt-2"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                ihumane.ai
+              </a>
               <a
                 href={isHome ? '#contact' : '/#contact'}
                 className="inline-flex justify-center text-base font-medium px-4 py-3 bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200 mt-2"
