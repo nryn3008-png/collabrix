@@ -95,7 +95,8 @@ export default function TeachingPage() {
               </HeroItem>
               <HeroItem>
                 <p className="mt-6 text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
-                  I teach UX design to second-year students alongside my work at Bridge. This page covers
+                  I teach UX design to second-year students alongside my work as a product
+                  designer. This page covers
                   Fundamentals of UX design, their first course in the subject: what I taught, in what order, and
                   what changed for them.
                 </p>

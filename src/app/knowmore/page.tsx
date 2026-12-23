@@ -38,12 +38,11 @@ const experiences: Experience[] = [
   {
     role: 'AI-native Product Designer',
     company: 'Bridge',
-    duration: 'Dec 2023 to now',
+    duration: 'Dec 2023 to Dec 2026',
     location: 'India, remote',
-    isCurrent: true,
     showProjects: true,
     summary:
-      'I design the product and I build it. At Bridge I\u2019ve shipped three products end to end, the design system they run on, and the tools that let AI agents use Bridge and build with it.',
+      'I designed the product and I built it. At Bridge I shipped three products end to end, the design system they run on, and the tools that let AI agents use Bridge and build with it.',
     metrics: [
       { value: '3', label: 'products built end to end' },
       { value: '2', label: 'MCP servers built for AI agents' },
@@ -95,7 +94,7 @@ const experiences: Experience[] = [
     duration: 'Sep 2026 to now',
     location: 'Indore, India',
     isCurrent: true,
-    summary: 'I teach UX design to second-year students alongside my work at Bridge, and have conducted three courses.',
+    summary: 'I teach UX design to second-year students alongside my work as a product designer, and have conducted three courses.',
     points: [],
     groups: [
       {

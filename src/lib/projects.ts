@@ -4,7 +4,7 @@ export const companies = [
   {
     name: 'Bridge',
     role: 'AI-native Product Designer',
-    period: 'Dec 2023 to now',
+    period: 'Dec 2023 to Dec 2026',
     about: 'Software for venture networks: introductions, fundraising, jobs and perks.',
   },
 ];
@@ -23,7 +23,7 @@ export const projects = [
     },
     title: 'Bridge OS — Replacing Bridge’s Core Product',
     category: 'Product Design · Front-End Development · AI-Assisted Development',
-    timeline: 'Mar 2026 — Present',
+    timeline: 'Mar 2026 — Dec 2026',
     description:
       'Bridge’s original app had never been rebuilt. I designed and built its replacement: the core split into mini apps, one front door, and new logic underneath.',
     stats: [
@@ -49,7 +49,7 @@ export const projects = [
     },
     title: 'Bridge Design System — Built Beyond Figma, for People and AI Agents',
     category: 'Design Systems · Product Design · Front-End Development',
-    timeline: 'Oct 2026 — Present',
+    timeline: 'Oct 2026 — Dec 2026',
     description:
       'We were building Bridge\u2019s apps with AI, with no screens or handoffs, and every app looked different. I built a design system the apps install and AI agents can ask, so engineers no longer have to decide which button to use.',
     stats: [
@@ -82,7 +82,7 @@ export const projects = [
     },
     title: 'Bridge Jobs — A Jobs Page for Venture Funds',
     category: 'Product Design · Front-End Development · AI-Assisted Development',
-    timeline: 'Feb 2026 — Present',
+    timeline: 'Feb 2026 — Dec 2026',
     description:
       'Funds usually pay a separate provider so their portfolio companies can show open jobs. I designed and built a job board that does it inside Bridge, collects every company’s jobs automatically, and shows who can introduce you.',
     stats: [
