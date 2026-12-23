@@ -95,7 +95,7 @@ const experiences: Experience[] = [
     location: 'Indore, India',
     isCurrent: true,
     summary: 'I teach UX design to second-year students alongside my work as a product designer, and have conducted three courses.',
-    points: [],
+    points: ['Courses: Fundamentals of UX design, Contextual enquiry, and Sahrudayata and Sadharanikaran'],
     groups: [
       {
         title: 'Course: Fundamentals of UX design',
@@ -106,7 +106,7 @@ const experiences: Experience[] = [
         ],
       },
     ],
-    more: { href: '/teaching', label: 'Learn more about the course' },
+    more: { href: '/teaching', label: 'Learn more about the courses' },
   },
   {
     role: 'Jury Member, Design Reviews',

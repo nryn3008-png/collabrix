@@ -91,6 +91,24 @@ const parts = [
   },
 ];
 
+const courses = [
+  {
+    name: 'Fundamentals of UX design',
+    about: 'What an experience is, how digital interfaces work, and how to explain a design. The students’ first UX course.',
+    detail: true,
+  },
+  {
+    name: 'Contextual enquiry',
+    about: 'A research method: watching and talking to people in the place where they do the thing you’re designing for.',
+    detail: false,
+  },
+  {
+    name: 'Sahrudayata and Sadharanikaran',
+    about: 'Two ideas from Indian communication theory: a shared feeling between people, and how a message becomes common to the one who gives it and the one who receives it.',
+    detail: false,
+  },
+];
+
 /* ─── Page ─── */
 
 export default function TeachingPage() {
@@ -124,19 +142,50 @@ export default function TeachingPage() {
               <HeroItem>
                 <p className="mt-6 text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
                   I teach UX design to second-year students alongside my work as a product
-                  designer. This page covers
-                  Fundamentals of UX design, their first course in the subject: what I taught, in what order, and
-                  what changed for them.
+                  designer. I’ve conducted three courses. This page
+                  covers the first, Fundamentals of UX design, in detail: what I taught, in what order, and what
+                  changed for them.
                 </p>
               </HeroItem>
             </HeroReveal>
           </div>
         </section>
 
-        {/* ━━━ The course ━━━ */}
-        <SectionReveal className="bg-[var(--color-bg-elevated)] py-20 md:py-28">
+        {/* ━━━ Courses ━━━ */}
+        <SectionReveal className="bg-[var(--color-bg)] py-20 md:py-28">
           <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
-            <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Course</p>
+            <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Courses</p>
+            <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance">
+              Three courses for second-year students
+            </h2>
+            <ol className="mt-12 grid md:grid-cols-3 gap-6">
+              {courses.map((course, i) => (
+                <li
+                  key={course.name}
+                  className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7 flex flex-col"
+                >
+                  <p className="text-sm font-medium text-[var(--color-text-secondary)]">Course {i + 1}</p>
+                  <h3 className="mt-2 text-xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                    {course.name}
+                  </h3>
+                  <p className="mt-3 text-[var(--color-text-secondary)] leading-relaxed">{course.about}</p>
+                  {course.detail && (
+                    <p className="mt-auto pt-5">
+                      <a href="#fundamentals" className={linkClass}>
+                        See the course ↓
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </SectionReveal>
+
+        {/* ━━━ The course ━━━ */}
+        <SectionReveal id="fundamentals" className="scroll-mt-20 bg-[var(--color-bg-elevated)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+            <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Course 1, in detail</p>
             <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance">
               Fundamentals of UX design
             </h2>
