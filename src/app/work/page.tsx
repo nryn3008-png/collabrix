@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { HeroReveal, HeroItem } from '@/lib/motion';
 import ProjectCard from '@/components/ProjectCard';
-import { companies, projects } from '@/lib/projects';
+import { companies, projects, upcoming } from '@/lib/projects';
 
 export default function Work() {
   return (
@@ -41,7 +41,8 @@ export default function Work() {
 
             {companies.map((company) => {
               const items = projects.filter((p) => p.company === company.name);
-              if (items.length === 0) return null;
+              const soon = upcoming.filter((p) => p.company === company.name);
+              if (items.length === 0 && soon.length === 0) return null;
               return (
                 <section key={company.name} aria-labelledby={`company-${company.name}`} className="mt-10 md:mt-12">
                   <HeroItem>
@@ -63,6 +64,16 @@ export default function Work() {
                   {items.map((project) => (
                     <HeroItem key={project.slug} className="mb-6 last:mb-0">
                       <ProjectCard project={project} />
+                    </HeroItem>
+                  ))}
+                  {soon.map((project) => (
+                    <HeroItem key={project.name} className="mb-6 last:mb-0">
+                      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-dashed border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] p-6 md:p-7">
+                        <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                          {project.name}
+                        </h3>
+                        <p className="text-sm font-medium text-[var(--color-text-secondary)]">Case study coming soon</p>
+                      </div>
                     </HeroItem>
                   ))}
                 </section>

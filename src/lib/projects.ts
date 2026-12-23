@@ -7,6 +7,22 @@ export const companies = [
     period: 'Dec 2023 to Dec 2026',
     about: 'Software for venture networks: introductions, fundraising, jobs and perks.',
   },
+  {
+    name: 'Quantive',
+    role: 'Product Designer',
+    period: 'Jun 2022 to Nov 2023',
+    about: 'Software for setting and tracking OKRs, formerly Gtmhub.',
+  },
+];
+
+// Projects whose case study isn't written yet. /work shows them as a
+// placeholder card with no link. When the case study exists, move the entry
+// into `projects` below and delete it here.
+export const upcoming = [
+  {
+    company: 'Quantive',
+    name: 'Watch OKR functionality for team OKRs',
+  },
 ];
 
 // `summary` is the short text shown on cards; `description` is used for search and sharing
