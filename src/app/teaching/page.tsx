@@ -1,9 +1,37 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SectionReveal, HeroReveal, HeroItem } from '@/lib/motion';
+
+const photos = [
+  {
+    file: 'lecture.jpg',
+    w: 1205,
+    h: 1600,
+    position: 'object-[50%_27%]',
+    alt: 'A session in a classroom: a persona on a large screen, with its goals, pains and motivations, and three students watching from a table',
+    caption: 'In a session on personas: who the person is, their goals, their pains and what motivates them.',
+  },
+  {
+    file: 'students-working.jpg',
+    w: 1600,
+    h: 1200,
+    position: 'object-center',
+    alt: 'A student writing the steps of a hospital visit on a glass board while three others sit on the floor with paper and cutting mats, and storyboards pinned to the wall',
+    caption: 'Students mapping a hospital visit step by step, with their storyboards on the wall behind.',
+  },
+  {
+    file: 'research-walls.jpg',
+    w: 1600,
+    h: 1200,
+    position: 'object-center',
+    alt: 'Five people standing in front of display boards covered with handwritten research notes and sticky notes, one board per topic',
+    caption: 'The research on display, one board per topic: traffic and parking, admission and checkout, pharmacy and diagnostics, and the person who comes along with a patient.',
+  },
+];
 
 const linkClass =
   'font-medium text-[var(--color-text-primary)] underline decoration-[var(--color-mustard)] decoration-2 underline-offset-4 hover:decoration-[var(--color-text-primary)] transition-colors';
@@ -128,6 +156,31 @@ export default function TeachingPage() {
                 </li>
               ))}
             </ol>
+
+            <h3 className="mt-20 text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+              In the classroom
+            </h3>
+            <p className="mt-3 text-lg text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
+              Students didn’t only listen. They studied a real experience, a visit to a hospital, and put what they
+              found on the wall.
+            </p>
+            <div className="mt-10 grid md:grid-cols-3 gap-6">
+              {photos.map((photo) => (
+                <figure key={photo.file}>
+                  <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg)]">
+                    <Image
+                      src={`/teaching/${photo.file}`}
+                      alt={photo.alt}
+                      width={photo.w}
+                      height={photo.h}
+                      sizes="(min-width: 768px) 352px, 92vw"
+                      className={`w-full h-full object-cover ${photo.position}`}
+                    />
+                  </div>
+                  <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </SectionReveal>
 
