@@ -79,6 +79,7 @@ Case study pages define local SVG icon components (stroke-style, `currentColor`)
 
 - **WhatIDo tiles**: each tile shows real work (a Bridge Jobs flow, the Bridge palette, this site's tokens, live pages) instead of an icon
 - **HowIWork process**: one product carried through five steps. Desktop has a sticky picture that follows the step in the middle of the screen; below `lg` each step shows its own picture
+- **Scroll cue**: `ScrollCue` in the root layout shows a "Scroll" pill on the first screen of every page (gone once the person scrolls) and a "Back to top" pill near the end. Don't add per-page versions
 - **FAQ accordion**: Single-item-open pattern with `AnimatePresence` for expand/collapse
 - **Card hover effect**: `.card-hover-effect` class in globals.css applies gradient overlay + grain texture on hover
 - **Hero showcase**: `Hero` holds a `design`/`build` mode (headline words on hover/tap, buttons in the frame, one autoplay when the frame is first seen). `HeroShowcase` wipes from an SVG wireframe to the real screenshot; the wireframe is drawn on the screenshot's 1440x900 grid, so replacing the image means redrawing it
