@@ -27,6 +27,8 @@ interface Experience {
   location: string;
   isCurrent?: boolean;
   showProjects?: boolean;
+  // Company name as written in src/lib/projects.ts, when it differs from `company`
+  projectsCompany?: string;
   summary: string;
   metrics?: { value: string; label: string }[];
   points: string[];
@@ -135,10 +137,13 @@ const experiences: Experience[] = [
     points: [
       'Led design for Modern Data Stack and Cliff.ai, a business observability platform with KPI dashboards and anomaly detection',
       'Identified 30+ AI use cases and led the design for adding AI to Results, working with leadership to fit it into existing workflows',
+      'Led the design of watching an OKR in Results, requested by Adobe: people can keep up with an OKR without being added to it. From customer calls to launch within a quarter',
       'Worked across four B2B SaaS products for OKRs, KPIs and strategic decisions: Cliff.ai (Signals), Results, Singularity and Modern Data Stack',
       'Helped shape early concepts for Singularity with the leadership team, using customer feedback to improve the product',
       'Managed and mentored two junior designers, reviewing their work and setting design standards',
     ],
+    showProjects: true,
+    projectsCompany: 'Quantive',
   },
   {
     role: 'Industrial Design Intern',
@@ -234,10 +239,13 @@ function JourneyVisual() {
   );
 }
 
-function ProjectLinks() {
+// `company` matches `company` in src/lib/projects.ts
+function ProjectLinks({ company }: { company: string }) {
   return (
     <div className="grid sm:grid-cols-3 gap-4 mt-8">
-      {projects.map((project) => (
+      {projects
+        .filter((project) => project.company === company)
+        .map((project) => (
         <Link
           key={project.slug}
           href={`/work/${project.slug}`}
@@ -326,7 +334,8 @@ function ExperienceRow({ exp }: { exp: Experience }) {
 
         {exp.showProjects && (
           <>
-            <ProjectLinks />
+            <ProjectLinks company={exp.projectsCompany ?? exp.company} />
+            {exp.company === 'Bridge' && (
             <p className="mt-6 text-[var(--color-text-secondary)]">
               The handbook itself is public:{' '}
               <a
@@ -338,6 +347,7 @@ function ExperienceRow({ exp }: { exp: Experience }) {
                 handbook.brdg.app
               </a>
             </p>
+            )}
           </>
         )}
       </div>
