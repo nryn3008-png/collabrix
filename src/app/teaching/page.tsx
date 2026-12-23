@@ -1,0 +1,190 @@
+'use client';
+
+import Link from 'next/link';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { SectionReveal, HeroReveal, HeroItem } from '@/lib/motion';
+
+const linkClass =
+  'font-medium text-[var(--color-text-primary)] underline decoration-[var(--color-mustard)] decoration-2 underline-offset-4 hover:decoration-[var(--color-text-primary)] transition-colors';
+
+function Dots({ items }: { items: React.ReactNode[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item, i) => (
+        <li key={i} className="flex gap-3 text-[var(--color-text-secondary)] leading-relaxed">
+          <span className="mt-[0.6em] w-1.5 h-1.5 rounded-full bg-[var(--color-mustard)] shrink-0" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ─── Content ─── */
+
+const parts = [
+  {
+    step: 'Part 1',
+    title: 'What an experience is',
+    intro:
+      'Before any screen, students looked at experience itself: how people take one in, and what makes it stay with them.',
+    topics: [
+      'How people perceive, remember and recall an experience',
+      'How touch, smell, sound and sight shape an interaction',
+      'How products, places and interfaces create an experience',
+      'Material, finish, form, color and texture',
+      'Usability and ease of use',
+      'The emotional side of design, and how it changes what people perceive',
+    ],
+  },
+  {
+    step: 'Part 2',
+    title: 'Digital interfaces',
+    intro: 'With that base, the course moved to screens and how people think when they use them.',
+    topics: [
+      'The fundamentals of digital interfaces',
+      'Interaction design principles',
+      'Cognitive ergonomics',
+      'Usability and usefulness',
+      'Experiences that only digital products make possible',
+    ],
+  },
+  {
+    step: 'Part 3',
+    title: 'Telling it, and what comes next',
+    intro: 'The module closed with how to explain an experience to someone else, and where the field is going.',
+    topics: [
+      'Storytelling and storyboarding to explain an idea',
+      'Why small experiences matter',
+      'Emerging technology: AR and VR',
+      'Agentic experience: designing for AI agents as well as people',
+    ],
+  },
+];
+
+/* ─── Page ─── */
+
+export default function TeachingPage() {
+  return (
+    <>
+      <Header />
+      <main>
+        {/* ━━━ Hero ━━━ */}
+        <section className="bg-[var(--color-powder)] pt-28 md:pt-36 pb-16 md:pb-20">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+            <HeroReveal>
+              <HeroItem>
+                <Link
+                  href="/knowmore"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors group mb-10"
+                >
+                  <svg className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
+                  </svg>
+                  Back to resume
+                </Link>
+              </HeroItem>
+              <HeroItem>
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-4">
+                  Teaching · Visiting Faculty, UX Design · Sri Aurobindo Institute of Technology · 2026
+                </p>
+                <h1 className="text-4xl sm:text-5xl xl:text-6xl font-semibold text-[var(--color-text-primary)] leading-[1.08] tracking-[-0.03em] text-balance max-w-4xl">
+                  Teaching students that experience design is more than a good UI
+                </h1>
+              </HeroItem>
+              <HeroItem>
+                <p className="mt-6 text-lg md:text-xl text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
+                  I teach UX design to second-year students alongside my work at Bridge. This page covers
+                  Fundamentals of UX design, their first course in the subject: what I taught, in what order, and
+                  what changed for them.
+                </p>
+              </HeroItem>
+            </HeroReveal>
+          </div>
+        </section>
+
+        {/* ━━━ The course ━━━ */}
+        <SectionReveal className="bg-[var(--color-bg-elevated)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+            <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Course</p>
+            <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance">
+              Fundamentals of UX design
+            </h2>
+            <p className="mt-5 text-lg text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
+              The module introduces the fundamentals of user experience design through theory and hands-on
+              exploration. It starts with experience in the physical world and only then moves to screens.
+            </p>
+            <ol className="mt-12 grid lg:grid-cols-3 gap-6">
+              {parts.map((part) => (
+                <li key={part.title} className="rounded-2xl border border-[var(--color-border)] p-7">
+                  <p className="text-sm font-medium text-[var(--color-text-secondary)]">{part.step}</p>
+                  <h3 className="mt-2 text-xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                    {part.title}
+                  </h3>
+                  <p className="mt-3 mb-6 text-[var(--color-text-secondary)] leading-relaxed">{part.intro}</p>
+                  <Dots items={part.topics} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        </SectionReveal>
+
+        {/* ━━━ Outcome ━━━ */}
+        <SectionReveal className="bg-[var(--color-bg)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8">
+            <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Outcome</p>
+            <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight max-w-3xl text-balance">
+              What changed for the students
+            </h2>
+            <div className="mt-12 grid md:grid-cols-2 gap-6">
+              <div className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">Before the course</p>
+                <p className="text-xl text-[var(--color-text-primary)] leading-snug">
+                  They thought experience design was only about making a good UI.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[var(--color-mustard-soft)] p-7">
+                <p className="text-sm font-medium text-[var(--color-text-secondary)] mb-3">After the course</p>
+                <p className="text-xl text-[var(--color-text-primary)] leading-snug">
+                  They understand what an experience is, and how the industry designs one so that people don’t
+                  forget the app or service they used.
+                </p>
+              </div>
+            </div>
+          </div>
+        </SectionReveal>
+
+        {/* ━━━ Next ━━━ */}
+        <section className="bg-[var(--color-powder)] py-20 md:py-28">
+          <div className="max-w-[var(--max-width-content)] mx-auto px-6 lg:px-8 text-center">
+            <h2 className="text-3xl md:text-4xl font-semibold text-[var(--color-text-primary)] tracking-tight text-balance">
+              I teach what I practise. See the work.
+            </h2>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+              <Link
+                href="/work"
+                className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium bg-[var(--color-mustard)] text-[var(--color-text-primary)] rounded-lg hover:bg-[var(--color-mustard-hover)] transition-colors duration-200"
+              >
+                View my work
+              </Link>
+              <Link
+                href="/knowmore"
+                className="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-[var(--color-text-primary)] border border-[var(--color-text-tertiary)] bg-[var(--color-bg-elevated)] rounded-lg hover:bg-[var(--color-text-primary)] hover:text-[var(--color-bg)] hover:border-[var(--color-text-primary)] transition-all duration-200"
+              >
+                Back to resume
+              </Link>
+            </div>
+            <p className="mt-6 text-[var(--color-text-secondary)]">
+              Want a talk or a workshop for your team or college?{' '}
+              <Link href="/#contact" className={linkClass}>
+                Get in touch
+              </Link>
+            </p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

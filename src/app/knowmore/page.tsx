@@ -31,11 +31,12 @@ interface Experience {
   metrics?: { value: string; label: string }[];
   points: string[];
   groups?: { title: string; points: string[] }[];
+  more?: { href: string; label: string };
 }
 
 const experiences: Experience[] = [
   {
-    role: 'Product Designer',
+    role: 'AI-native Product Designer',
     company: 'Bridge',
     duration: 'Dec 2023 to now',
     location: 'India, remote',
@@ -94,11 +95,19 @@ const experiences: Experience[] = [
     duration: 'Sep 2026 to now',
     location: 'Indore, India',
     isCurrent: true,
-    summary: 'I teach UX design to second-year students alongside my work at Bridge.',
-    points: [
-      'Teach the fundamentals of UX design',
-      'Teach research methods, so students learn to understand users before they design for them',
+    summary: 'I teach UX design to second-year students alongside my work at Bridge, and have conducted three courses.',
+    points: [],
+    groups: [
+      {
+        title: 'Course: Fundamentals of UX design',
+        points: [
+          'The students\u2019 first UX course: what an experience is, how the senses and emotion shape it, and how products, places and interfaces create one',
+          'Then digital interfaces: interaction design, cognitive ergonomics and usability, ending with storyboarding, AR, VR and agentic experience',
+          'Students arrived thinking experience design meant making a good UI, and left understanding how an experience is designed',
+        ],
+      },
     ],
+    more: { href: '/teaching', label: 'Learn more about the course' },
   },
   {
     role: 'Jury Member, Design Reviews',
@@ -304,6 +313,17 @@ function ExperienceRow({ exp }: { exp: Experience }) {
             </ul>
           </div>
         ))}
+
+        {exp.more && (
+          <p className="mt-6">
+            <Link
+              href={exp.more.href}
+              className="font-medium text-[var(--color-text-primary)] underline decoration-[var(--color-mustard)] decoration-2 underline-offset-4 hover:decoration-[var(--color-text-primary)] transition-colors"
+            >
+              {exp.more.label} →
+            </Link>
+          </p>
+        )}
 
         {exp.showProjects && (
           <>

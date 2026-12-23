@@ -3,7 +3,7 @@
 export const companies = [
   {
     name: 'Bridge',
-    role: 'Product Designer',
+    role: 'AI-native Product Designer',
     period: 'Dec 2023 to now',
     about: 'Software for venture networks: introductions, fundraising, jobs and perks.',
   },

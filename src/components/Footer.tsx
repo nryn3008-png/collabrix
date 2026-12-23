@@ -33,7 +33,7 @@ export default function Footer() {
               /
             </span>
             <span className="text-sm text-[var(--color-text-tertiary)]">
-              Product Designer & Developer
+              Product Designer & Developer · AI-native
             </span>
           </div>
 

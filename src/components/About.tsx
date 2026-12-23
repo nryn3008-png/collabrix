@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { SectionReveal } from '@/lib/motion';
 
 const facts = [
-  { label: 'Now', value: 'Product Designer at Bridge' },
+  { label: 'Now', value: 'AI-native Product Designer at Bridge' },
   { label: 'Before', value: 'Product Designer at Quantive' },
   { label: 'Studied', value: 'Industrial Design, Avantika University' },
   { label: 'Based in', value: 'India, working remotely' },

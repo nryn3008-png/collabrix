@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Aman Soni — Product Designer & Developer',
+    default: 'Aman Soni — Product Designer & Developer · AI-native',
     template: '%s — Aman Soni',
   },
   description:
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Aman Soni' }],
   openGraph: {
-    title: 'Aman Soni — Product Designer & Developer',
+    title: 'Aman Soni — Product Designer & Developer · AI-native',
     description:
       'I design products and build them too. From early concepts to shipped products.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aman Soni — Product Designer & Developer',
+    title: 'Aman Soni — Product Designer & Developer · AI-native',
     description:
       'I design products and build them too. From early concepts to shipped products.',
   },
