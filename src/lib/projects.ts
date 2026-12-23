@@ -18,12 +18,7 @@ export const companies = [
 // Projects whose case study isn't written yet. /work shows them as a
 // placeholder card with no link. When the case study exists, move the entry
 // into `projects` below and delete it here.
-export const upcoming = [
-  {
-    company: 'Quantive',
-    name: 'Watch OKR functionality for team OKRs',
-  },
-];
+export const upcoming: { company: string; name: string }[] = [];
 
 // `summary` is the short text shown on cards; `description` is used for search and sharing
 export const projects = [
@@ -149,6 +144,32 @@ export const projects = [
     status: 'Live',
     url: 'perks.brdg.app',
     gradient: 'from-[var(--color-mustard-soft)] to-[var(--color-mustard)]',
+  },
+  {
+    slug: 'quantive-watch-okr',
+    company: 'Quantive',
+    name: 'Watching an OKR',
+    summary:
+      'To see a private or team OKR you had to be added to it, which made you answerable for it. One switch now lets anyone keep up with an OKR without owning it.',
+    image: {
+      src: '/case-studies/quantive-watch-okr/add-watcher.jpg',
+      alt: 'An Objective in Quantive with the watch menu open: a Watch Objective switch, who is watching, and a field to add a watcher',
+    },
+    title: 'Quantive — Watching an OKR Without Owning It',
+    category: 'Product Design · Enterprise SaaS',
+    timeline: 'Shipped in one quarter',
+    description:
+      'In Quantive, the only way to keep up with a private or team OKR was to be added to it. I led the design of watching: one switch, built for Adobe and shipped to every customer.',
+    stats: [
+      { value: '1', label: 'Quarter to Ship' },
+      { value: '10', label: 'Questions for the Customer' },
+      { value: '8', label: 'Languages Checked' },
+      { value: '8', label: 'Email Cases Covered' },
+    ],
+    tags: ['Product Design', 'Enterprise SaaS', 'Notifications', 'Accessibility', 'Localisation'],
+    status: 'Shipped',
+    url: '',
+    gradient: 'from-[var(--color-powder)] to-[var(--color-powder-strong)]',
   },
 ];
 
