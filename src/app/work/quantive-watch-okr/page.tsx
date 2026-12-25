@@ -149,6 +149,14 @@ const decisions = [
     choice:
       'On a public OKR, anyone who finds it can switch on Watch. On a private OKR, the owner adds the watcher. People with view-only access can watch for themselves but can’t add anyone else.',
     tradeoff: 'For private OKRs the owner still has a small job to do, in return for keeping control of who sees their work.',
+    shot: {
+      file: 'decision-view-only.jpg',
+      w: 700,
+      h: 400,
+      max: 'max-w-[520px]',
+      alt: 'The watch menu as a view-only user sees it: the Watch Objective switch and the Watched by list, with no field for adding other people',
+      caption: 'The menu for a view-only user: they can watch, but there’s no field to add anyone else.',
+    },
   },
   {
     title: 'Call it “watch”, not “follow” or “subscribe”',
@@ -156,6 +164,14 @@ const decisions = [
     choice:
       'We considered follow, subscribe and add. Follow and subscribe come from social media and each means something else there. Watch says what it is: you look on from a distance.',
     tradeoff: 'It’s a less familiar word than follow, so the menu carries one plain line saying what watching gives you.',
+    shot: {
+      file: 'decision-wording.jpg',
+      w: 296,
+      h: 130,
+      max: 'max-w-[296px]',
+      alt: 'The top of the watch menu: the title Watch Objective with a switch, and below it the line Get notifications about activity and updates to this Objective',
+      caption: 'The word, and the one line under it that says what you get.',
+    },
   },
   {
     title: 'An eye icon in the header of the OKR',
@@ -163,14 +179,14 @@ const decisions = [
     choice:
       'I made two or three placements as a Figma prototype, and we collected feedback in Dovetail: where people went to look for it, and where they got lost. The header won, and I settled it together with my senior manager.',
     tradeoff: 'An icon alone says less than a labelled button, so it has a tooltip, which changes from Watch to Unwatch once you’re watching.',
-  },
-  {
-    title: 'A filter on the page people already use, not a new page',
-    need: 'Once you watch several OKRs, you need to see them in one place.',
-    choice:
-      'I designed a separate Watched OKRs page first. Quantive already let people filter the OKR list and save the result as a view, so we added one filter, “OKRs watched by”, which anyone can save as “My Watched OKRs”.',
-    tradeoff:
-      'The separate page had bulk actions, such as unwatching many OKRs at once. We gave that up to ship within the quarter and to keep the change small for engineering.',
+    shot: {
+      file: 'decision-eye.jpg',
+      w: 700,
+      h: 72,
+      max: 'max-w-[520px]',
+      alt: 'The right end of the OKR header, with the eye button outlined, beside the share and more buttons',
+      caption: 'The eye button in the header, beside share and more.',
+    },
   },
 ];
 
@@ -407,7 +423,7 @@ export default function QuantiveWatchOkrCaseStudy() {
 
         {/* ━━━ Explore ━━━ */}
         <Band
-          label="Exploring"
+          label="Exploring options"
           title="Where do the OKRs you watch live?"
           intro="Watching one OKR is a switch. Watching twenty needs a place to see them together. I designed two answers."
         >
@@ -431,14 +447,38 @@ export default function QuantiveWatchOkrCaseStudy() {
               />
               <p className="mt-5 text-[var(--color-text-secondary)] leading-relaxed">
                 <Strong>Chosen.</Strong> Saved views already existed, so people got their list in a place they
-                knew, and engineering could reuse the filtering they had.
+                knew, and engineering could reuse the filtering they had. The trade-off: the separate page could
+                unwatch many OKRs at once, and we gave that up to ship within the quarter.
               </p>
             </div>
+          </div>
+
+          <div className="mt-16 pt-12 border-t border-[var(--color-border)]">
+            <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+              How the chosen option works
+            </h3>
+            <p className="mt-3 max-w-[640px] text-[var(--color-text-secondary)] leading-relaxed">
+              Two steps, both in places people already knew: pick the new filter, then save the list as a view.
+            </p>
+          </div>
+          <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
+            <Shot
+              file="filter.jpg"
+              alt="The filter menu on the OKR list in Quantive, with a new entry called OKRs Watched By among the existing filters"
+              caption="Step 1: one new entry, “OKRs Watched By”, in the filter list people already used."
+            />
+            <Shot
+              file="save-as.jpg"
+              w={2000}
+              h={1245}
+              alt="Quantive’s Save As dialog with the name My Watched OKRs typed in, above Save and Cancel buttons"
+              caption="Step 2: save the filtered list with the product’s existing Save As dialog. Here it’s named “My Watched OKRs”."
+            />
           </div>
         </Band>
 
         {/* ━━━ Decisions ━━━ */}
-        <Band tone="white" label="Key design decisions" title="Four decisions that shaped it">
+        <Band tone="white" label="Key design decisions" title="Three decisions that shaped the menu">
           <div className="space-y-6">
             {decisions.map((d, i) => (
               <article
@@ -462,63 +502,68 @@ export default function QuantiveWatchOkrCaseStudy() {
                       <dd className="mt-1 text-[var(--color-text-secondary)] leading-relaxed">{v}</dd>
                     </div>
                   ))}
+                  <div className={`pt-2 ${d.shot.max}`}>
+                    <Shot file={d.shot.file} w={d.shot.w} h={d.shot.h} alt={d.shot.alt} caption={d.shot.caption} />
+                  </div>
                 </dl>
               </article>
             ))}
-          </div>
-
-          <div className="mt-16 grid lg:grid-cols-2 gap-x-10 gap-y-14">
-            <Shot
-              file="view-only.jpg"
-              w={1112}
-              h={695}
-              alt="The watch menu as a view-only user sees it: the Watch Objective switch and the Watched by list, with no field for adding other people"
-              caption="Decision 1, for a view-only user: they can watch, but there’s no field to add anyone else."
-            />
-            <Shot
-              file="more-watchers.jpg"
-              alt="The watch menu with three watchers listed and a View 7 more link below them"
-              caption="The list shows three watchers, then “View 7 more”. A product-wide rule kept menus like this short, so the key results and progress behind stay in view."
-            />
           </div>
         </Band>
 
         {/* ━━━ Test and iterate ━━━ */}
         <Band
           label="Test and iterate"
-          title="Checked with people, in other languages and with a screen reader in mind"
-          intro="The design went through many rounds. Three checks changed it the most."
+          title="Checked in eight languages, and for people using a keyboard or a screen reader"
+          intro="The design went through many rounds. These two checks are the ones I can show."
         >
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Where people looked for it',
-                text: 'Two or three placements of the control went into a Figma prototype. We collected the feedback in Dovetail and looked at where people went first and where they got confused. That settled the eye icon in the header.',
-              },
-              {
-                title: 'Whether it held up in other languages',
-                text: 'Adobe’s staff work in many languages, so I set the menu in Bulgarian, German, Spanish, French, Portuguese, Italian, Simplified Chinese and Arabic to see if the switch and its text still fitted.',
-              },
-              {
-                title: 'How it works without a mouse',
-                text: 'An accessibility designer reviewed the flow and wrote notes for engineering: the order of keyboard focus, what a screen reader should announce, and how to remove a watcher from the keyboard.',
-              },
-            ].map((c) => (
-              <div key={c.title} className="rounded-2xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] p-7">
-                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-3">{c.title}</h3>
-                <p className="text-[var(--color-text-secondary)] leading-relaxed">{c.text}</p>
+          <div className="space-y-16">
+            <div>
+              <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                Does it hold up in other languages?
+              </h3>
+              <p className="mt-3 max-w-[640px] text-[var(--color-text-secondary)] leading-relaxed">
+                Adobe’s staff work in many languages, so I set the menu in Bulgarian, German, Spanish, French,
+                Portuguese, Italian, Simplified Chinese and Arabic to see if the switch and its text still fitted.
+              </p>
+              <div className="mt-8">
+                <Shot
+                  file="languages.jpg"
+                  w={2000}
+                  h={626}
+                  alt="The watch menu for an Objective and for a Key Result, each set in Bulgarian, German, Spanish, French, Portuguese, Italian, Simplified Chinese and Arabic"
+                  caption="The menu for an Objective and a Key Result in eight languages. Longer titles, like the Bulgarian and German ones, wrap onto two lines beside the switch, and the Arabic one reads right to left."
+                />
               </div>
-            ))}
-          </div>
+            </div>
 
-          <div className="mt-12">
-            <Shot
-              file="a11y.jpg"
-              w={1960}
-              h={440}
-              alt="Three screens of the watch flow with accessibility notes pinned on them: numbered keyboard focus stops, and labels saying what a screen reader should announce for the eye button, the switch and the watcher list"
-              caption="The accessibility notes on the flow. They say, for example, that the eye button announces “Watch OKR”, the list is described as “Watched by”, and Backspace removes a watcher."
-            />
+            <div>
+              <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                Does it work without a mouse?
+              </h3>
+              <p className="mt-3 max-w-[640px] text-[var(--color-text-secondary)] leading-relaxed">
+                An accessibility designer reviewed the flow and wrote notes for engineering: the order of keyboard
+                focus, what a screen reader should announce, and how to remove a watcher from the keyboard. The
+                menu follows the standard pattern for a menu button and keeps the keyboard order the product
+                already had.
+              </p>
+              <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
+                <Shot
+                  file="a11y-focus.jpg"
+                  w={2000}
+                  h={1110}
+                  alt="An Objective open in Quantive with numbered pins on the close button, the status menu and the eye button, and a note saying the tab order continues as previously implemented"
+                  caption="Keyboard order: the numbered pins show where focus goes, with the eye button as the third stop."
+                />
+                <Shot
+                  file="a11y-notes.jpg"
+                  w={2000}
+                  h={1110}
+                  alt="The watch menu open with notes pinned beside each part, saying what a screen reader should announce for the eye button, the switch, the watcher list and the field for adding a watcher"
+                  caption="Screen reader notes: the eye button announces “Watch OKR”, the list is described as “Watched by”, and Backspace removes a watcher."
+                />
+              </div>
+            </div>
           </div>
         </Band>
 
@@ -527,62 +572,78 @@ export default function QuantiveWatchOkrCaseStudy() {
           tone="white"
           label="Final design"
           title="One menu, and everything around it"
-          intro="The menu is small. Most of the work was in what surrounds it: every state it can be in, who gets told what, and where watched OKRs show up."
+          intro="The menu is small. Most of the work was in what surrounds it: every state it can be in, and who gets told what."
         >
-          <div className="space-y-14">
-            <div className="grid lg:grid-cols-2 gap-x-10 gap-y-14">
-              <Shot
-                file="key-result.jpg"
-                h={898}
-                alt="A Key Result open in Quantive with the same watch menu, here titled Watch Key Result"
-                caption="It works the same on a Key Result as on an Objective."
-              />
-              <Shot
-                file="in-app.jpg"
-                w={936}
-                h={528}
-                alt="Quantive’s notifications panel, listing messages such as a person added you as a watcher of an Objective, each with a button to view it"
-                caption="In the product, a watcher is told when they’re added or removed, with a button straight to the OKR."
-              />
+          <div className="space-y-16">
+            <div>
+              <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                The menu, in every state
+              </h3>
+              <p className="mt-3 max-w-[640px] text-[var(--color-text-secondary)] leading-relaxed">
+                The edge cases were drawn too: no watchers yet, more than three watchers, an owner opening the
+                menu, and a view-only user.
+              </p>
+              <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
+                <Shot
+                  file="key-result.jpg"
+                  h={898}
+                  alt="A Key Result open in Quantive with the same watch menu, here titled Watch Key Result"
+                  caption="It works the same on a Key Result as on an Objective."
+                />
+                <Shot
+                  file="more-watchers.jpg"
+                  alt="The watch menu with three watchers listed and a View 7 more link below them"
+                  caption="With many watchers, the list shows three, then “View 7 more”. A product-wide rule kept menus like this short, so the key results and progress behind stay in view."
+                />
+              </div>
+              <div className="mt-14 space-y-14">
+                <Shot
+                  file="states.jpg"
+                  w={2880}
+                  h={1290}
+                  alt="A sheet of the watch menu in every state: no watchers yet, one, two, three, more than three, the list expanded, the search for a person to add, and the versions for owners and view-only users"
+                  caption="Every state of the menu, drawn as components for engineering: no watchers, a few, many, searching for someone to add, and the versions for owners and for view-only users."
+                />
+                <Shot
+                  file="states-close.jpg"
+                  w={1540}
+                  h={420}
+                  alt="A closer look at the first menu states: no watchers yet, one watcher, two and three, each shown closed and with the search for a person to add open"
+                  caption="A closer look at the first few: no watchers yet, then one, two and three, each with the search for a person open beside it."
+                />
+              </div>
             </div>
 
-            <Shot
-              file="states.jpg"
-              w={2880}
-              h={1290}
-              alt="A sheet of the watch menu in every state: no watchers yet, one, two, three, more than three, the list expanded, the search for a person to add, and the versions for owners and view-only users"
-              caption="Every state of the menu, drawn as components for engineering: no watchers, a few, many, searching for someone to add, and the versions for owners and for view-only users."
-            />
-
-            <Shot
-              file="states-close.jpg"
-              w={1540}
-              h={420}
-              alt="A closer look at the first menu states: no watchers yet, one watcher, two and three, each shown closed and with the search for a person to add open"
-              caption="A closer look at the first few: no watchers yet, then one, two and three, each with the search for a person open beside it."
-            />
-
-            <div className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-x-12 gap-y-10 items-start">
-              <Shot
-                file="emails.jpg"
-                w={1480}
-                h={854}
-                alt="Four emails from Quantive Results telling a person they were added or removed as a watcher of an Objective or a Key Result, each with a button to view it"
-                caption="The four emails: added or removed, for an Objective or a Key Result."
-              />
-              <div>
-                <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight mb-4">
-                  What a watcher is told
-                </h3>
-                <p className="text-[var(--color-text-secondary)] leading-relaxed mb-5">
+            <div>
+              <h3 className="text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                What a watcher is told
+              </h3>
+              <div className="mt-3 max-w-[640px] space-y-4 text-[var(--color-text-secondary)] leading-relaxed">
+                <p>
                   A watcher gets the same updates as the people who own the OKR: progress, changes, people added,
                   and if it’s deleted. They’re also told when someone adds or removes them as a watcher, by email
                   and in the product.
                 </p>
-                <p className="text-[var(--color-text-secondary)] leading-relaxed">
+                <p>
                   If you own an OKR, the switch is off for you, with a line saying that you or your team own it.
                   You already get everything.
                 </p>
+              </div>
+              <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14 items-start">
+                <Shot
+                  file="emails.jpg"
+                  w={1480}
+                  h={854}
+                  alt="Four emails from Quantive Results telling a person they were added or removed as a watcher of an Objective or a Key Result, each with a button to view it"
+                  caption="By email: added or removed, for an Objective or a Key Result."
+                />
+                <Shot
+                  file="in-app.jpg"
+                  w={936}
+                  h={528}
+                  alt="Quantive’s notifications panel, listing messages such as a person added you as a watcher of an Objective, each with a button to view it"
+                  caption="In the product: the same news in the notifications panel, with a button straight to the OKR."
+                />
               </div>
             </div>
 
@@ -614,23 +675,6 @@ export default function QuantiveWatchOkrCaseStudy() {
                 The email subjects, written for all eight cases, including being added to several OKRs at once.
               </figcaption>
             </figure>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="rounded-2xl bg-[var(--color-powder)] p-7">
-                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-2">Accessibility</h3>
-                <p className="text-[var(--color-text-secondary)] leading-relaxed">
-                  The menu follows the standard pattern for a menu button, keeps the keyboard order the product
-                  already had, and says what a screen reader announces at each step.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[var(--color-powder)] p-7">
-                <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-2">Edge cases</h3>
-                <p className="text-[var(--color-text-secondary)] leading-relaxed">
-                  No watchers yet, more than three watchers, an owner opening the menu, a view-only user, and text
-                  that runs longer in other languages.
-                </p>
-              </div>
-            </div>
           </div>
         </Band>
 
