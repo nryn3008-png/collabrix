@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -9,6 +10,22 @@ import { SectionReveal, HeroReveal, HeroItem } from '@/lib/motion';
 const IMG = '/case-studies/quantive-watch-okr';
 
 /* ─── Icons (stroke style, colour from the parent) ─── */
+
+function IconZoom({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.3-4.3M11 8v6m-3-3h6m4 0a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+  );
+}
+
+function IconClose({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
 
 function IconArrowDown({ className = '' }: { className?: string }) {
   return (
@@ -73,20 +90,88 @@ function Shot({
   w?: number;
   h?: number;
 }) {
+  const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Open the picture large in a dialog; the page behind stops scrolling while it's open.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.documentElement.style.overflow = '';
+    };
+  }, [open]);
+
   return (
     <figure>
       {title && <h4 className="mb-4 text-lg font-semibold text-[var(--color-text-primary)]">{title}</h4>}
-      <div className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`View larger: ${alt}`}
+        className="relative block w-full cursor-zoom-in rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+      >
         <Image
           src={`${IMG}/${file}`}
-          alt={alt}
+          alt=""
           width={w}
           height={h}
           sizes="(min-width: 1120px) 1056px, 92vw"
           className="w-full h-auto"
         />
-      </div>
+        <span className="lg:hidden absolute right-2 bottom-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-text-primary)] px-2.5 py-1 text-xs font-medium text-white">
+          <IconZoom className="w-3.5 h-3.5" />
+          Tap to zoom
+        </span>
+      </button>
       <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">{caption}</figcaption>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false);
+        }}
+        aria-label={title ?? 'Picture, larger'}
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-[rgba(15,28,46,0.92)] p-0 backdrop:bg-transparent"
+      >
+        {open && (
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between gap-4 px-4 py-3 text-white">
+              <p className="text-sm">
+                <span className="lg:hidden">Drag to move around. Pinch to zoom further.</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-[var(--color-text-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <IconClose className="w-4 h-4" />
+                Close
+              </button>
+            </div>
+            <div
+              className="flex-1 overflow-auto px-4 pb-6"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) setOpen(false);
+              }}
+            >
+              <Image
+                src={`${IMG}/${file}`}
+                alt={alt}
+                width={w}
+                height={h}
+                unoptimized
+                className="mx-auto h-auto max-w-none rounded-lg bg-white"
+                style={{ width: Math.min(w, 1200) }}
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
     </figure>
   );
 }
