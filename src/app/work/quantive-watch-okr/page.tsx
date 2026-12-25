@@ -62,17 +62,20 @@ function Shot({
   file,
   alt,
   caption,
+  title,
   w = 1440,
   h = 900,
 }: {
   file: string;
   alt: string;
   caption: string;
+  title?: string;
   w?: number;
   h?: number;
 }) {
   return (
     <figure>
+      {title && <h4 className="mb-4 text-lg font-semibold text-[var(--color-text-primary)]">{title}</h4>}
       <div className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-elevated)] shadow-[0_20px_50px_-24px_rgba(15,28,46,0.35)]">
         <Image
           src={`${IMG}/${file}`}
@@ -600,12 +603,14 @@ export default function QuantiveWatchOkrCaseStudy() {
               <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
                 <Shot
                   file="key-result.jpg"
+                  title="On a Key Result"
                   h={898}
                   alt="A Key Result open in Quantive with the same watch menu, here titled Watch Key Result"
                   caption="It works the same on a Key Result as on an Objective."
                 />
                 <Shot
                   file="more-watchers.jpg"
+                  title="With many watchers"
                   alt="The watch menu with three watchers listed and a View 7 more link below them"
                   caption="With many watchers, the list shows three, then “View 7 more”. A product-wide rule kept menus like this short, so the key results and progress behind stay in view."
                 />
@@ -613,6 +618,7 @@ export default function QuantiveWatchOkrCaseStudy() {
               <div className="mt-14 space-y-14">
                 <Shot
                   file="states-default.jpg"
+                  title="Every state, for someone who can add watchers"
                   w={1151}
                   h={698}
                   alt="The watch menu drawn in each state, from no watchers yet to one, two, three, five and more than five watchers, each shown closed and with the search for a person to add open"
@@ -620,6 +626,7 @@ export default function QuantiveWatchOkrCaseStudy() {
                 />
                 <Shot
                   file="states-owner.jpg"
+                  title="For an owner"
                   w={1151}
                   h={351}
                   alt="The same menu states for someone who owns the Objective: the switch is greyed out and the line reads You or your team owns this Objective"
@@ -627,6 +634,7 @@ export default function QuantiveWatchOkrCaseStudy() {
                 />
                 <Shot
                   file="states-not-owner.jpg"
+                  title="For someone who can’t add watchers"
                   w={1056}
                   h={712}
                   alt="The same menu states for someone who doesn’t own the Objective: the Watch Objective switch and the Watched by list, from no watchers yet to a long list, with no field for adding a watcher"
@@ -635,6 +643,7 @@ export default function QuantiveWatchOkrCaseStudy() {
                 <div className="max-w-[360px]">
                   <Shot
                     file="watcher-row.jpg"
+                    title="One watcher row"
                     w={488}
                     h={364}
                     alt="One watcher row in three states: the name alone, the name with a remove button, and the name with the remove button greyed out"
@@ -662,22 +671,25 @@ export default function QuantiveWatchOkrCaseStudy() {
               <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14 items-start">
                 <Shot
                   file="emails.jpg"
+                  title="By email"
                   w={1480}
                   h={854}
                   alt="Four emails from Quantive Results telling a person they were added or removed as a watcher of an Objective or a Key Result, each with a button to view it"
-                  caption="By email: added or removed, for an Objective or a Key Result."
+                  caption="Added or removed, for an Objective or a Key Result."
                 />
                 <Shot
                   file="in-app.jpg"
+                  title="In the product"
                   w={936}
                   h={528}
                   alt="Quantive’s notifications panel, listing messages such as a person added you as a watcher of an Objective, each with a button to view it"
-                  caption="In the product: the same news in the notifications panel, with a button straight to the OKR."
+                  caption="The same news in the notifications panel, with a button straight to the OKR."
                 />
               </div>
             </div>
 
             <figure>
+              <h4 className="mb-4 text-lg font-semibold text-[var(--color-text-primary)]">The email subjects</h4>
               <div className="rounded-2xl border border-[var(--color-border)] overflow-hidden">
                 <div className="hidden md:grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,2fr)] gap-6 px-7 py-4 bg-[var(--color-powder)] text-sm font-semibold text-[var(--color-text-primary)]">
                   <p>You were added to or removed from</p>
@@ -702,7 +714,7 @@ export default function QuantiveWatchOkrCaseStudy() {
                 ))}
               </div>
               <figcaption className="mt-3 text-sm text-[var(--color-text-secondary)]">
-                The email subjects, written for all eight cases, including being added to several OKRs at once.
+                Written for all eight cases, including being added to several OKRs at once.
               </figcaption>
             </figure>
           </div>
