@@ -147,15 +147,15 @@ const decisions = [
     title: 'Anyone can watch a public OKR. A private one needs its owner',
     need: 'People had to keep up with OKRs across the company, but some OKRs are private for a reason, such as one between a person and their manager.',
     choice:
-      'On a public OKR, anyone who finds it can switch on Watch. On a private OKR, the owner adds the watcher. People with view-only access can watch for themselves but can’t add anyone else.',
+      'On a public OKR, anyone who finds it can switch on Watch. On a private OKR, the watcher is added by its owner or by a person with full permissions in the organisation. Everyone else, including people with view-only access, can watch for themselves but can’t add anyone.',
     tradeoff: 'For private OKRs the owner still has a small job to do, in return for keeping control of who sees their work.',
     shot: {
       file: 'decision-view-only.jpg',
       w: 700,
       h: 400,
       max: 'max-w-[520px]',
-      alt: 'The watch menu as a view-only user sees it: the Watch Objective switch and the Watched by list, with no field for adding other people',
-      caption: 'The menu for a view-only user: they can watch, but there’s no field to add anyone else.',
+      alt: 'The watch menu as a person who can’t add others sees it: the Watch Objective switch and the Watched by list, with no field for adding other people',
+      caption: 'The menu for someone who can’t add others, such as a view-only user: they can watch, but there’s no Add Watcher field.',
     },
   },
   {
@@ -562,6 +562,20 @@ export default function QuantiveWatchOkrCaseStudy() {
                   alt="The watch menu open with notes pinned beside each part, saying what a screen reader should announce for the eye button, the switch, the watcher list and the field for adding a watcher"
                   caption="Screen reader notes: the eye button announces “Watch OKR”, the list is described as “Watched by”, and Backspace removes a watcher."
                 />
+                <Shot
+                  file="a11y-save-as.jpg"
+                  w={2000}
+                  h={620}
+                  alt="The Save As dialog with two notes pinned on it, one naming the text field component and one naming the dialog component"
+                  caption="Saving a view: the notes name the dialog and text field components it’s built from."
+                />
+                <Shot
+                  file="a11y-filter.jpg"
+                  w={2000}
+                  h={620}
+                  alt="The filter panel on the OKR list with a note saying the whole Filter component needs to be developed as part of the design system and migrated, and then covered for accessibility as a separate roadmap item"
+                  caption="The filter: the review noted that the whole filter needed rebuilding in the design system first, so its accessibility became a separate roadmap item."
+                />
               </div>
             </div>
           </div>
@@ -581,7 +595,7 @@ export default function QuantiveWatchOkrCaseStudy() {
               </h3>
               <p className="mt-3 max-w-[640px] text-[var(--color-text-secondary)] leading-relaxed">
                 The edge cases were drawn too: no watchers yet, more than three watchers, an owner opening the
-                menu, and a view-only user.
+                menu, and a person who can’t add others.
               </p>
               <div className="mt-8 grid lg:grid-cols-2 gap-x-10 gap-y-14">
                 <Shot
@@ -598,19 +612,35 @@ export default function QuantiveWatchOkrCaseStudy() {
               </div>
               <div className="mt-14 space-y-14">
                 <Shot
-                  file="states.jpg"
-                  w={2880}
-                  h={1290}
-                  alt="A sheet of the watch menu in every state: no watchers yet, one, two, three, more than three, the list expanded, the search for a person to add, and the versions for owners and view-only users"
-                  caption="Every state of the menu, drawn as components for engineering: no watchers, a few, many, searching for someone to add, and the versions for owners and for view-only users."
+                  file="states-default.jpg"
+                  w={1151}
+                  h={698}
+                  alt="The watch menu drawn in each state, from no watchers yet to one, two, three, five and more than five watchers, each shown closed and with the search for a person to add open"
+                  caption="The full menu, with the Add Watcher field, drawn as components for engineering: no watchers yet, then one, two and three, then longer lists with “View 2 more” and “View less”. Each is shown closed and with the search for a person open."
                 />
                 <Shot
-                  file="states-close.jpg"
-                  w={1540}
-                  h={420}
-                  alt="A closer look at the first menu states: no watchers yet, one watcher, two and three, each shown closed and with the search for a person to add open"
-                  caption="A closer look at the first few: no watchers yet, then one, two and three, each with the search for a person open beside it."
+                  file="states-owner.jpg"
+                  w={1151}
+                  h={351}
+                  alt="The same menu states for someone who owns the Objective: the switch is greyed out and the line reads You or your team owns this Objective"
+                  caption="The same states for an owner: the switch is off, with the line “You or your team owns this Objective”. The owner can still add watchers."
                 />
+                <Shot
+                  file="states-not-owner.jpg"
+                  w={1056}
+                  h={712}
+                  alt="The same menu states for someone who doesn’t own the Objective: the Watch Objective switch and the Watched by list, from no watchers yet to a long list, with no field for adding a watcher"
+                  caption="The same states for someone who isn’t an owner and doesn’t have full permissions: they can switch on Watch and see who else is watching, but there’s no field to add anyone."
+                />
+                <div className="max-w-[360px]">
+                  <Shot
+                    file="watcher-row.jpg"
+                    w={488}
+                    h={364}
+                    alt="One watcher row in three states: the name alone, the name with a remove button, and the name with the remove button greyed out"
+                    caption="One row of the list as a component: the name alone, with a remove button, and with that button disabled for people who can’t remove this watcher."
+                  />
+                </div>
               </div>
             </div>
 
