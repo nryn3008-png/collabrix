@@ -137,7 +137,6 @@ const experiences: Experience[] = [
     points: [
       'Led design for Modern Data Stack and Cliff.ai, a business observability platform with KPI dashboards and anomaly detection',
       'Identified 30+ AI use cases and led the design for adding AI to Results, working with leadership to fit it into existing workflows',
-      'Led the design of watching an OKR in Results, requested by Adobe: people can keep up with an OKR without being added to it. From customer calls to launch within a quarter',
       'Worked across four B2B SaaS products for OKRs, KPIs and strategic decisions: Cliff.ai (Signals), Results, Singularity and Modern Data Stack',
       'Helped shape early concepts for Singularity with the leadership team, using customer feedback to improve the product',
       'Managed and mentored two junior designers, reviewing their work and setting design standards',
